@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AnyMemo — productivu</title>
-<meta name="description" content="어떤 앱이나 전체화면 위에도 단축키(⌃⌥A)로 밑줄·레이저·메모를 얹고 Esc로 흔적 없이 치웁니다. Drops a laser pointer, 6-color pen, and sticky notes over any macOS window — then clears without a trace." />
+<meta name="description" content="읽고 있는 화면 위에 바로 밑줄을 긋고 Esc 한 번으로 깨끗이 치웁니다. Draw right over whatever you are reading, then clear it in one key." />
 <meta name="theme-color" content="#FFFFFF" />
 <meta name="productivu-subdomain" content="anymemo.productivu.app" />
 <link rel="canonical" href="https://corp-productivu.github.io/anymemo/" />
@@ -12,12 +12,12 @@
 <link rel="apple-touch-icon" href="../assets/icons/anymemo.png" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://corp-productivu.github.io/anymemo/" />
-<meta property="og:title" content="AnyMemo — Drops a laser pointer, 6-color pen, and sticky notes over any macOS window — then clears without a trace." />
-<meta property="og:description" content="PDF, 브라우저, 코드 에디터, 발표 화면 위에 투명 레이어를 내려 문장을 따라 읽고 바로 표시합니다. 파일 저장이나 네트워크 연결을 하지 않으며 접근성·화면 기록 권한도 요구하지 않습니다." />
+<meta property="og:title" content="AnyMemo — Draw right over whatever you are reading, then clear it in one key." />
+<meta property="og:description" content="⌃⌥A를 누르면 보던 PDF·웹·코드 위에 투명 종이가 내려앉습니다. 레이저로 줄을 짚고 6가지 색 펜과 포스트잇을 바로 붙입니다. 시스템 권한을 하나도 안 묻고 내 컴퓨터에 파일도 안 남깁니다." />
 <meta property="og:image" content="https://corp-productivu.github.io/assets/icons/anymemo.png" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="AnyMemo — productivu" />
-<meta name="twitter:description" content="Drops a laser pointer, 6-color pen, and sticky notes over any macOS window — then clears without a trace." />
+<meta name="twitter:description" content="Draw right over whatever you are reading, then clear it in one key." />
 <meta name="twitter:image" content="https://corp-productivu.github.io/assets/icons/anymemo.png" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,23 +53,29 @@
 <style>
   :root {
     --bg: #FFFFFF;
-    --bg-subtle: #F8FAFC;
+    --bg-subtle: #F6F8FB;
     --surface: #FFFFFF;
     --ink: #0F172A;
     --ink-body: #334155;
     --muted: #64748B;
     --line: #E2E8F0;
     --line-strong: #CBD5E1;
-    --accent: #0066CC;
-    --accent-hover: #0052A3;
-    --accent-soft: #F0F7FF;
+    --accent: #0284C7;
+    --accent-bright: #38BDF8;
+    --accent-soft: #F0F9FF;
+    --stage-top: #EEF2F7;
+    --stage-bot: #E1E7F0;
+    --win-bg: #13161C;
+    --win-surface: #1B2028;
+    --win-line: #2A313D;
+    --radius-xl: 24px;
     --radius-lg: 20px;
     --radius-md: 14px;
-    --radius-sm: 10px;
-    --shadow-icon: 0 6px 16px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.06);
-    --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.03);
-    --shadow-card-hover: 0 14px 32px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
-    --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.18);
+    --shadow-icon: 0 6px 16px rgba(15, 23, 42, 0.11), 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.03);
+    --shadow-card-hover: 0 16px 36px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+    --shadow-win: 0 18px 40px rgba(9, 13, 22, 0.24), 0 2px 8px rgba(9, 13, 22, 0.12);
+    --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.2);
   }
   html[data-lang="en"] [data-i18n-ko] { display: none !important; }
   html[data-lang="ko"] [data-i18n-en] { display: none !important; }
@@ -83,12 +89,12 @@
     color: var(--ink);
     font-family: "Pretendard Variable", "Pretendard", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     font-size: 16px;
-    line-height: 1.62;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
   /* Header */
   .site-header {
@@ -112,204 +118,149 @@
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 750;
     font-size: 18px;
     letter-spacing: -0.02em;
     color: var(--ink);
   }
-  .brand-link img {
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
-    display: block;
-  }
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-  }
+  .brand-link img { width: 30px; height: 30px; object-fit: contain; display: block; }
+  .header-right { display: flex; align-items: center; gap: 18px; }
   .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-body);
+    display: flex; align-items: center; gap: 20px;
+    font-size: 14px; font-weight: 500; color: var(--ink-body);
   }
-  .nav-links a {
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
+  .nav-links a { text-decoration: none; transition: color 0.15s ease; }
   .nav-links a:hover { color: var(--accent); }
 
-  /* KR | EN Language Switcher */
+  /* KR | EN Switcher */
   .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--line-strong);
-    border-radius: 8px;
-    padding: 2px;
-    background: var(--bg-subtle);
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--line-strong); border-radius: 8px;
+    padding: 2px; background: var(--bg-subtle);
   }
   .lang-btn {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 4px 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    line-height: 1;
-    transition: background 0.15s ease, color 0.15s ease;
+    border: 0; background: transparent; color: var(--muted);
+    font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 600;
+    padding: 4px 8px; border-radius: 6px; cursor: pointer; line-height: 1;
   }
   .lang-btn:hover { color: var(--ink); }
   .lang-btn[aria-pressed="true"] {
-    background: #FFFFFF;
-    color: var(--ink);
+    background: #FFFFFF; color: var(--ink);
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
   }
 
   /* Buttons */
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    font-family: inherit;
-    font-size: 14.5px;
-    font-weight: 600;
-    line-height: 1.2;
-    padding: 11px 18px;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    font-family: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.2;
+    padding: 11px 18px; border-radius: 999px; border: 1px solid transparent;
+    text-decoration: none; cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
   }
-  .btn-sm { padding: 8px 13px; font-size: 13.5px; border-radius: 8px; }
-  .btn-primary {
-    background: var(--ink);
-    color: #FFFFFF;
-  }
-  .btn-primary:hover {
-    background: #1E293B;
-    transform: translateY(-1px);
-  }
-  .btn-secondary {
-    background: #FFFFFF;
-    color: var(--ink);
-    border-color: var(--line-strong);
-  }
-  .btn-secondary:hover {
-    border-color: var(--ink);
-    background: var(--bg-subtle);
-  }
-  .btn-ghost {
-    background: transparent;
-    color: var(--muted);
-    padding: 8px 10px;
-    font-size: 13.5px;
-  }
+  .btn-sm { padding: 8px 14px; font-size: 13.5px; }
+  .btn-primary { background: var(--ink); color: #FFFFFF; }
+  .btn-primary:hover { background: #1E293B; transform: translateY(-1px); }
+  .btn-secondary { background: #FFFFFF; color: var(--ink); border-color: var(--line-strong); }
+  .btn-secondary:hover { border-color: var(--ink); background: var(--bg-subtle); }
+  .btn-ghost { background: transparent; color: var(--muted); padding: 8px 12px; font-size: 13.5px; }
   .btn-ghost:hover { color: var(--ink); background: var(--bg-subtle); }
   .btn-sub {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11.5px;
-    font-weight: 500;
-    opacity: 0.78;
-    margin-left: 2px;
+    font-family: "JetBrains Mono", monospace; font-size: 11.5px;
+    font-weight: 500; opacity: 0.78; margin-left: 2px;
   }
 
-  /* Studio Hero & Shelf */
-  .hero {
-    padding: 72px 0 56px;
-    border-bottom: 1px solid var(--line);
-  }
+  /* Accent Spans */
+  .hl { color: var(--accent); }
+  .hl-bright { color: var(--accent-bright); }
+
+  /* Hero & slide_3.jpg Lineup Stage */
+  .hero { padding: 64px 0 56px; border-bottom: 1px solid var(--line); }
   .hero-top {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 40px;
-    align-items: center;
-    margin-bottom: 48px;
+    display: grid; grid-template-columns: 1fr auto; gap: 36px;
+    align-items: center; margin-bottom: 40px;
   }
   .hero h1 {
-    font-size: clamp(30px, 4.2vw, 46px);
-    line-height: 1.18;
-    letter-spacing: -0.03em;
-    font-weight: 800;
-    margin: 0 0 18px;
-    max-width: 22ch;
-    word-break: keep-all;
+    font-size: clamp(30px, 4.2vw, 46px); line-height: 1.18;
+    letter-spacing: -0.03em; font-weight: 800; margin: 0 0 16px;
+    max-width: 22ch; word-break: keep-all;
   }
   .hero-lead {
-    font-size: clamp(16.5px, 1.9vw, 19px);
-    line-height: 1.62;
-    color: var(--ink-body);
-    margin: 0 0 26px;
-    max-width: 54ch;
-    word-break: keep-all;
+    font-size: clamp(16.5px, 1.8vw, 18.5px); line-height: 1.62;
+    color: var(--ink-body); margin: 0 0 24px; max-width: 52ch; word-break: keep-all;
   }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-  .studio-mark {
-    width: 148px;
-    height: 148px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .studio-mark img {
-    width: 136px;
-    height: 136px;
-    object-fit: contain;
-    display: block;
-  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .studio-mark { width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; }
+  .studio-mark img { width: 124px; height: 124px; object-fit: contain; display: block; }
 
-  /* Panic-style App Dock Shelf */
-  .app-shelf {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 12px;
-    padding: 20px 22px;
-    background: var(--bg-subtle);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
+  /* Grok Build slide_3 Lineup Overview Stage */
+  .lineup-stage {
+    background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bot) 100%);
+    border: 1px solid #D5DFEC;
+    border-radius: var(--radius-xl);
+    padding: 24px;
   }
-  .shelf-item {
+  .lineup-board {
+    background: var(--win-bg);
+    color: #F8FAFC;
+    border: 1px solid var(--win-line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-win);
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    overflow: hidden;
+  }
+  .lineup-list {
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+    border-right: 1px solid var(--win-line);
+  }
+  .lineup-item {
+    display: flex; align-items: flex-start; gap: 11px;
+    text-decoration: none; padding: 8px; border-radius: 10px;
+    transition: background 0.15s ease;
+  }
+  .lineup-item:hover { background: rgba(255, 255, 255, 0.06); }
+  .lineup-item .app-icon { width: 34px; height: 34px; border-radius: 8px; box-shadow: none; margin-top: 2px; }
+  .lineup-item-title {
+    display: block; font-size: 13.5px; font-weight: 750;
+    color: #FFFFFF; letter-spacing: -0.01em; margin-bottom: 2px;
+  }
+  .lineup-item-def {
+    display: block; font-size: 12.5px; line-height: 1.42;
+    color: #94A3B8; word-break: keep-all;
+  }
+  .lineup-preview {
+    padding: 20px 22px;
+    background: #0F1217;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    padding: 8px 4px;
-    border-radius: 12px;
-    transition: transform 0.16s ease, background 0.16s ease;
-    text-align: center;
+    justify-content: space-between;
+    gap: 14px;
   }
-  .shelf-item:hover {
-    transform: translateY(-3px);
-    background: #FFFFFF;
+  .lp-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #94A3B8;
+    padding-bottom: 10px; border-bottom: 1px solid var(--win-line);
   }
-  .shelf-item .app-icon {
-    width: 54px;
-    height: 54px;
-    border-radius: 13px;
-    box-shadow: var(--shadow-icon);
-  }
-  .shelf-name {
+  .lp-rows { display: grid; gap: 9px; }
+  .lp-row {
+    background: var(--win-surface);
+    border: 1px solid var(--win-line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
     font-size: 12.5px;
-    font-weight: 650;
-    color: var(--ink);
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
+  }
+  .lp-row code {
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: #7DD3FC; font-weight: 600;
+  }
+  .lp-row span { color: #CBD5E1; text-align: right; }
+  .lp-foot {
+    font-size: 12px; color: #64748B;
+    display: flex; justify-content: space-between; gap: 8px;
   }
 
   /* Sections */
@@ -320,100 +271,53 @@
     border-bottom: 1px solid var(--line);
   }
   .section-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
-    margin-bottom: 32px;
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: flex-end; gap: 16px; margin-bottom: 32px;
   }
-  .section-label {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    margin: 0 0 6px;
-    letter-spacing: 0.02em;
+  .pipe-kicker {
+    font-size: 12.5px; font-weight: 600; color: var(--muted);
+    margin: 0 0 10px; letter-spacing: -0.01em;
   }
+  .pipe-kicker .pipe-sep { color: #CBD5E1; margin: 0 6px; font-weight: 400; }
+  .pipe-kicker-dark { color: #94A3B8; }
+  .pipe-kicker-dark .pipe-sep { color: #475569; }
   .section-title {
-    font-size: clamp(23px, 3vw, 32px);
-    line-height: 1.24;
-    letter-spacing: -0.025em;
-    font-weight: 800;
-    margin: 0;
-    word-break: keep-all;
+    font-size: clamp(24px, 3.2vw, 34px); line-height: 1.22;
+    letter-spacing: -0.028em; font-weight: 800; margin: 0; word-break: keep-all;
   }
   .section-desc {
-    color: var(--ink-body);
-    font-size: 15.5px;
-    max-width: 58ch;
-    margin: 8px 0 0;
-    word-break: keep-all;
+    color: var(--ink-body); font-size: 15.5px;
+    max-width: 56ch; margin: 8px 0 0; word-break: keep-all;
   }
 
-  /* App Icon Common */
+  /* App Icons & Inline SVG OS Badges */
   .app-icon-pic { display: inline-flex; flex-shrink: 0; }
   .app-icon {
-    display: block;
-    object-fit: cover;
-    border-radius: 22.5%;
+    display: block; object-fit: cover; border-radius: 22.5%;
     box-shadow: var(--shadow-icon);
   }
-
-  /* Inline SVG OS & Platform Badges */
-  .os-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
+  .os-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .os-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3.5px 9px;
-    border-radius: 7px;
-    border: 1px solid var(--line-strong);
-    background: #FFFFFF;
-    color: var(--ink);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.2;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3.5px 9px; border-radius: 7px; border: 1px solid var(--line-strong);
+    background: #FFFFFF; color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.2;
   }
-  .os-badge .os-ico {
-    flex-shrink: 0;
-    color: var(--ink-body);
-  }
+  .os-badge .os-ico { flex-shrink: 0; color: var(--ink-body); }
   .os-badge.os-soon {
-    background: var(--bg-subtle);
-    border-style: dashed;
-    border-color: var(--line-strong);
-    color: var(--muted);
-    font-weight: 500;
+    background: var(--bg-subtle); border-style: dashed;
+    border-color: var(--line-strong); color: var(--muted); font-weight: 500;
   }
   .os-badge.os-soon .os-ico { color: var(--muted); opacity: 0.78; }
-  .os-soon-tag {
-    font-style: normal;
-    font-size: 10.5px;
-    color: var(--muted);
-    padding-left: 2px;
-  }
+  .os-soon-tag { font-style: normal; font-size: 10.5px; color: var(--muted); padding-left: 2px; }
 
-  /* Product Cards Grid */
+  /* Hub Product Cards (with 3-line short declarative bullets) */
   .product-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
   }
   .p-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-lg); padding: 26px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
     box-shadow: var(--shadow-card);
     transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
   }
@@ -422,493 +326,381 @@
     box-shadow: var(--shadow-card-hover);
     transform: translateY(-2px);
   }
-  .p-head {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 14px;
-  }
+  .p-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
   .p-head-text { flex: 1; min-width: 0; }
   .p-title-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 6px;
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
   }
-  .p-title {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
+  .p-title { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
   .p-title a { text-decoration: none; }
   .p-title a:hover { color: var(--accent); }
-  .p-subname {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    margin-left: 6px;
-  }
+  .p-subname { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 6px; }
   .stage-tag {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 6px;
-    border: 1px solid var(--line);
-    color: var(--ink-body);
-    background: var(--bg-subtle);
+    font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line);
+    color: var(--ink-body); background: var(--bg-subtle);
   }
-  .stage-tag.stage-live {
-    color: #065F46;
-    background: #ECFDF5;
-    border-color: #A7F3D0;
-  }
+  .stage-tag.stage-live { color: #065F46; background: #ECFDF5; border-color: #A7F3D0; }
   .p-tagline {
-    margin: 0 0 8px;
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--ink);
-    word-break: keep-all;
+    margin: 0 0 12px; font-size: 16px; font-weight: 750;
+    color: var(--ink); word-break: keep-all;
   }
-  .p-summary {
-    margin: 0;
-    font-size: 14.5px;
-    color: var(--ink-body);
-    word-break: keep-all;
+  .short-lines {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 5px; font-size: 14.5px; color: var(--ink-body);
+  }
+  .short-lines li {
+    position: relative; padding-left: 13px; word-break: keep-all;
+  }
+  .short-lines li::before {
+    content: "·"; position: absolute; left: 0; top: 0;
+    color: var(--accent); font-weight: 800;
   }
   .p-foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--line);
   }
-  .p-detail-link {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--ink-body);
-    text-decoration: none;
-  }
+  .p-detail-link { font-size: 13.5px; font-weight: 600; color: var(--ink-body); text-decoration: none; }
   .p-detail-link:hover { color: var(--accent); }
 
-  /* Catalog Extra Strip */
-  .catalog-strip {
-    margin-top: 32px;
-    padding: 22px 24px;
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-  }
-  .catalog-strip h3 {
-    margin: 0 0 14px;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .catalog-items {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-  }
-  .catalog-item {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 16px;
-    background: var(--bg-subtle);
-  }
-  .catalog-item h4 { margin: 0 0 4px; font-size: 16px; }
-  .catalog-item p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-body); }
-  .catalog-phil {
-    margin: 6px 0 10px;
-    font-size: 12.5px;
-    color: var(--muted);
-    display: grid;
-    gap: 3px;
-  }
-  .catalog-item a {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .catalog-item a:hover { text-decoration: underline; }
-
-  /* Subpage Layout */
-  .sub-hero {
-    padding: 48px 0 52px;
-    border-bottom: 1px solid var(--line);
-  }
+  /* Subpage Hero */
+  .sub-hero { padding: 48px 0 44px; }
   .sub-breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13.5px;
-    color: var(--muted);
-    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13.5px; color: var(--muted); margin-bottom: 22px;
   }
-  .sub-breadcrumb a {
-    text-decoration: none;
-    color: var(--ink-body);
-    font-weight: 600;
-  }
+  .sub-breadcrumb a { text-decoration: none; color: var(--ink-body); font-weight: 600; }
   .sub-breadcrumb a:hover { color: var(--accent); }
   .sub-hero-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 36px;
-    align-items: start;
+    display: grid; grid-template-columns: 1.25fr 0.75fr;
+    gap: 36px; align-items: start;
   }
-  .sub-identity {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 18px;
-  }
+  .sub-identity { display: flex; align-items: center; gap: 20px; margin-bottom: 18px; }
   .sub-identity h1 {
-    font-size: clamp(30px, 4.4vw, 44px);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    margin: 0 0 8px;
-    font-weight: 800;
+    font-size: clamp(30px, 4.4vw, 44px); line-height: 1.12;
+    letter-spacing: -0.03em; margin: 0 0 8px; font-weight: 800;
   }
   .sub-tagline {
-    font-size: clamp(18px, 2.2vw, 21px);
-    font-weight: 700;
-    color: var(--ink);
-    margin: 0 0 14px;
-    word-break: keep-all;
+    font-size: clamp(18px, 2.2vw, 22px); font-weight: 750;
+    color: var(--ink); margin: 0 0 14px; word-break: keep-all;
   }
-  .sub-summary {
-    font-size: 16px;
-    color: var(--ink-body);
-    margin: 0 0 26px;
-    max-width: 58ch;
-    word-break: keep-all;
-  }
+  .sub-lines { margin: 0 0 26px; display: grid; gap: 6px; font-size: 15.5px; color: var(--ink-body); }
+  .sub-lines p { margin: 0; word-break: keep-all; }
   .spec-box {
-    background: var(--bg-subtle);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 22px 24px;
+    background: var(--bg-subtle); border: 1px solid var(--line);
+    border-radius: var(--radius-lg); padding: 22px 24px;
   }
-  .spec-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 14px;
-  }
-  .spec-list li {
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line);
-  }
-  .spec-list li:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
-  }
+  .spec-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .spec-list li { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .spec-list li:last-child { padding-bottom: 0; border-bottom: 0; }
   .spec-k {
-    display: block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 3px;
+    display: block; font-family: "JetBrains Mono", monospace;
+    font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 3px;
   }
-  .spec-v {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-    word-break: keep-all;
-  }
+  .spec-v { font-size: 14px; font-weight: 600; color: var(--ink); word-break: keep-all; }
   .maker-note {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    font-size: 13.5px;
-    color: var(--muted);
-    word-break: keep-all;
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 13.5px; color: var(--muted); word-break: keep-all;
   }
 
-  /* Capabilities & Workflow */
-  .feature-grid {
+  /* slide_2.jpg Style ①~④ Quick Points Dark Summary Block */
+  .qp-section { padding: 8px 0 44px; border-bottom: 1px solid var(--line); }
+  .qp-panel {
+    background: #0D1015;
+    color: #F8FAFC;
+    border-radius: var(--radius-xl);
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 32px;
+    align-items: center;
+    box-shadow: var(--shadow-win);
+  }
+  .qp-title {
+    font-size: clamp(28px, 3.6vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    margin: 0;
+    word-break: keep-all;
+  }
+  .qp-list {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 13px;
+  }
+  .qp-item {
+    display: flex; align-items: baseline; gap: 12px;
+    font-size: 16px; line-height: 1.5; color: #E2E8F0;
+    word-break: keep-all;
+  }
+  .qp-num {
+    font-size: 17px; font-weight: 700; color: var(--accent-bright);
+    flex-shrink: 0;
+  }
+
+  /* Grok Build Feature Cards (slide_3 · slide_4 · slide_6) */
+  .grok-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 24px;
   }
-  .f-card {
+  .grok-card {
     background: #FFFFFF;
     border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 22px 24px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
   }
-  .f-tag {
+  .ui-stage {
+    background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bot) 100%);
+    padding: 24px 22px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 208px;
+  }
+  .mini-win {
+    width: 100%;
+    background: var(--win-bg);
+    color: #F1F5F9;
+    border: 1px solid var(--win-line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-win);
+    overflow: hidden;
+  }
+  .mw-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    background: #0E1116;
+    border-bottom: 1px solid var(--win-line);
     font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-    display: block;
-    margin-bottom: 8px;
+    font-size: 11.5px; color: #94A3B8;
   }
-  .f-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 750; letter-spacing: -0.015em; }
-  .f-card p { margin: 0; color: var(--ink-body); font-size: 14.5px; word-break: keep-all; }
+  .mw-dots { display: inline-flex; gap: 5px; flex-shrink: 0; }
+  .mw-dots i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .mw-dots .d-r { background: #FF5F56; }
+  .mw-dots .d-y { background: #FFBD2E; }
+  .mw-dots .d-g { background: #27C93F; }
+  .mw-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mw-badge {
+    font-size: 11px; font-weight: 600; color: #38BDF8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 2px 8px; border-radius: 999px;
+  }
 
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+  /* Mini-UI Variant 1: Command List (slide_6.jpg) */
+  .mw-cmd-list { padding: 6px 16px; }
+  .mw-cmd-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 13px;
   }
+  .mw-cmd-row:last-child { border-bottom: 0; }
+  .mw-cmd {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px; font-weight: 600; color: #4ADE80;
+    white-space: nowrap;
+  }
+  .mw-cmd-desc { color: #E2E8F0; text-align: right; font-size: 12.5px; word-break: keep-all; }
+
+  /* Mini-UI Variant 2: Terminal / Prompt Window (slide_4.jpg) */
+  .mw-term-body { padding: 14px 16px 16px; display: grid; gap: 11px; }
+  .mw-sub { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #64748B; }
+  .mw-prompt {
+    background: var(--win-surface);
+    border: 1px solid var(--win-line);
+    border-radius: 9px;
+    padding: 10px 12px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: #F8FAFC;
+  }
+  .mw-caret { font-family: "JetBrains Mono", monospace; color: #4ADE80; font-weight: 700; }
+  .mw-cursor { width: 7px; height: 14px; background: #4ADE80; border-radius: 1px; flex-shrink: 0; }
+  .mw-prompt-txt { word-break: keep-all; }
+  .mw-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .mw-chip {
+    font-family: "JetBrains Mono", monospace; font-size: 11px;
+    color: #94A3B8; background: rgba(255,255,255,0.05);
+    padding: 3px 8px; border-radius: 6px;
+  }
+
+  /* Mini-UI Variant 3: Diff / Status Card (slide_3.jpg) */
+  .mw-diff-body { padding: 13px 16px 15px; display: grid; gap: 8px; font-size: 12.5px; }
+  .mw-diff-line {
+    padding: 8px 11px; border-radius: 8px;
+    font-family: "Pretendard Variable", "JetBrains Mono", sans-serif;
+    word-break: keep-all;
+  }
+  .mw-diff-before {
+    background: rgba(248, 113, 113, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.24);
+    color: #FECACA;
+  }
+  .mw-diff-after {
+    background: rgba(74, 222, 128, 0.13);
+    border: 1px solid rgba(74, 222, 128, 0.28);
+    color: #DCFCE7; font-weight: 600;
+  }
+  .mw-diff-foot {
+    font-family: "JetBrains Mono", monospace; font-size: 11px;
+    color: #94A3B8; padding-top: 2px;
+  }
+
+  /* Grok Copy Bottom Body */
+  .grok-body { padding: 26px 28px 30px; }
+  .grok-h3 {
+    font-size: clamp(22px, 2.6vw, 28px);
+    line-height: 1.22;
+    letter-spacing: -0.028em;
+    font-weight: 800;
+    margin: 0 0 16px;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .grok-lines { display: grid; gap: 6px; }
+  .grok-line {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.56;
+    color: var(--ink-body);
+    word-break: keep-all;
+  }
+
+  /* Steps */
+  .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .step-card {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 22px 24px;
+    background: #FFFFFF; border: 1px solid var(--line);
+    border-radius: var(--radius-md); padding: 22px 24px;
   }
   .step-num {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 10px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    font-weight: 700; color: var(--accent); margin-bottom: 10px;
   }
   .step-card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 750; }
   .step-card p { margin: 0; font-size: 14.5px; color: var(--ink-body); word-break: keep-all; }
 
-  /* Plans */
+  /* Pricing Plans (slide_5 clean dark/bordered contrast) */
   .plans-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 18px;
-    align-items: stretch;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 18px; align-items: stretch;
   }
   .plan-card {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
+    background: #FFFFFF; border: 1px solid var(--line);
+    border-radius: var(--radius-lg); padding: 26px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
   }
-  .plan-card.featured {
-    border-color: var(--ink);
-    box-shadow: var(--shadow-card-hover);
-  }
+  .plan-card.featured { border: 2px solid var(--ink); box-shadow: var(--shadow-card-hover); }
   .plan-name { margin: 0; font-size: 19px; font-weight: 800; }
-  .plan-price-row {
-    margin: 10px 0 8px;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .plan-price { font-size: 27px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .plan-price-row { margin: 10px 0 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .plan-price { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
   .plan-cadence { font-size: 13px; color: var(--muted); }
-  .plan-summary { margin: 0 0 16px; font-size: 14px; color: var(--ink-body); word-break: keep-all; }
+  .plan-summary { margin: 0 0 16px; font-size: 14.5px; color: var(--ink-body); word-break: keep-all; }
   .plan-features {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 8px;
-    font-size: 13.5px;
-    color: var(--ink-body);
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 8px; font-size: 13.5px; color: var(--ink-body);
   }
-  .plan-features li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .plan-features li::before {
-    content: "—";
-    color: var(--muted);
-    flex-shrink: 0;
-  }
+  .plan-features li { display: flex; align-items: flex-start; gap: 8px; }
+  .plan-features li::before { content: "✓"; color: var(--accent); font-weight: 700; flex-shrink: 0; }
   .plan-card .btn { width: 100%; }
 
-  /* Sibling Shelf Strip */
-  .sibling-shelf {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 14px;
+  /* Catalog Extra Strip */
+  .catalog-strip {
+    margin-top: 32px; padding: 22px 24px;
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--radius-md);
   }
-  .sibling-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 6px 12px 6px 8px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: #FFFFFF;
-    color: var(--ink-body);
-  }
-  .sibling-chip img {
-    width: 20px;
-    height: 20px;
-    border-radius: 5px;
-  }
-  .sibling-chip:hover, .sibling-chip.active {
-    border-color: var(--ink);
-    color: var(--ink);
-  }
+  .catalog-strip h3 { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--muted); }
+  .catalog-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .catalog-item { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--bg-subtle); }
+  .catalog-item h4 { margin: 0 0 4px; font-size: 16px; }
+  .catalog-item p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-body); }
+  .catalog-phil { margin: 6px 0 10px; font-size: 12.5px; color: var(--muted); display: grid; gap: 3px; }
+  .catalog-item a { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
 
-  /* Studio Inquiry Banner */
+  /* Sibling Strip & CTA Banner */
+  .sibling-shelf { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .sibling-chip {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-size: 13px; font-weight: 600; padding: 6px 12px 6px 8px;
+    border-radius: 10px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink-body);
+  }
+  .sibling-chip img { width: 20px; height: 20px; border-radius: 5px; }
+  .sibling-chip:hover, .sibling-chip.active { border-color: var(--ink); color: var(--ink); }
+
   .cta-banner {
-    background: var(--bg-subtle);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 32px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    background: var(--bg-subtle); border: 1px solid var(--line);
+    border-radius: var(--radius-lg); padding: 32px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
   }
   .cta-banner h2 { margin: 0 0 6px; font-size: clamp(20px, 2.5vw, 26px); font-weight: 800; }
   .cta-banner p { margin: 0; color: var(--ink-body); font-size: 15px; max-width: 54ch; word-break: keep-all; }
 
   /* Footer */
   .site-footer {
-    border-top: 1px solid var(--line);
-    padding: 40px 0 52px;
-    background: #FFFFFF;
-    color: var(--muted);
-    font-size: 13.5px;
+    border-top: 1px solid var(--line); padding: 40px 0 52px;
+    background: #FFFFFF; color: var(--muted); font-size: 13.5px;
   }
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-  }
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  .footer-links a {
-    color: var(--ink-body);
-    text-decoration: none;
-    font-weight: 500;
-  }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  .footer-links a { color: var(--ink-body); text-decoration: none; font-weight: 500; }
   .footer-links a:hover { color: var(--accent); }
 
   /* Live Cloud Inquiry Modal */
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(15, 23, 42, 0.48);
-    backdrop-filter: blur(3px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
   }
   .modal-backdrop[hidden] { display: none !important; }
   .modal-card {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    max-width: 500px;
-    width: 100%;
-    max-height: 92vh;
-    overflow-y: auto;
-    padding: 28px;
-    box-shadow: var(--shadow-modal);
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px;
+    max-width: 500px; width: 100%; max-height: 92vh; overflow-y: auto;
+    padding: 28px; box-shadow: var(--shadow-modal);
   }
-  .modal-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
   .modal-head h3 { margin: 4px 0 0; font-size: 20px; font-weight: 800; }
   .modal-close {
-    background: var(--bg-subtle);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    width: 34px;
-    height: 34px;
-    font-size: 18px;
-    cursor: pointer;
-    color: var(--ink-body);
+    background: var(--bg-subtle); border: 1px solid var(--line);
+    border-radius: 8px; width: 34px; height: 34px; font-size: 18px; cursor: pointer; color: var(--ink-body);
   }
   .form-grid { display: grid; gap: 13px; }
-  .field label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 5px;
-  }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
   .field input, .field select, .field textarea {
-    width: 100%;
-    font-family: inherit;
-    font-size: 14.5px;
-    padding: 10px 12px;
-    border-radius: 9px;
-    border: 1px solid var(--line-strong);
-    background: #FFFFFF;
-    color: var(--ink);
+    width: 100%; font-family: inherit; font-size: 14.5px; padding: 10px 12px;
+    border-radius: 9px; border: 1px solid var(--line-strong); background: #FFFFFF; color: var(--ink);
   }
-  .field input:focus, .field select:focus, .field textarea:focus {
-    outline: none;
-    border-color: var(--ink);
-  }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); }
   .hp-trap {
-    position: absolute !important;
-    left: -9999px !important;
-    width: 1px !important;
-    height: 1px !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
+    position: absolute !important; left: -9999px !important;
+    width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important;
   }
-  .modal-note {
-    font-size: 12.5px;
-    color: var(--muted);
-    margin: 4px 0 0;
-  }
+  .modal-note { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
   .modal-result {
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: var(--accent-soft);
-    border: 1px solid #BFDBFE;
-    font-size: 13.5px;
-    color: var(--ink);
+    margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+    background: var(--accent-soft); border: 1px solid #BAE6FD; font-size: 13.5px; color: var(--ink);
   }
-  .modal-result.is-error {
-    background: #FEF2F2;
-    border-color: #FECACA;
-    color: #991B1B;
-  }
+  .modal-result.is-error { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
   .modal-result[hidden] { display: none !important; }
 
-  @media (max-width: 920px) {
-    .app-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .hero-top, .sub-hero-grid { grid-template-columns: 1fr; }
+  @media (max-width: 940px) {
+    .lineup-board { grid-template-columns: 1fr; }
+    .lineup-list { border-right: 0; border-bottom: 1px solid var(--win-line); }
+    .hero-top, .sub-hero-grid, .qp-panel { grid-template-columns: 1fr; }
     .studio-mark { display: none; }
-    .product-grid, .feature-grid, .steps-grid { grid-template-columns: 1fr; }
+    .product-grid, .grok-grid, .steps-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     .nav-links { display: none; }
-    .app-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 14px; gap: 8px; }
-    .shelf-item .app-icon { width: 46px; height: 46px; }
+    .lineup-stage { padding: 14px; }
+    .lineup-list { grid-template-columns: 1fr; padding: 16px; }
+    .qp-panel { padding: 26px 22px; }
     .hero { padding: 44px 0 36px; }
     .section { padding: 48px 0; }
+    .grok-body { padding: 22px 20px 24px; }
     .cta-banner { padding: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -926,10 +718,10 @@
       </a>
       <div class="header-right">
         <nav class="nav-links" aria-label="Product navigation">
-          <a href="../">&larr; <span data-i18n-ko>스튜디오 홈</span><span data-i18n-en>All Tools</span></a>
-          <a href="#capabilities"><span data-i18n-ko>주요 기능</span><span data-i18n-en>Capabilities</span></a>
-          <a href="#workflow"><span data-i18n-ko>작동 순서</span><span data-i18n-en>How It Works</span></a>
-          <a href="#plans"><span data-i18n-ko>이용 안내</span><span data-i18n-en>Plans</span></a>
+          <a href="../">&larr; <span data-i18n-ko>전체 도구</span><span data-i18n-en>All Tools</span></a>
+          <a href="#capabilities"><span data-i18n-ko>기능 소개</span><span data-i18n-en>Features</span></a>
+          <a href="#workflow"><span data-i18n-ko>쓰는 순서</span><span data-i18n-en>Steps</span></a>
+          <a href="#plans"><span data-i18n-ko>요금 · 다운로드</span><span data-i18n-en>Plans</span></a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language switch">
     <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true">KR</button>
@@ -961,11 +753,15 @@
                 <div class="os-badges" aria-label="Supported platforms"><span class="os-badge" data-platform="macos" data-platform-status="ready"><svg class="os-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M11.66 8.53c-.01-1.64 1.34-2.43 1.4-2.47-.77-1.12-1.95-1.27-2.37-1.29-1-.1-1.97.6-2.48.6-.52 0-1.3-.59-2.15-.57-1.1.02-2.12.64-2.69 1.63-1.15 2-.29 4.95.82 6.57.55.79 1.2 1.68 2.06 1.65.83-.03 1.14-.53 2.14-.53 1 0 1.28.53 2.15.51.89-.01 1.45-.8 1.99-1.6.63-.92.89-1.81.9-1.86-.02-.01-1.76-.68-1.77-2.64zM10.02 3.68c.45-.55.76-1.31.67-2.08-.65.03-1.45.44-1.92.98-.41.48-.78 1.26-.68 2 .73.06 1.47-.37 1.93-.9z"/></svg><span>macOS</span></span><span class="os-badge os-soon" data-platform="windows" data-platform-status="soon" title="Windows 확장 예정 / Coming soon"><svg class="os-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M2 2.5h5.5V8H2V2.5zm6.5 0H14V8H8.5V2.5zM2 9h5.5v5.5H2V9zm6.5 0H14v5.5H8.5V9z"/></svg><span>Windows</span><em class="os-soon-tag"><span data-i18n-ko>예정</span><span data-i18n-en>Soon</span></em></span></div>
               </div>
             </div>
-            <p class="sub-tagline"><span data-i18n-ko>어떤 앱이나 전체화면 위에도 단축키(⌃⌥A)로 밑줄·레이저·메모를 얹고 Esc로 흔적 없이 치웁니다.</span><span data-i18n-en>Drops a laser pointer, 6-color pen, and sticky notes over any macOS window — then clears without a trace.</span></p>
-            <p class="sub-summary"><span data-i18n-ko>PDF, 브라우저, 코드 에디터, 발표 화면 위에 투명 레이어를 내려 문장을 따라 읽고 바로 표시합니다. 파일 저장이나 네트워크 연결을 하지 않으며 접근성·화면 기록 권한도 요구하지 않습니다.</span><span data-i18n-en>Press ⌃⌥A over PDFs, browsers, code, or full-screen slides to mark lines and pin quick notes in memory. Writes zero files to disk, makes zero network calls, and asks for zero macOS privacy permissions.</span></p>
+            <p class="sub-tagline"><span data-i18n-ko>읽고 있는 화면 위에 바로 밑줄을 긋고 Esc 한 번으로 깨끗이 치웁니다.</span><span data-i18n-en>Draw right over whatever you are reading, then clear it in one key.</span></p>
+            <div class="sub-lines">
+              <p><span data-i18n-ko>⌃⌥A를 누르면 보던 PDF·웹·코드 위에 투명 종이가 내려앉습니다.</span><span data-i18n-en>Press ⌃⌥A to drop a clear layer over any PDF, browser, or IDE.</span></p>
+<p><span data-i18n-ko>레이저로 줄을 짚고 6가지 색 펜과 포스트잇을 바로 붙입니다.</span><span data-i18n-en>Follow lines with a laser, underline in 6 colors, or drop a note.</span></p>
+<p><span data-i18n-ko>시스템 권한을 하나도 안 묻고 내 컴퓨터에 파일도 안 남깁니다.</span><span data-i18n-en>Asks for zero macOS permissions and leaves zero files behind.</span></p>
+            </div>
             <div class="cta-row">
               <a class="btn btn-primary" href="https://corp-productivu.github.io/any-memo-releases/#download"><span data-i18n-ko>macOS용 다운로드</span><span data-i18n-en>Download for macOS</span> <small class="btn-sub"><span data-i18n-ko>v0.1.0 · 무료</span><span data-i18n-en>v0.1.0 · Free</span></small></a>
-              <a class="btn btn-secondary" href="https://corp-productivu.github.io/any-memo-releases/"><span data-i18n-ko>전용 배포 페이지</span><span data-i18n-en>Release Notes &amp; DMG</span></a>
+              <a class="btn btn-secondary" href="https://corp-productivu.github.io/any-memo-releases/"><span data-i18n-ko>전용 배포 페이지</span><span data-i18n-en>Release Page</span></a>
               <a class="btn btn-ghost" href="https://corp-productivu.github.io/any-memo-releases/PRIVACY.html"><span data-i18n-ko>개인정보 처리방침</span><span data-i18n-en>Privacy Policy</span> &nearr;</a>
             </div>
           </div>
@@ -974,52 +770,195 @@
             <ul class="spec-list">
               <li>
       <span class="spec-k"><span data-i18n-ko>실행 환경</span><span data-i18n-en>System</span></span>
-      <span class="spec-v"><span data-i18n-ko>macOS 12+ (Apple Silicon &amp; Intel 유니버설 앱)</span><span data-i18n-en>macOS 12+ Universal (Apple Silicon &amp; Intel)</span></span>
+      <span class="spec-v"><span data-i18n-ko>macOS 12+ (Apple Silicon · Intel 유니버설 앱)</span><span data-i18n-en>macOS 12+ Universal (Apple Silicon &amp; Intel)</span></span>
     </li>
 <li>
-      <span class="spec-k"><span data-i18n-ko>도구 전환</span><span data-i18n-en>Tools</span></span>
-      <span class="spec-v"><span data-i18n-ko>⌃⌥A 호출 · L 레이저 · P 펜(1~6색) · M 메모</span><span data-i18n-en>⌃⌥A toggle · L laser · P pen (1–6) · M memo</span></span>
+      <span class="spec-k"><span data-i18n-ko>단축키</span><span data-i18n-en>Keys</span></span>
+      <span class="spec-v"><span data-i18n-ko>⌃⌥A 켜기 · L 레이저 · P 펜(1~6) · M 메모 · Esc 끄기</span><span data-i18n-en>⌃⌥A toggle · L laser · P pen (1–6) · M memo · Esc</span></span>
     </li>
 <li>
-      <span class="spec-k"><span data-i18n-ko>시스템 권한</span><span data-i18n-en>Permissions</span></span>
-      <span class="spec-v"><span data-i18n-ko>요구 권한 0개 · 디스크/네트워크 기록 없음</span><span data-i18n-en>Zero TCC permissions · RAM-only, offline</span></span>
+      <span class="spec-k"><span data-i18n-ko>권한 · 저장</span><span data-i18n-en>Privacy</span></span>
+      <span class="spec-v"><span data-i18n-ko>요구 권한 0개 · 인터넷 연결 없음 · 파일 저장 없음</span><span data-i18n-en>0 permissions · Offline · Nothing written to disk</span></span>
     </li>
             </ul>
-            <p class="maker-note"><span data-i18n-ko>긴 논문과 기술 문서를 화면으로 읽을 때 종이 위에서 펜 끝으로 줄을 짚어가던 감각을 그대로 구현했습니다.</span><span data-i18n-en>Made for tracing dense papers, specs, and diffs on screen the way a pen tip follows a printed line.</span></p>
+            <p class="maker-note"><span data-i18n-ko>긴 논문과 기획서를 모니터로 읽을 때 연필로 줄을 짚어가던 손맛이 그리워서 만들었습니다.</span><span data-i18n-en>Built for tracing dense papers on screen the way a pencil follows print.</span></p>
           </aside>
         </div>
       </div>
     </section>
 
+    <section class="qp-section" aria-label="Key takeaways">
+    <div class="wrap">
+      <div class="qp-panel">
+        <div class="qp-head">
+          <p class="pipe-kicker pipe-kicker-dark">
+            <span data-i18n-ko>AnyMemo <span class="pipe-sep">|</span> 핵심 네 가지</span>
+            <span data-i18n-en>AnyMemo <span class="pipe-sep">|</span> Four Key Shifts</span>
+          </p>
+          <h2 class="qp-title">
+            <span data-i18n-ko>그럼 뭐가<br /><span class="hl-bright">달라지나요</span></span>
+            <span data-i18n-en>What changes<br /><span class="hl-bright">on your desk</span></span>
+          </h2>
+        </div>
+        <ol class="qp-list">
+          <li class="qp-item">
+        <span class="qp-num" aria-hidden="true">①</span>
+        <span class="qp-txt"><span data-i18n-ko>전체화면 앱이든 PDF든 ⌃⌥A 한 번이면 바로 위에 그립니다</span><span data-i18n-en>⌃⌥A draws over any window, Space, or full-screen app</span></span>
+      </li>
+<li class="qp-item">
+        <span class="qp-num" aria-hidden="true">②</span>
+        <span class="qp-txt"><span data-i18n-ko>한글 입력 상태에서도 L·P·M 키 한 번으로 도구가 바뀝니다</span><span data-i18n-en>Single-key L, P, M shortcuts work even in Korean IME mode</span></span>
+      </li>
+<li class="qp-item">
+        <span class="qp-num" aria-hidden="true">③</span>
+        <span class="qp-txt"><span data-i18n-ko>접근성이나 화면 기록 같은 민감한 권한을 전혀 묻지 않습니다</span><span data-i18n-en>Requires zero Accessibility or Screen Recording permissions</span></span>
+      </li>
+<li class="qp-item">
+        <span class="qp-num" aria-hidden="true">④</span>
+        <span class="qp-txt"><span data-i18n-ko>Esc를 누르면 방금 읽던 창으로 아무 흔적 없이 돌아갑니다</span><span data-i18n-en>Press Esc and your screen is back to normal with zero clutter</span></span>
+      </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
     <section class="section" id="capabilities">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-label"><span data-i18n-ko>기능 명세</span><span data-i18n-en>Capabilities</span></p>
-            <h2 class="section-title"><span data-i18n-ko>무엇을 어떻게 처리하나요</span><span data-i18n-en>What It Handles</span></h2>
+            <p class="pipe-kicker">
+              <span data-i18n-ko>AnyMemo <span class="pipe-sep">|</span> 핵심 기능</span>
+              <span data-i18n-en>AnyMemo <span class="pipe-sep">|</span> What It Does</span>
+            </p>
+            <h2 class="section-title">
+              <span data-i18n-ko>화면으로 보는 <span class="hl">네 가지 핵심</span></span>
+              <span data-i18n-en>Four Core Workflows, <span class="hl">Up Close</span></span>
+            </h2>
           </div>
         </div>
-        <div class="feature-grid">
-          <div class="f-card">
-      <span class="f-tag">LASER · L</span>
-      <h3><span data-i18n-ko>스스로 사라지는 시선 가이드 레이저</span><span data-i18n-en>Self-fading reading laser</span></h3>
-      <p><span data-i18n-ko>마우스를 누른 채 줄을 따라가면 잔상이 시선을 잡아준 뒤 지울 필요 없이 자연스럽게 사라집니다.</span><span data-i18n-en>Hold and drag along a sentence; the glowing trail guides your eye or audience and fades out automatically.</span></p>
+        <div class="grok-grid">
+          <article class="grok-card">
+    <div class="ui-stage">
+      <div class="mini-win">
+        <div class="mw-bar"><span class="mw-dots" aria-hidden="true"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></span><span class="mw-title">anymemo — ⌃⌥A active</span></div>
+        <div class="mw-cmd-list"><div class="mw-cmd-row">
+          <code class="mw-cmd">L  (레이저)</code>
+          <span class="mw-cmd-desc"><span data-i18n-ko>따라 읽고 저절로 사라지는 빛 궤적</span><span data-i18n-en>Self-fading reading laser trail</span></span>
+        </div><div class="mw-cmd-row">
+          <code class="mw-cmd">P + 1~6</code>
+          <span class="mw-cmd-desc"><span data-i18n-ko>여섯 가지 색 자유 밑줄과 동그라미</span><span data-i18n-en>Freehand pen in 6 instant colors</span></span>
+        </div><div class="mw-cmd-row">
+          <code class="mw-cmd">M  (포스트잇)</code>
+          <span class="mw-cmd-desc"><span data-i18n-ko>읽던 문단 옆에 바로 붙이는 메모</span><span data-i18n-en>Drop a quick sticky note anywhere</span></span>
+        </div></div>
+      </div>
     </div>
-<div class="f-card">
-      <span class="f-tag">PEN · P</span>
-      <h3><span data-i18n-ko>한·영 입력기 무관 6색 자유 마킹</span><span data-i18n-en>6-color pen independent of IME state</span></h3>
-      <p><span data-i18n-ko>한글 입력 상태에서도 물리 키코드로 L·P·M과 숫자 1~6 색상이 즉시 전환되어 끊김 없이 밑줄을 긋습니다.</span><span data-i18n-en>Uses physical keycodes so L, P, M, and colors 1–6 switch instantly regardless of Korean or English input mode.</span></p>
+    <div class="grok-body">
+      <p class="pipe-kicker">
+        <span data-i18n-ko>AnyMemo <span class="pipe-sep">|</span> 레이저 · 펜</span>
+        <span data-i18n-en>AnyMemo <span class="pipe-sep">|</span> Laser &amp; Pen</span>
+      </p>
+      <h3 class="grok-h3">
+        <span data-i18n-ko>눈이 미끄러질 때<br /><span class="hl">줄 위에 바로</span> 긋습니다</span>
+        <span data-i18n-en>Keep your eyes<br /><span class="hl">locked on the line</span></span>
+      </h3>
+      <div class="grok-lines">
+        <p class="grok-line"><span data-i18n-ko>마우스를 끌면 빛나는 레이저 선이 시선을 붙잡고 스르르 사라집니다.</span><span data-i18n-en>Drag the laser to pace your reading; the trail fades on its own.</span></p>
+<p class="grok-line"><span data-i18n-ko>중요한 숫자와 문장에는 6가지 색 펜으로 동그라미를 칩니다.</span><span data-i18n-en>Switch to the 6-color pen to underline or circle key numbers.</span></p>
+<p class="grok-line"><span data-i18n-ko>발표할 때 화면 공유 위에 바로 줄을 그어 설명하기에도 좋습니다.</span><span data-i18n-en>Works great on shared screens when walking teammates through specs.</span></p>
+      </div>
     </div>
-<div class="f-card">
-      <span class="f-tag">MEMO · M</span>
-      <h3><span data-i18n-ko>창 전환 없이 붙이는 임시 포스트잇</span><span data-i18n-en>Floating scratchpad notes</span></h3>
-      <p><span data-i18n-ko>읽는 도중 기억해 둘 수치나 질문을 화면 귀퉁이에 바로 적어 두고 드래그해 배치합니다.</span><span data-i18n-en>Drop a quick note beside the paragraph you are reading without Cmd-Tabbing into another note app.</span></p>
+  </article>
+<article class="grok-card">
+    <div class="ui-stage">
+      <div class="mini-win">
+        <div class="mw-bar"><span class="mw-dots" aria-hidden="true"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></span><span class="mw-title">anymemo — palette</span></div>
+        <div class="mw-term-body">
+          <div class="mw-sub">IME: 한국어 두벌식 · keycode direct match</div>
+          <div class="mw-prompt"><span class="mw-caret">&gt;</span><span class="mw-cursor" aria-hidden="true"></span><span class="mw-prompt-txt"><span data-i18n-ko>[L] 레이저   [P] 펜 ●●●●●●   [M] 메모   [C] 지우기</span><span data-i18n-en>[L] Laser   [P] Pen ●●●●●●   [M] Memo   [C] Clear</span></span></div>
+          <div class="mw-chips"><span class="mw-chip">⌃⌥A 켜기</span><span class="mw-chip">1~6 색상</span><span class="mw-chip">Esc 끄기</span></div>
+        </div>
+      </div>
     </div>
-<div class="f-card">
-      <span class="f-tag">ZERO TCC</span>
-      <h3><span data-i18n-ko>권한 요청 0개 · 완전 오프라인</span><span data-i18n-en>Zero permissions, zero residue</span></h3>
-      <p><span data-i18n-ko>표준 Carbon 단축키 API와 자체 투명 창만 사용해 다른 앱의 화면이나 키 입력을 일절 읽지 않습니다.</span><span data-i18n-en>Uses standard RegisterEventHotKey and draws only its own transparent layer — never reads other apps.</span></p>
+    <div class="grok-body">
+      <p class="pipe-kicker">
+        <span data-i18n-ko>AnyMemo <span class="pipe-sep">|</span> 단축키</span>
+        <span data-i18n-en>AnyMemo <span class="pipe-sep">|</span> Shortcuts</span>
+      </p>
+      <h3 class="grok-h3">
+        <span data-i18n-ko>한글 자판 상태에서도<br /><span class="hl">한 키로 바로</span> 바뀝니다</span>
+        <span data-i18n-en>Switches tools in 1 key,<br /><span class="hl">even in Korean IME</span></span>
+      </h3>
+      <div class="grok-lines">
+        <p class="grok-line"><span data-i18n-ko>단축키가 안 먹혀서 한/영 키를 다시 누를 필요가 없습니다.</span><span data-i18n-en>Never fumble with input-source switching mid-thought.</span></p>
+<p class="grok-line"><span data-i18n-ko>자판 위치 그대로 인식해 L·P·M과 색상이 0.1초 만에 바뀝니다.</span><span data-i18n-en>Reads physical key positions so L, P, M, and 1–6 always fire.</span></p>
+<p class="grok-line"><span data-i18n-ko>다 읽었으면 Esc 한 번으로 치우고 원래 창을 바로 클릭합니다.</span><span data-i18n-en>Tap Esc once and click right back into the app underneath.</span></p>
+      </div>
     </div>
+  </article>
+<article class="grok-card">
+    <div class="ui-stage">
+    <div class="mini-win">
+      <div class="mw-bar">
+        <span class="mw-dots" aria-hidden="true"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></span>
+        <span class="mw-title">paper_v4.pdf — screen margin</span>
+        <span class="mw-badge"><span data-i18n-ko>메모 2개 떠 있음</span><span data-i18n-en>2 notes pinned</span></span>
+      </div>
+      <div class="mw-diff-body">
+        <div class="mw-diff-line mw-diff-before"><span data-i18n-ko>본문 3.2절 표 — 표본 수 N=1,240 기준</span><span data-i18n-en>Section 3.2 Table — Sample size N=1,240</span></div>
+        <div class="mw-diff-line mw-diff-after"><span data-i18n-ko>📌 메모: 부록 B 숫자와 맞는지 이따가 다시 확인!</span><span data-i18n-en>📌 Note: Cross-check this number with Appendix B!</span></div>
+        <div class="mw-diff-foot"><span data-i18n-ko>창 전환 0회 · 읽던 위치 그대로 유지</span><span data-i18n-en>0 window switches · Eyes stay on the page</span></div>
+      </div>
+    </div>
+  </div>
+    <div class="grok-body">
+      <p class="pipe-kicker">
+        <span data-i18n-ko>AnyMemo <span class="pipe-sep">|</span> 포스트잇</span>
+        <span data-i18n-en>AnyMemo <span class="pipe-sep">|</span> Quick Notes</span>
+      </p>
+      <h3 class="grok-h3">
+        <span data-i18n-ko>다른 메모장 안 열고<br /><span class="hl">읽던 자리에</span> 붙입니다</span>
+        <span data-i18n-en>Jot a quick thought<br /><span class="hl">right beside the text</span></span>
+      </h3>
+      <div class="grok-lines">
+        <p class="grok-line"><span data-i18n-ko>논문 읽다 떠오른 생각을 적으려고 창을 옮기면 흐름이 끊깁니다.</span><span data-i18n-en>Cmd-Tabbing to a notes app breaks reading concentration.</span></p>
+<p class="grok-line"><span data-i18n-ko>M을 눌러 문단 옆 여백에 바로 적어 두고 원하는 곳으로 옮깁니다.</span><span data-i18n-en>Press M to pin a note in the margin and drag it anywhere.</span></p>
+<p class="grok-line"><span data-i18n-ko>다 쓴 메모는 닫는 순간 메모리에서 깔끔하게 비워집니다.</span><span data-i18n-en>Dismiss it when done — zero leftover scratch files on your Mac.</span></p>
+      </div>
+    </div>
+  </article>
+<article class="grok-card">
+    <div class="ui-stage">
+      <div class="mini-win">
+        <div class="mw-bar"><span class="mw-dots" aria-hidden="true"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></span><span class="mw-title">macOS — privacy &amp; security</span></div>
+        <div class="mw-cmd-list"><div class="mw-cmd-row">
+          <code class="mw-cmd">화면 기록: 불필요</code>
+          <span class="mw-cmd-desc"><span data-i18n-ko>다른 창 화면을 캡처하지 않음</span><span data-i18n-en>Never captures screen pixels</span></span>
+        </div><div class="mw-cmd-row">
+          <code class="mw-cmd">손쉬운 사용: 불필요</code>
+          <span class="mw-cmd-desc"><span data-i18n-ko>키보드 입력을 감시하지 않음</span><span data-i18n-en>Never monitors keystrokes</span></span>
+        </div><div class="mw-cmd-row">
+          <code class="mw-cmd">네트워크: 0건</code>
+          <span class="mw-cmd-desc"><span data-i18n-ko>완전 오프라인 · 메모리에서만 동작</span><span data-i18n-en>100% offline, RAM-only</span></span>
+        </div></div>
+      </div>
+    </div>
+    <div class="grok-body">
+      <p class="pipe-kicker">
+        <span data-i18n-ko>AnyMemo <span class="pipe-sep">|</span> 무권한 · 보안</span>
+        <span data-i18n-en>AnyMemo <span class="pipe-sep">|</span> Zero Permissions</span>
+      </p>
+      <h3 class="grok-h3">
+        <span data-i18n-ko>시스템 권한 요청이<br /><span class="hl">단 하나도</span> 없습니다</span>
+        <span data-i18n-en>Mac privacy prompts:<br /><span class="hl">literally zero</span></span>
+      </h3>
+      <div class="grok-lines">
+        <p class="grok-line"><span data-i18n-ko>화면 기록 권한도, 손쉬운 사용 권한도 전혀 달라고 하지 않습니다.</span><span data-i18n-en>Never asks for Screen Recording, Accessibility, or Input Monitoring.</span></p>
+<p class="grok-line"><span data-i18n-ko>다른 앱의 글자를 엿보지 않고 내 투명 창 위에만 선을 그립니다.</span><span data-i18n-en>Draws strictly on its own clear layer and never reads your screen.</span></p>
+<p class="grok-line"><span data-i18n-ko>인터넷 연결 코드 자체가 없어 회사 맥북에서도 안심하고 씁니다.</span><span data-i18n-en>Contains zero networking code — safe for locked-down work Macs.</span></p>
+      </div>
+    </div>
+  </article>
         </div>
       </div>
     </section>
@@ -1028,25 +967,28 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-label"><span data-i18n-ko>실행 흐름</span><span data-i18n-en>Workflow</span></p>
-            <h2 class="section-title"><span data-i18n-ko>세 단계로 끝나는 사용 흐름</span><span data-i18n-en>Three Steps, Start to Finish</span></h2>
+            <p class="pipe-kicker">
+              <span data-i18n-ko>AnyMemo <span class="pipe-sep">|</span> 사용 순서</span>
+              <span data-i18n-en>AnyMemo <span class="pipe-sep">|</span> Three Steps</span>
+            </p>
+            <h2 class="section-title"><span data-i18n-ko>처음 켜고 끝내기까지 3단계</span><span data-i18n-en>Three Steps, Start to Finish</span></h2>
           </div>
         </div>
         <div class="steps-grid">
           <div class="step-card">
       <div class="step-num">01</div>
-      <h3><span data-i18n-ko>읽던 화면 그대로 ⌃⌥A</span><span data-i18n-en>Press ⌃⌥A over any app</span></h3>
-      <p><span data-i18n-ko>전체화면 앱과 모든 Space 위에 투명 오버레이가 즉시 내려앉습니다.</span><span data-i18n-en>A transparent drawing layer appears across spaces and full-screen windows.</span></p>
+      <h3><span data-i18n-ko>보던 화면에서 ⌃⌥A</span><span data-i18n-en>Press ⌃⌥A anywhere</span></h3>
+      <p><span data-i18n-ko>어떤 앱 위에 있든 투명한 독서 판이 바로 내려앉습니다.</span><span data-i18n-en>Drops a transparent sheet over any window or slide.</span></p>
     </div>
 <div class="step-card">
       <div class="step-num">02</div>
-      <h3><span data-i18n-ko>L · P · M 키로 표시 및 메모</span><span data-i18n-en>Mark with L, P, M and 1–6</span></h3>
-      <p><span data-i18n-ko>레이저로 줄을 짚고 중요 수식·문단에 밑줄을 긋거나 짧은 메모를 남깁니다.</span><span data-i18n-en>Pace lines with the laser, circle key figures, or pin a temporary note.</span></p>
+      <h3><span data-i18n-ko>L·P·M으로 줄 짚기</span><span data-i18n-en>Mark with L, P, M</span></h3>
+      <p><span data-i18n-ko>레이저로 읽고 펜으로 밑줄 긋고 여백에 메모를 붙입니다.</span><span data-i18n-en>Pace with the laser, underline key lines, pin quick notes.</span></p>
     </div>
 <div class="step-card">
       <div class="step-num">03</div>
-      <h3><span data-i18n-ko>Esc로 즉시 복귀</span><span data-i18n-en>Press Esc to clear away</span></h3>
-      <p><span data-i18n-ko>오버레이가 닫히며 원래 읽던 창으로 포커스가 돌아가고 아무 파일도 남기지 않습니다.</span><span data-i18n-en>Focus returns to the underlying window untouched, with nothing written to disk.</span></p>
+      <h3><span data-i18n-ko>Esc로 흔적 없이 닫기</span><span data-i18n-en>Press Esc to clear</span></h3>
+      <p><span data-i18n-ko>끄는 순간 원래 화면으로 돌아가며 아무 파일도 안 남습니다.</span><span data-i18n-en>Vanishes cleanly and returns focus to your app.</span></p>
     </div>
         </div>
       </div>
@@ -1056,8 +998,11 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-label"><span data-i18n-ko>다운로드 · 요금제</span><span data-i18n-en>Access &amp; Pricing</span></p>
-            <h2 class="section-title"><span data-i18n-ko>시작하기</span><span data-i18n-en>Get Started</span></h2>
+            <p class="pipe-kicker">
+              <span data-i18n-ko>AnyMemo <span class="pipe-sep">|</span> 시작 안내</span>
+              <span data-i18n-en>AnyMemo <span class="pipe-sep">|</span> Pricing &amp; Download</span>
+            </p>
+            <h2 class="section-title"><span data-i18n-ko>지금 바로 써보기</span><span data-i18n-en>Get Started</span></h2>
           </div>
         </div>
         <div class="plans-grid">
@@ -1068,9 +1013,9 @@
           <span class="plan-price"><span data-i18n-ko>무료</span><span data-i18n-en>Free</span></span>
           <span class="plan-cadence">/ <span data-i18n-ko>v0.1.0 유니버설 빌드</span><span data-i18n-en>v0.1.0 Universal DMG</span></span>
         </div>
-        <p class="plan-summary"><span data-i18n-ko>Apple Silicon 및 Intel 맥을 모두 지원하는 유니버설 `.dmg` 설치 파일로 바로 사용합니다.</span><span data-i18n-en>Download the Universal DMG for Apple Silicon and Intel Macs and start using it right away.</span></p>
+        <p class="plan-summary"><span data-i18n-ko>Apple Silicon과 Intel 맥 모두에서 바로 내려받아 무료로 씁니다.</span><span data-i18n-en>Free Universal DMG for both Apple Silicon and Intel Macs.</span></p>
         <ul class="plan-features">
-          <li><span><span data-i18n-ko>글로벌 단축키(⌃⌥A) 투명 독서 레이어</span><span data-i18n-en>Global ⌃⌥A transparent screen overlay</span></span></li><li><span><span data-i18n-ko>레이저 포인터 · 6색 펜 · 스티키 메모</span><span data-i18n-en>Self-fading laser, 6-color pen, sticky notes</span></span></li><li><span><span data-i18n-ko>시스템 권한 무요구 · 네트워크 무연결</span><span data-i18n-en>Zero macOS permissions, 100% offline</span></span></li>
+          <li><span><span data-i18n-ko>⌃⌥A 전체화면 투명 오버레이</span><span data-i18n-en>Global ⌃⌥A screen overlay</span></span></li><li><span><span data-i18n-ko>레이저 · 6색 펜 · 포스트잇 메모</span><span data-i18n-en>Laser pointer, 6-color pen &amp; notes</span></span></li><li><span><span data-i18n-ko>권한 요청 0개 · 완전 오프라인</span><span data-i18n-en>Zero permissions, 100% offline</span></span></li>
         </ul>
       </div>
       <div>
@@ -1079,18 +1024,18 @@
     </div>
 <div class="plan-card">
       <div>
-        <h3 class="plan-name"><span data-i18n-ko>Windows 버전 &amp; 발표자 도구팩</span><span data-i18n-en>Windows Build &amp; Presenter Pack</span></h3>
+        <h3 class="plan-name"><span data-i18n-ko>Windows 버전 &amp; 캡처 팩</span><span data-i18n-en>Windows &amp; Snapshot Pack</span></h3>
         <div class="plan-price-row">
           <span class="plan-price"><span data-i18n-ko>사전 의견 수집</span><span data-i18n-en>Waitlist</span></span>
-          <span class="plan-cadence">/ <span data-i18n-ko>차기 업데이트</span><span data-i18n-en>Upcoming</span></span>
+          <span class="plan-cadence">/ <span data-i18n-ko>다음 업데이트</span><span data-i18n-en>Upcoming</span></span>
         </div>
-        <p class="plan-summary"><span data-i18n-ko>Windows 지원 알림과 영역 스냅샷 클립보드 복사 등 필요한 기능을 직접 알려주세요.</span><span data-i18n-en>Request Windows support, region snapshot copy, or custom hotkey presets.</span></p>
+        <p class="plan-summary"><span data-i18n-ko>Windows 지원 알림과 밑줄 친 화면 복사 기능을 먼저 신청합니다.</span><span data-i18n-en>Join the Windows waitlist or request annotated clipboard copy.</span></p>
         <ul class="plan-features">
-          <li><span><span data-i18n-ko>Windows 11 투명 오버레이 지원</span><span data-i18n-en>Windows 11 transparent overlay build</span></span></li><li><span><span data-i18n-ko>마킹 포함 선택 영역 클립보드 캡처</span><span data-i18n-en>Copy annotated screen region to clipboard</span></span></li><li><span><span data-i18n-ko>발표용 커서 스포트라이트 모드</span><span data-i18n-en>Presenter cursor spotlight mode</span></span></li>
+          <li><span><span data-i18n-ko>Windows 11 투명 형광펜 오버레이</span><span data-i18n-en>Windows 11 transparent overlay</span></span></li><li><span><span data-i18n-ko>밑줄 친 영역 그대로 클립보드 복사</span><span data-i18n-en>Copy marked region to clipboard</span></span></li><li><span><span data-i18n-ko>발표용 마우스 조명 효과</span><span data-i18n-en>Presenter cursor spotlight</span></span></li>
         </ul>
       </div>
       <div>
-        <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="anymemo" data-intent="feedback" data-plan-ko="AnyMemo 피드백 / Windows 대기" data-plan-en="AnyMemo Feedback &amp; Windows Waitlist"><span data-i18n-ko>기능 제안 · 알림 신청</span><span data-i18n-en>Send Feedback / Join Waitlist</span></button>
+        <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="anymemo" data-intent="feedback" data-plan-ko="AnyMemo 피드백 / Windows 대기" data-plan-en="AnyMemo Windows Waitlist"><span data-i18n-ko>기능 제안 · 알림 신청</span><span data-i18n-en>Send Feedback / Waitlist</span></button>
       </div>
     </div>
         </div>
@@ -1101,8 +1046,8 @@
       <div class="wrap">
         <div class="cta-banner">
           <div>
-            <h2><span data-i18n-ko>AnyMemo 제작팀에 직접 문의하기</span><span data-i18n-en>Talk directly to the AnyMemo makers</span></h2>
-            <p><span data-i18n-ko>현업 파일럿 테스트, 사내 도입 조건, 추가 기능 제안을 남겨주시면 스튜디오 인박스로 즉시 접수됩니다.</span><span data-i18n-en>Send pilot requests, team requirements, or bug reports straight into our studio inbox.</span></p>
+            <h2><span data-i18n-ko>AnyMemo 팀에 바로 이야기해 주세요</span><span data-i18n-en>Send a note to the AnyMemo makers</span></h2>
+            <p><span data-i18n-ko>파일럿 신청이나 꼭 필요한 기능을 적어 주시면 스튜디오 인박스로 즉시 전달됩니다.</span><span data-i18n-en>Pilot requests and feature ideas land straight in our studio inbox.</span></p>
           </div>
           <div class="cta-row">
             <button type="button" class="btn btn-primary" data-open-funnel="1" data-product-slug="anymemo" data-intent="early-access" data-plan-ko="AnyMemo 파일럿 / 베타" data-plan-en="AnyMemo Pilot / Beta"><span data-i18n-ko>파일럿 · 베타 신청</span><span data-i18n-en>Apply for Pilot / Beta</span></button>
@@ -1111,7 +1056,7 @@
         </div>
 
         <div style="margin-top:28px;">
-          <p class="section-label"><span data-i18n-ko>공방의 다른 도구들</span><span data-i18n-en>Other Tools from productivu</span></p>
+          <p class="pipe-kicker"><span data-i18n-ko>productivu | 다른 도구 둘러보기</span><span data-i18n-en>productivu | Other Tools</span></p>
           <div class="sibling-shelf"><a class="sibling-chip" href="../her/">
       <img src="../assets/icons/her.png" alt="" width="20" height="20" />
       <span>Her</span>
@@ -1159,7 +1104,7 @@
   <div class="modal-card">
     <div class="modal-head">
       <div>
-        <span class="section-label"><span data-i18n-ko>스튜디오 직통 접수</span><span data-i18n-en>Direct Studio Inbox</span></span>
+        <span class="pipe-kicker"><span data-i18n-ko>productivu | 직통 접수</span><span data-i18n-en>productivu | Direct Inbox</span></span>
         <h3 id="funnel-modal-title"><span data-i18n-ko>파일럿 · 사전예약 · 피드백 보내기</span><span data-i18n-en>Pilot, Waitlist &amp; Feedback</span></h3>
       </div>
       <button type="button" class="modal-close" id="funnel-modal-close" aria-label="Close">&times;</button>
@@ -1195,13 +1140,13 @@
         <input id="f-org" name="org" type="text" data-ph-ko="홍길동 / 재무팀" data-ph-en="Alex / Finance Team" placeholder="홍길동 / 재무팀" />
       </div>
       <div class="field">
-        <label for="f-note"><span data-i18n-ko>요청 내용 또는 겪고 있는 문제 *</span><span data-i18n-en>What are you trying to solve? *</span></label>
-        <textarea id="f-note" name="note" rows="3" required data-ph-ko="처리하려는 파일 형식, 막혀 있는 지점, 필요한 기능을 편하게 적어 주세요." data-ph-en="Tell us which files or workflows you want to streamline, or report an issue."></textarea>
+        <label for="f-note"><span data-i18n-ko>요청 내용 또는 겪고 있는 문제 *</span><span data-i18n-en>What would you like to solve? *</span></label>
+        <textarea id="f-note" name="note" rows="3" required data-ph-ko="다루시는 파일이나 막혀 있는 지점을 편하게 적어 주세요." data-ph-en="Tell us what files or steps are slowing you down."></textarea>
       </div>
       <div class="cta-row">
         <button type="submit" class="btn btn-primary" id="funnel-submit-btn" style="flex:1"><span data-i18n-ko>바로 접수하기</span><span data-i18n-en>Send to Studio</span></button>
       </div>
-      <p class="modal-note"><span data-i18n-ko>로그인 없이 스튜디오 인박스(productivu@gmail.com)로 즉시 저장·전달됩니다.</span><span data-i18n-en>Saved directly to the productivu inbox (productivu@gmail.com) — no account needed.</span></p>
+      <p class="modal-note"><span data-i18n-ko>로그인 없이 스튜디오 인박스(productivu@gmail.com)로 즉시 저장됩니다.</span><span data-i18n-en>Saved straight to our studio inbox (productivu@gmail.com) — no login needed.</span></p>
       <div class="modal-result" id="funnel-result" hidden></div>
     </form>
   </div>
@@ -1233,8 +1178,7 @@
     if (window.__PRODUCTIVU_TITLES__ && window.__PRODUCTIVU_TITLES__[lang]) {
       document.title = window.__PRODUCTIVU_TITLES__[lang];
     }
-    var btns = document.querySelectorAll("[data-set-lang]");
-    btns.forEach(function (b) {
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
     });
     document.querySelectorAll("[data-ph-ko]").forEach(function (el) {
@@ -1300,7 +1244,7 @@
           resultBox.hidden = false;
           resultBox.className = "modal-result is-error";
           resultBox.textContent = lang === "en"
-            ? "Please enter a valid email address and message."
+            ? "Please enter your email address and message."
             : "회신 받을 이메일과 내용을 입력해 주세요.";
         }
         return;
@@ -1322,10 +1266,9 @@
       if (resultBox) {
         resultBox.hidden = false;
         resultBox.className = "modal-result";
-        resultBox.textContent = lang === "en" ? "Sending to studio inbox..." : "스튜디오 인박스로 접수 중입니다...";
+        resultBox.textContent = lang === "en" ? "Sending..." : "접수 중입니다...";
       }
 
-      // Parallel browser-side FormSubmit trigger for direct email notification
       try {
         fetch("https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL), {
           method: "POST",
@@ -1358,8 +1301,8 @@
               resultBox.hidden = false;
               resultBox.className = "modal-result";
               resultBox.textContent = lang === "en"
-                ? "Received (" + res.data.id + "). We read every note and will reply to " + email + "."
-                : "접수되었습니다 (" + res.data.id + "). 내용을 확인한 뒤 " + email + " 로 회신드리겠습니다.";
+                ? "Received (" + res.data.id + "). We will reply to " + email + "."
+                : "접수되었습니다 (" + res.data.id + "). 확인 후 " + email + " 로 답장드리겠습니다.";
             }
           } else {
             throw new Error((res.data && res.data.error) || "Request failed");
@@ -1372,7 +1315,7 @@
             resultBox.className = "modal-result is-error";
             resultBox.innerHTML = (lang === "en"
               ? "Network error. Please email us directly at "
-              : "일시적인 네트워크 오류입니다. 메일로 바로 보내주시면 즉시 확인합니다: ") +
+              : "일시적인 통신 오류입니다. 메일로 보내주시면 바로 확인합니다: ") +
               '<a href="mailto:' + EMAIL + '" style="font-weight:700;text-decoration:underline;">' + EMAIL + "</a>";
           }
         });

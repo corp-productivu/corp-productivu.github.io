@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Read Human — productivu</title>
-<meta name="description" content="하루 한 대목의 고전 원문을 읽고 손끝으로 따라 적으며 내 문장을 남기는 독서 노트입니다. Delivers one classic passage a day to read in full context, transcribe by hand, and annotate." />
+<meta name="description" content="세 줄 요약 대신 하루 한 대목의 고전을 읽고 내 손으로 따라 적습니다. Skip 3-line summaries: read one real classic passage and transcribe it." />
 <meta name="theme-color" content="#FFFFFF" />
 <meta name="productivu-subdomain" content="read-human.productivu.app" />
 <link rel="canonical" href="https://corp-productivu.github.io/read-human/" />
@@ -12,12 +12,12 @@
 <link rel="apple-touch-icon" href="../assets/icons/read-human.png" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://corp-productivu.github.io/read-human/" />
-<meta property="og:title" content="Read Human — Delivers one classic passage a day to read in full context, transcribe by hand, and annotate." />
-<meta property="og:description" content="*Read Human Before You Die* — 세 줄 요약 대신 시대를 건넌 고전 발췌문 하나와 인간에 대한 질문을 매일 전달합니다. 마음에 남는 구절은 앞뒤 단락과 원문 챕터로 펼쳐 읽고, 직접 따라 적는 필사 시트 아래에 내 생각을 기록합니다." />
+<meta property="og:title" content="Read Human — Skip 3-line summaries: read one real classic passage and transcribe it." />
+<meta property="og:description" content="매일 정한 시간에 시대를 건넌 고전 한 대목과 질문이 도착합니다. 더 읽고 싶으면 탭 한 번으로 앞뒤 문단과 챕터 전체를 펼칩니다. 마음에 남는 문장을 따라 적고 그 아래 내 생각을 짧게 남깁니다." />
 <meta property="og:image" content="https://corp-productivu.github.io/assets/icons/read-human.png" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Read Human — productivu" />
-<meta name="twitter:description" content="Delivers one classic passage a day to read in full context, transcribe by hand, and annotate." />
+<meta name="twitter:description" content="Skip 3-line summaries: read one real classic passage and transcribe it." />
 <meta name="twitter:image" content="https://corp-productivu.github.io/assets/icons/read-human.png" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,23 +53,29 @@
 <style>
   :root {
     --bg: #FFFFFF;
-    --bg-subtle: #F8FAFC;
+    --bg-subtle: #F6F8FB;
     --surface: #FFFFFF;
     --ink: #0F172A;
     --ink-body: #334155;
     --muted: #64748B;
     --line: #E2E8F0;
     --line-strong: #CBD5E1;
-    --accent: #0066CC;
-    --accent-hover: #0052A3;
-    --accent-soft: #F0F7FF;
+    --accent: #0284C7;
+    --accent-bright: #38BDF8;
+    --accent-soft: #F0F9FF;
+    --stage-top: #EEF2F7;
+    --stage-bot: #E1E7F0;
+    --win-bg: #13161C;
+    --win-surface: #1B2028;
+    --win-line: #2A313D;
+    --radius-xl: 24px;
     --radius-lg: 20px;
     --radius-md: 14px;
-    --radius-sm: 10px;
-    --shadow-icon: 0 6px 16px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.06);
-    --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.03);
-    --shadow-card-hover: 0 14px 32px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
-    --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.18);
+    --shadow-icon: 0 6px 16px rgba(15, 23, 42, 0.11), 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.03);
+    --shadow-card-hover: 0 16px 36px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+    --shadow-win: 0 18px 40px rgba(9, 13, 22, 0.24), 0 2px 8px rgba(9, 13, 22, 0.12);
+    --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.2);
   }
   html[data-lang="en"] [data-i18n-ko] { display: none !important; }
   html[data-lang="ko"] [data-i18n-en] { display: none !important; }
@@ -83,12 +89,12 @@
     color: var(--ink);
     font-family: "Pretendard Variable", "Pretendard", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     font-size: 16px;
-    line-height: 1.62;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
   /* Header */
   .site-header {
@@ -112,204 +118,149 @@
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 750;
     font-size: 18px;
     letter-spacing: -0.02em;
     color: var(--ink);
   }
-  .brand-link img {
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
-    display: block;
-  }
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-  }
+  .brand-link img { width: 30px; height: 30px; object-fit: contain; display: block; }
+  .header-right { display: flex; align-items: center; gap: 18px; }
   .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-body);
+    display: flex; align-items: center; gap: 20px;
+    font-size: 14px; font-weight: 500; color: var(--ink-body);
   }
-  .nav-links a {
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
+  .nav-links a { text-decoration: none; transition: color 0.15s ease; }
   .nav-links a:hover { color: var(--accent); }
 
-  /* KR | EN Language Switcher */
+  /* KR | EN Switcher */
   .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--line-strong);
-    border-radius: 8px;
-    padding: 2px;
-    background: var(--bg-subtle);
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--line-strong); border-radius: 8px;
+    padding: 2px; background: var(--bg-subtle);
   }
   .lang-btn {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 4px 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    line-height: 1;
-    transition: background 0.15s ease, color 0.15s ease;
+    border: 0; background: transparent; color: var(--muted);
+    font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 600;
+    padding: 4px 8px; border-radius: 6px; cursor: pointer; line-height: 1;
   }
   .lang-btn:hover { color: var(--ink); }
   .lang-btn[aria-pressed="true"] {
-    background: #FFFFFF;
-    color: var(--ink);
+    background: #FFFFFF; color: var(--ink);
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
   }
 
   /* Buttons */
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    font-family: inherit;
-    font-size: 14.5px;
-    font-weight: 600;
-    line-height: 1.2;
-    padding: 11px 18px;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    font-family: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.2;
+    padding: 11px 18px; border-radius: 999px; border: 1px solid transparent;
+    text-decoration: none; cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
   }
-  .btn-sm { padding: 8px 13px; font-size: 13.5px; border-radius: 8px; }
-  .btn-primary {
-    background: var(--ink);
-    color: #FFFFFF;
-  }
-  .btn-primary:hover {
-    background: #1E293B;
-    transform: translateY(-1px);
-  }
-  .btn-secondary {
-    background: #FFFFFF;
-    color: var(--ink);
-    border-color: var(--line-strong);
-  }
-  .btn-secondary:hover {
-    border-color: var(--ink);
-    background: var(--bg-subtle);
-  }
-  .btn-ghost {
-    background: transparent;
-    color: var(--muted);
-    padding: 8px 10px;
-    font-size: 13.5px;
-  }
+  .btn-sm { padding: 8px 14px; font-size: 13.5px; }
+  .btn-primary { background: var(--ink); color: #FFFFFF; }
+  .btn-primary:hover { background: #1E293B; transform: translateY(-1px); }
+  .btn-secondary { background: #FFFFFF; color: var(--ink); border-color: var(--line-strong); }
+  .btn-secondary:hover { border-color: var(--ink); background: var(--bg-subtle); }
+  .btn-ghost { background: transparent; color: var(--muted); padding: 8px 12px; font-size: 13.5px; }
   .btn-ghost:hover { color: var(--ink); background: var(--bg-subtle); }
   .btn-sub {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11.5px;
-    font-weight: 500;
-    opacity: 0.78;
-    margin-left: 2px;
+    font-family: "JetBrains Mono", monospace; font-size: 11.5px;
+    font-weight: 500; opacity: 0.78; margin-left: 2px;
   }
 
-  /* Studio Hero & Shelf */
-  .hero {
-    padding: 72px 0 56px;
-    border-bottom: 1px solid var(--line);
-  }
+  /* Accent Spans */
+  .hl { color: var(--accent); }
+  .hl-bright { color: var(--accent-bright); }
+
+  /* Hero & slide_3.jpg Lineup Stage */
+  .hero { padding: 64px 0 56px; border-bottom: 1px solid var(--line); }
   .hero-top {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 40px;
-    align-items: center;
-    margin-bottom: 48px;
+    display: grid; grid-template-columns: 1fr auto; gap: 36px;
+    align-items: center; margin-bottom: 40px;
   }
   .hero h1 {
-    font-size: clamp(30px, 4.2vw, 46px);
-    line-height: 1.18;
-    letter-spacing: -0.03em;
-    font-weight: 800;
-    margin: 0 0 18px;
-    max-width: 22ch;
-    word-break: keep-all;
+    font-size: clamp(30px, 4.2vw, 46px); line-height: 1.18;
+    letter-spacing: -0.03em; font-weight: 800; margin: 0 0 16px;
+    max-width: 22ch; word-break: keep-all;
   }
   .hero-lead {
-    font-size: clamp(16.5px, 1.9vw, 19px);
-    line-height: 1.62;
-    color: var(--ink-body);
-    margin: 0 0 26px;
-    max-width: 54ch;
-    word-break: keep-all;
+    font-size: clamp(16.5px, 1.8vw, 18.5px); line-height: 1.62;
+    color: var(--ink-body); margin: 0 0 24px; max-width: 52ch; word-break: keep-all;
   }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-  .studio-mark {
-    width: 148px;
-    height: 148px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .studio-mark img {
-    width: 136px;
-    height: 136px;
-    object-fit: contain;
-    display: block;
-  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .studio-mark { width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; }
+  .studio-mark img { width: 124px; height: 124px; object-fit: contain; display: block; }
 
-  /* Panic-style App Dock Shelf */
-  .app-shelf {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 12px;
-    padding: 20px 22px;
-    background: var(--bg-subtle);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
+  /* Grok Build slide_3 Lineup Overview Stage */
+  .lineup-stage {
+    background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bot) 100%);
+    border: 1px solid #D5DFEC;
+    border-radius: var(--radius-xl);
+    padding: 24px;
   }
-  .shelf-item {
+  .lineup-board {
+    background: var(--win-bg);
+    color: #F8FAFC;
+    border: 1px solid var(--win-line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-win);
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    overflow: hidden;
+  }
+  .lineup-list {
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+    border-right: 1px solid var(--win-line);
+  }
+  .lineup-item {
+    display: flex; align-items: flex-start; gap: 11px;
+    text-decoration: none; padding: 8px; border-radius: 10px;
+    transition: background 0.15s ease;
+  }
+  .lineup-item:hover { background: rgba(255, 255, 255, 0.06); }
+  .lineup-item .app-icon { width: 34px; height: 34px; border-radius: 8px; box-shadow: none; margin-top: 2px; }
+  .lineup-item-title {
+    display: block; font-size: 13.5px; font-weight: 750;
+    color: #FFFFFF; letter-spacing: -0.01em; margin-bottom: 2px;
+  }
+  .lineup-item-def {
+    display: block; font-size: 12.5px; line-height: 1.42;
+    color: #94A3B8; word-break: keep-all;
+  }
+  .lineup-preview {
+    padding: 20px 22px;
+    background: #0F1217;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    padding: 8px 4px;
-    border-radius: 12px;
-    transition: transform 0.16s ease, background 0.16s ease;
-    text-align: center;
+    justify-content: space-between;
+    gap: 14px;
   }
-  .shelf-item:hover {
-    transform: translateY(-3px);
-    background: #FFFFFF;
+  .lp-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #94A3B8;
+    padding-bottom: 10px; border-bottom: 1px solid var(--win-line);
   }
-  .shelf-item .app-icon {
-    width: 54px;
-    height: 54px;
-    border-radius: 13px;
-    box-shadow: var(--shadow-icon);
-  }
-  .shelf-name {
+  .lp-rows { display: grid; gap: 9px; }
+  .lp-row {
+    background: var(--win-surface);
+    border: 1px solid var(--win-line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
     font-size: 12.5px;
-    font-weight: 650;
-    color: var(--ink);
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
+  }
+  .lp-row code {
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: #7DD3FC; font-weight: 600;
+  }
+  .lp-row span { color: #CBD5E1; text-align: right; }
+  .lp-foot {
+    font-size: 12px; color: #64748B;
+    display: flex; justify-content: space-between; gap: 8px;
   }
 
   /* Sections */
@@ -320,100 +271,53 @@
     border-bottom: 1px solid var(--line);
   }
   .section-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
-    margin-bottom: 32px;
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: flex-end; gap: 16px; margin-bottom: 32px;
   }
-  .section-label {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    margin: 0 0 6px;
-    letter-spacing: 0.02em;
+  .pipe-kicker {
+    font-size: 12.5px; font-weight: 600; color: var(--muted);
+    margin: 0 0 10px; letter-spacing: -0.01em;
   }
+  .pipe-kicker .pipe-sep { color: #CBD5E1; margin: 0 6px; font-weight: 400; }
+  .pipe-kicker-dark { color: #94A3B8; }
+  .pipe-kicker-dark .pipe-sep { color: #475569; }
   .section-title {
-    font-size: clamp(23px, 3vw, 32px);
-    line-height: 1.24;
-    letter-spacing: -0.025em;
-    font-weight: 800;
-    margin: 0;
-    word-break: keep-all;
+    font-size: clamp(24px, 3.2vw, 34px); line-height: 1.22;
+    letter-spacing: -0.028em; font-weight: 800; margin: 0; word-break: keep-all;
   }
   .section-desc {
-    color: var(--ink-body);
-    font-size: 15.5px;
-    max-width: 58ch;
-    margin: 8px 0 0;
-    word-break: keep-all;
+    color: var(--ink-body); font-size: 15.5px;
+    max-width: 56ch; margin: 8px 0 0; word-break: keep-all;
   }
 
-  /* App Icon Common */
+  /* App Icons & Inline SVG OS Badges */
   .app-icon-pic { display: inline-flex; flex-shrink: 0; }
   .app-icon {
-    display: block;
-    object-fit: cover;
-    border-radius: 22.5%;
+    display: block; object-fit: cover; border-radius: 22.5%;
     box-shadow: var(--shadow-icon);
   }
-
-  /* Inline SVG OS & Platform Badges */
-  .os-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
+  .os-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .os-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3.5px 9px;
-    border-radius: 7px;
-    border: 1px solid var(--line-strong);
-    background: #FFFFFF;
-    color: var(--ink);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.2;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3.5px 9px; border-radius: 7px; border: 1px solid var(--line-strong);
+    background: #FFFFFF; color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.2;
   }
-  .os-badge .os-ico {
-    flex-shrink: 0;
-    color: var(--ink-body);
-  }
+  .os-badge .os-ico { flex-shrink: 0; color: var(--ink-body); }
   .os-badge.os-soon {
-    background: var(--bg-subtle);
-    border-style: dashed;
-    border-color: var(--line-strong);
-    color: var(--muted);
-    font-weight: 500;
+    background: var(--bg-subtle); border-style: dashed;
+    border-color: var(--line-strong); color: var(--muted); font-weight: 500;
   }
   .os-badge.os-soon .os-ico { color: var(--muted); opacity: 0.78; }
-  .os-soon-tag {
-    font-style: normal;
-    font-size: 10.5px;
-    color: var(--muted);
-    padding-left: 2px;
-  }
+  .os-soon-tag { font-style: normal; font-size: 10.5px; color: var(--muted); padding-left: 2px; }
 
-  /* Product Cards Grid */
+  /* Hub Product Cards (with 3-line short declarative bullets) */
   .product-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
   }
   .p-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-lg); padding: 26px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
     box-shadow: var(--shadow-card);
     transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
   }
@@ -422,493 +326,381 @@
     box-shadow: var(--shadow-card-hover);
     transform: translateY(-2px);
   }
-  .p-head {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 14px;
-  }
+  .p-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
   .p-head-text { flex: 1; min-width: 0; }
   .p-title-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 6px;
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
   }
-  .p-title {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
+  .p-title { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
   .p-title a { text-decoration: none; }
   .p-title a:hover { color: var(--accent); }
-  .p-subname {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    margin-left: 6px;
-  }
+  .p-subname { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 6px; }
   .stage-tag {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 6px;
-    border: 1px solid var(--line);
-    color: var(--ink-body);
-    background: var(--bg-subtle);
+    font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line);
+    color: var(--ink-body); background: var(--bg-subtle);
   }
-  .stage-tag.stage-live {
-    color: #065F46;
-    background: #ECFDF5;
-    border-color: #A7F3D0;
-  }
+  .stage-tag.stage-live { color: #065F46; background: #ECFDF5; border-color: #A7F3D0; }
   .p-tagline {
-    margin: 0 0 8px;
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--ink);
-    word-break: keep-all;
+    margin: 0 0 12px; font-size: 16px; font-weight: 750;
+    color: var(--ink); word-break: keep-all;
   }
-  .p-summary {
-    margin: 0;
-    font-size: 14.5px;
-    color: var(--ink-body);
-    word-break: keep-all;
+  .short-lines {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 5px; font-size: 14.5px; color: var(--ink-body);
+  }
+  .short-lines li {
+    position: relative; padding-left: 13px; word-break: keep-all;
+  }
+  .short-lines li::before {
+    content: "·"; position: absolute; left: 0; top: 0;
+    color: var(--accent); font-weight: 800;
   }
   .p-foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--line);
   }
-  .p-detail-link {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--ink-body);
-    text-decoration: none;
-  }
+  .p-detail-link { font-size: 13.5px; font-weight: 600; color: var(--ink-body); text-decoration: none; }
   .p-detail-link:hover { color: var(--accent); }
 
-  /* Catalog Extra Strip */
-  .catalog-strip {
-    margin-top: 32px;
-    padding: 22px 24px;
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-  }
-  .catalog-strip h3 {
-    margin: 0 0 14px;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .catalog-items {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-  }
-  .catalog-item {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 16px;
-    background: var(--bg-subtle);
-  }
-  .catalog-item h4 { margin: 0 0 4px; font-size: 16px; }
-  .catalog-item p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-body); }
-  .catalog-phil {
-    margin: 6px 0 10px;
-    font-size: 12.5px;
-    color: var(--muted);
-    display: grid;
-    gap: 3px;
-  }
-  .catalog-item a {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .catalog-item a:hover { text-decoration: underline; }
-
-  /* Subpage Layout */
-  .sub-hero {
-    padding: 48px 0 52px;
-    border-bottom: 1px solid var(--line);
-  }
+  /* Subpage Hero */
+  .sub-hero { padding: 48px 0 44px; }
   .sub-breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13.5px;
-    color: var(--muted);
-    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13.5px; color: var(--muted); margin-bottom: 22px;
   }
-  .sub-breadcrumb a {
-    text-decoration: none;
-    color: var(--ink-body);
-    font-weight: 600;
-  }
+  .sub-breadcrumb a { text-decoration: none; color: var(--ink-body); font-weight: 600; }
   .sub-breadcrumb a:hover { color: var(--accent); }
   .sub-hero-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 36px;
-    align-items: start;
+    display: grid; grid-template-columns: 1.25fr 0.75fr;
+    gap: 36px; align-items: start;
   }
-  .sub-identity {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 18px;
-  }
+  .sub-identity { display: flex; align-items: center; gap: 20px; margin-bottom: 18px; }
   .sub-identity h1 {
-    font-size: clamp(30px, 4.4vw, 44px);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    margin: 0 0 8px;
-    font-weight: 800;
+    font-size: clamp(30px, 4.4vw, 44px); line-height: 1.12;
+    letter-spacing: -0.03em; margin: 0 0 8px; font-weight: 800;
   }
   .sub-tagline {
-    font-size: clamp(18px, 2.2vw, 21px);
-    font-weight: 700;
-    color: var(--ink);
-    margin: 0 0 14px;
-    word-break: keep-all;
+    font-size: clamp(18px, 2.2vw, 22px); font-weight: 750;
+    color: var(--ink); margin: 0 0 14px; word-break: keep-all;
   }
-  .sub-summary {
-    font-size: 16px;
-    color: var(--ink-body);
-    margin: 0 0 26px;
-    max-width: 58ch;
-    word-break: keep-all;
-  }
+  .sub-lines { margin: 0 0 26px; display: grid; gap: 6px; font-size: 15.5px; color: var(--ink-body); }
+  .sub-lines p { margin: 0; word-break: keep-all; }
   .spec-box {
-    background: var(--bg-subtle);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 22px 24px;
+    background: var(--bg-subtle); border: 1px solid var(--line);
+    border-radius: var(--radius-lg); padding: 22px 24px;
   }
-  .spec-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 14px;
-  }
-  .spec-list li {
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line);
-  }
-  .spec-list li:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
-  }
+  .spec-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .spec-list li { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .spec-list li:last-child { padding-bottom: 0; border-bottom: 0; }
   .spec-k {
-    display: block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 3px;
+    display: block; font-family: "JetBrains Mono", monospace;
+    font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 3px;
   }
-  .spec-v {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-    word-break: keep-all;
-  }
+  .spec-v { font-size: 14px; font-weight: 600; color: var(--ink); word-break: keep-all; }
   .maker-note {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    font-size: 13.5px;
-    color: var(--muted);
-    word-break: keep-all;
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 13.5px; color: var(--muted); word-break: keep-all;
   }
 
-  /* Capabilities & Workflow */
-  .feature-grid {
+  /* slide_2.jpg Style ①~④ Quick Points Dark Summary Block */
+  .qp-section { padding: 8px 0 44px; border-bottom: 1px solid var(--line); }
+  .qp-panel {
+    background: #0D1015;
+    color: #F8FAFC;
+    border-radius: var(--radius-xl);
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 32px;
+    align-items: center;
+    box-shadow: var(--shadow-win);
+  }
+  .qp-title {
+    font-size: clamp(28px, 3.6vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    margin: 0;
+    word-break: keep-all;
+  }
+  .qp-list {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 13px;
+  }
+  .qp-item {
+    display: flex; align-items: baseline; gap: 12px;
+    font-size: 16px; line-height: 1.5; color: #E2E8F0;
+    word-break: keep-all;
+  }
+  .qp-num {
+    font-size: 17px; font-weight: 700; color: var(--accent-bright);
+    flex-shrink: 0;
+  }
+
+  /* Grok Build Feature Cards (slide_3 · slide_4 · slide_6) */
+  .grok-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 24px;
   }
-  .f-card {
+  .grok-card {
     background: #FFFFFF;
     border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 22px 24px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
   }
-  .f-tag {
+  .ui-stage {
+    background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bot) 100%);
+    padding: 24px 22px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 208px;
+  }
+  .mini-win {
+    width: 100%;
+    background: var(--win-bg);
+    color: #F1F5F9;
+    border: 1px solid var(--win-line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-win);
+    overflow: hidden;
+  }
+  .mw-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    background: #0E1116;
+    border-bottom: 1px solid var(--win-line);
     font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-    display: block;
-    margin-bottom: 8px;
+    font-size: 11.5px; color: #94A3B8;
   }
-  .f-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 750; letter-spacing: -0.015em; }
-  .f-card p { margin: 0; color: var(--ink-body); font-size: 14.5px; word-break: keep-all; }
+  .mw-dots { display: inline-flex; gap: 5px; flex-shrink: 0; }
+  .mw-dots i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .mw-dots .d-r { background: #FF5F56; }
+  .mw-dots .d-y { background: #FFBD2E; }
+  .mw-dots .d-g { background: #27C93F; }
+  .mw-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mw-badge {
+    font-size: 11px; font-weight: 600; color: #38BDF8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 2px 8px; border-radius: 999px;
+  }
 
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+  /* Mini-UI Variant 1: Command List (slide_6.jpg) */
+  .mw-cmd-list { padding: 6px 16px; }
+  .mw-cmd-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 13px;
   }
+  .mw-cmd-row:last-child { border-bottom: 0; }
+  .mw-cmd {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px; font-weight: 600; color: #4ADE80;
+    white-space: nowrap;
+  }
+  .mw-cmd-desc { color: #E2E8F0; text-align: right; font-size: 12.5px; word-break: keep-all; }
+
+  /* Mini-UI Variant 2: Terminal / Prompt Window (slide_4.jpg) */
+  .mw-term-body { padding: 14px 16px 16px; display: grid; gap: 11px; }
+  .mw-sub { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #64748B; }
+  .mw-prompt {
+    background: var(--win-surface);
+    border: 1px solid var(--win-line);
+    border-radius: 9px;
+    padding: 10px 12px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: #F8FAFC;
+  }
+  .mw-caret { font-family: "JetBrains Mono", monospace; color: #4ADE80; font-weight: 700; }
+  .mw-cursor { width: 7px; height: 14px; background: #4ADE80; border-radius: 1px; flex-shrink: 0; }
+  .mw-prompt-txt { word-break: keep-all; }
+  .mw-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .mw-chip {
+    font-family: "JetBrains Mono", monospace; font-size: 11px;
+    color: #94A3B8; background: rgba(255,255,255,0.05);
+    padding: 3px 8px; border-radius: 6px;
+  }
+
+  /* Mini-UI Variant 3: Diff / Status Card (slide_3.jpg) */
+  .mw-diff-body { padding: 13px 16px 15px; display: grid; gap: 8px; font-size: 12.5px; }
+  .mw-diff-line {
+    padding: 8px 11px; border-radius: 8px;
+    font-family: "Pretendard Variable", "JetBrains Mono", sans-serif;
+    word-break: keep-all;
+  }
+  .mw-diff-before {
+    background: rgba(248, 113, 113, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.24);
+    color: #FECACA;
+  }
+  .mw-diff-after {
+    background: rgba(74, 222, 128, 0.13);
+    border: 1px solid rgba(74, 222, 128, 0.28);
+    color: #DCFCE7; font-weight: 600;
+  }
+  .mw-diff-foot {
+    font-family: "JetBrains Mono", monospace; font-size: 11px;
+    color: #94A3B8; padding-top: 2px;
+  }
+
+  /* Grok Copy Bottom Body */
+  .grok-body { padding: 26px 28px 30px; }
+  .grok-h3 {
+    font-size: clamp(22px, 2.6vw, 28px);
+    line-height: 1.22;
+    letter-spacing: -0.028em;
+    font-weight: 800;
+    margin: 0 0 16px;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .grok-lines { display: grid; gap: 6px; }
+  .grok-line {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.56;
+    color: var(--ink-body);
+    word-break: keep-all;
+  }
+
+  /* Steps */
+  .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .step-card {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 22px 24px;
+    background: #FFFFFF; border: 1px solid var(--line);
+    border-radius: var(--radius-md); padding: 22px 24px;
   }
   .step-num {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 10px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    font-weight: 700; color: var(--accent); margin-bottom: 10px;
   }
   .step-card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 750; }
   .step-card p { margin: 0; font-size: 14.5px; color: var(--ink-body); word-break: keep-all; }
 
-  /* Plans */
+  /* Pricing Plans (slide_5 clean dark/bordered contrast) */
   .plans-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 18px;
-    align-items: stretch;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 18px; align-items: stretch;
   }
   .plan-card {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
+    background: #FFFFFF; border: 1px solid var(--line);
+    border-radius: var(--radius-lg); padding: 26px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
   }
-  .plan-card.featured {
-    border-color: var(--ink);
-    box-shadow: var(--shadow-card-hover);
-  }
+  .plan-card.featured { border: 2px solid var(--ink); box-shadow: var(--shadow-card-hover); }
   .plan-name { margin: 0; font-size: 19px; font-weight: 800; }
-  .plan-price-row {
-    margin: 10px 0 8px;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .plan-price { font-size: 27px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .plan-price-row { margin: 10px 0 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .plan-price { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
   .plan-cadence { font-size: 13px; color: var(--muted); }
-  .plan-summary { margin: 0 0 16px; font-size: 14px; color: var(--ink-body); word-break: keep-all; }
+  .plan-summary { margin: 0 0 16px; font-size: 14.5px; color: var(--ink-body); word-break: keep-all; }
   .plan-features {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 8px;
-    font-size: 13.5px;
-    color: var(--ink-body);
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 8px; font-size: 13.5px; color: var(--ink-body);
   }
-  .plan-features li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .plan-features li::before {
-    content: "—";
-    color: var(--muted);
-    flex-shrink: 0;
-  }
+  .plan-features li { display: flex; align-items: flex-start; gap: 8px; }
+  .plan-features li::before { content: "✓"; color: var(--accent); font-weight: 700; flex-shrink: 0; }
   .plan-card .btn { width: 100%; }
 
-  /* Sibling Shelf Strip */
-  .sibling-shelf {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 14px;
+  /* Catalog Extra Strip */
+  .catalog-strip {
+    margin-top: 32px; padding: 22px 24px;
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--radius-md);
   }
-  .sibling-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 6px 12px 6px 8px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: #FFFFFF;
-    color: var(--ink-body);
-  }
-  .sibling-chip img {
-    width: 20px;
-    height: 20px;
-    border-radius: 5px;
-  }
-  .sibling-chip:hover, .sibling-chip.active {
-    border-color: var(--ink);
-    color: var(--ink);
-  }
+  .catalog-strip h3 { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--muted); }
+  .catalog-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .catalog-item { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--bg-subtle); }
+  .catalog-item h4 { margin: 0 0 4px; font-size: 16px; }
+  .catalog-item p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-body); }
+  .catalog-phil { margin: 6px 0 10px; font-size: 12.5px; color: var(--muted); display: grid; gap: 3px; }
+  .catalog-item a { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
 
-  /* Studio Inquiry Banner */
+  /* Sibling Strip & CTA Banner */
+  .sibling-shelf { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .sibling-chip {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-size: 13px; font-weight: 600; padding: 6px 12px 6px 8px;
+    border-radius: 10px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink-body);
+  }
+  .sibling-chip img { width: 20px; height: 20px; border-radius: 5px; }
+  .sibling-chip:hover, .sibling-chip.active { border-color: var(--ink); color: var(--ink); }
+
   .cta-banner {
-    background: var(--bg-subtle);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 32px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    background: var(--bg-subtle); border: 1px solid var(--line);
+    border-radius: var(--radius-lg); padding: 32px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
   }
   .cta-banner h2 { margin: 0 0 6px; font-size: clamp(20px, 2.5vw, 26px); font-weight: 800; }
   .cta-banner p { margin: 0; color: var(--ink-body); font-size: 15px; max-width: 54ch; word-break: keep-all; }
 
   /* Footer */
   .site-footer {
-    border-top: 1px solid var(--line);
-    padding: 40px 0 52px;
-    background: #FFFFFF;
-    color: var(--muted);
-    font-size: 13.5px;
+    border-top: 1px solid var(--line); padding: 40px 0 52px;
+    background: #FFFFFF; color: var(--muted); font-size: 13.5px;
   }
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-  }
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  .footer-links a {
-    color: var(--ink-body);
-    text-decoration: none;
-    font-weight: 500;
-  }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  .footer-links a { color: var(--ink-body); text-decoration: none; font-weight: 500; }
   .footer-links a:hover { color: var(--accent); }
 
   /* Live Cloud Inquiry Modal */
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(15, 23, 42, 0.48);
-    backdrop-filter: blur(3px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
   }
   .modal-backdrop[hidden] { display: none !important; }
   .modal-card {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    max-width: 500px;
-    width: 100%;
-    max-height: 92vh;
-    overflow-y: auto;
-    padding: 28px;
-    box-shadow: var(--shadow-modal);
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px;
+    max-width: 500px; width: 100%; max-height: 92vh; overflow-y: auto;
+    padding: 28px; box-shadow: var(--shadow-modal);
   }
-  .modal-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
   .modal-head h3 { margin: 4px 0 0; font-size: 20px; font-weight: 800; }
   .modal-close {
-    background: var(--bg-subtle);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    width: 34px;
-    height: 34px;
-    font-size: 18px;
-    cursor: pointer;
-    color: var(--ink-body);
+    background: var(--bg-subtle); border: 1px solid var(--line);
+    border-radius: 8px; width: 34px; height: 34px; font-size: 18px; cursor: pointer; color: var(--ink-body);
   }
   .form-grid { display: grid; gap: 13px; }
-  .field label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 5px;
-  }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
   .field input, .field select, .field textarea {
-    width: 100%;
-    font-family: inherit;
-    font-size: 14.5px;
-    padding: 10px 12px;
-    border-radius: 9px;
-    border: 1px solid var(--line-strong);
-    background: #FFFFFF;
-    color: var(--ink);
+    width: 100%; font-family: inherit; font-size: 14.5px; padding: 10px 12px;
+    border-radius: 9px; border: 1px solid var(--line-strong); background: #FFFFFF; color: var(--ink);
   }
-  .field input:focus, .field select:focus, .field textarea:focus {
-    outline: none;
-    border-color: var(--ink);
-  }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); }
   .hp-trap {
-    position: absolute !important;
-    left: -9999px !important;
-    width: 1px !important;
-    height: 1px !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
+    position: absolute !important; left: -9999px !important;
+    width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important;
   }
-  .modal-note {
-    font-size: 12.5px;
-    color: var(--muted);
-    margin: 4px 0 0;
-  }
+  .modal-note { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
   .modal-result {
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: var(--accent-soft);
-    border: 1px solid #BFDBFE;
-    font-size: 13.5px;
-    color: var(--ink);
+    margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+    background: var(--accent-soft); border: 1px solid #BAE6FD; font-size: 13.5px; color: var(--ink);
   }
-  .modal-result.is-error {
-    background: #FEF2F2;
-    border-color: #FECACA;
-    color: #991B1B;
-  }
+  .modal-result.is-error { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
   .modal-result[hidden] { display: none !important; }
 
-  @media (max-width: 920px) {
-    .app-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .hero-top, .sub-hero-grid { grid-template-columns: 1fr; }
+  @media (max-width: 940px) {
+    .lineup-board { grid-template-columns: 1fr; }
+    .lineup-list { border-right: 0; border-bottom: 1px solid var(--win-line); }
+    .hero-top, .sub-hero-grid, .qp-panel { grid-template-columns: 1fr; }
     .studio-mark { display: none; }
-    .product-grid, .feature-grid, .steps-grid { grid-template-columns: 1fr; }
+    .product-grid, .grok-grid, .steps-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     .nav-links { display: none; }
-    .app-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 14px; gap: 8px; }
-    .shelf-item .app-icon { width: 46px; height: 46px; }
+    .lineup-stage { padding: 14px; }
+    .lineup-list { grid-template-columns: 1fr; padding: 16px; }
+    .qp-panel { padding: 26px 22px; }
     .hero { padding: 44px 0 36px; }
     .section { padding: 48px 0; }
+    .grok-body { padding: 22px 20px 24px; }
     .cta-banner { padding: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -926,10 +718,10 @@
       </a>
       <div class="header-right">
         <nav class="nav-links" aria-label="Product navigation">
-          <a href="../">&larr; <span data-i18n-ko>스튜디오 홈</span><span data-i18n-en>All Tools</span></a>
-          <a href="#capabilities"><span data-i18n-ko>주요 기능</span><span data-i18n-en>Capabilities</span></a>
-          <a href="#workflow"><span data-i18n-ko>작동 순서</span><span data-i18n-en>How It Works</span></a>
-          <a href="#plans"><span data-i18n-ko>이용 안내</span><span data-i18n-en>Plans</span></a>
+          <a href="../">&larr; <span data-i18n-ko>전체 도구</span><span data-i18n-en>All Tools</span></a>
+          <a href="#capabilities"><span data-i18n-ko>기능 소개</span><span data-i18n-en>Features</span></a>
+          <a href="#workflow"><span data-i18n-ko>쓰는 순서</span><span data-i18n-en>Steps</span></a>
+          <a href="#plans"><span data-i18n-ko>요금 · 다운로드</span><span data-i18n-en>Plans</span></a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language switch">
     <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true">KR</button>
@@ -961,11 +753,15 @@
                 <div class="os-badges" aria-label="Supported platforms"><span class="os-badge" data-platform="ios" data-platform-status="ready"><svg class="os-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="4" y="1.4" width="8" height="13.2" rx="2" fill="none" stroke="currentColor" stroke-width="1.45"/><line x1="6.8" y1="3.2" x2="9.2" y2="3.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="12.6" r="0.7" fill="currentColor"/></svg><span>iOS</span></span><span class="os-badge" data-platform="android" data-platform-status="ready"><svg class="os-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M5.15 4.35L3.95 2.4a.38.38 0 1 1 .64-.4l1.24 2a5.54 5.54 0 0 1 4.34 0l1.24-2a.38.38 0 1 1 .64.4l-1.2 1.95A5.15 5.15 0 0 1 13.3 8.8v3.2a1.2 1.2 0 0 1-1.2 1.2H3.9a1.2 1.2 0 0 1-1.2-1.2V8.8c0-1.92 1-3.59 2.45-4.45zM5.8 6.9a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3zm4.4 0a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3z"/></svg><span>Android</span></span><span class="os-badge" data-platform="web" data-platform-status="ready"><svg class="os-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.1" fill="none" stroke="currentColor" stroke-width="1.35"/><ellipse cx="8" cy="8" rx="2.7" ry="6.1" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="2.1" y1="8" x2="13.9" y2="8" stroke="currentColor" stroke-width="1.2"/></svg><span>Web</span></span></div>
               </div>
             </div>
-            <p class="sub-tagline"><span data-i18n-ko>하루 한 대목의 고전 원문을 읽고 손끝으로 따라 적으며 내 문장을 남기는 독서 노트입니다.</span><span data-i18n-en>Delivers one classic passage a day to read in full context, transcribe by hand, and annotate.</span></p>
-            <p class="sub-summary"><span data-i18n-ko>*Read Human Before You Die* — 세 줄 요약 대신 시대를 건넌 고전 발췌문 하나와 인간에 대한 질문을 매일 전달합니다. 마음에 남는 구절은 앞뒤 단락과 원문 챕터로 펼쳐 읽고, 직접 따라 적는 필사 시트 아래에 내 생각을 기록합니다.</span><span data-i18n-en>Subtitled Read Human Before You Die — instead of AI book summaries, you receive one enduring passage paired with a fundamental human question. Expand from excerpt to full chapter, transcribe key lines, and keep your own notes.</span></p>
+            <p class="sub-tagline"><span data-i18n-ko>세 줄 요약 대신 하루 한 대목의 고전을 읽고 내 손으로 따라 적습니다.</span><span data-i18n-en>Skip 3-line summaries: read one real classic passage and transcribe it.</span></p>
+            <div class="sub-lines">
+              <p><span data-i18n-ko>매일 정한 시간에 시대를 건넌 고전 한 대목과 질문이 도착합니다.</span><span data-i18n-en>One timeless passage and one human question arrive each day.</span></p>
+<p><span data-i18n-ko>더 읽고 싶으면 탭 한 번으로 앞뒤 문단과 챕터 전체를 펼칩니다.</span><span data-i18n-en>Tap once to unfold the surrounding paragraphs or full chapter.</span></p>
+<p><span data-i18n-ko>마음에 남는 문장을 따라 적고 그 아래 내 생각을 짧게 남깁니다.</span><span data-i18n-en>Copy the sentence word for word and add your own note below.</span></p>
+            </div>
             <div class="cta-row">
               <button type="button" class="btn btn-primary" data-open-funnel="1" data-product-slug="read-human" data-intent="early-access" data-plan-ko="Read Human 베타 테스터" data-plan-en="Read Human Beta"><span data-i18n-ko>베타 테스터 신청</span><span data-i18n-en>Join Beta</span></button>
-              <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="read-human" data-intent="feedback" data-plan-ko="Read Human 고전 큐레이션 제안" data-plan-en="Read Human Curation Feedback"><span data-i18n-ko>고전 문장 · 질문 제안</span><span data-i18n-en>Suggest a Passage</span></button>
+              <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="read-human" data-intent="feedback" data-plan-ko="Read Human 문장 추천" data-plan-en="Read Human Passage Suggestion"><span data-i18n-ko>고전 문장 추천하기</span><span data-i18n-en>Suggest a Passage</span></button>
               
             </div>
           </div>
@@ -973,53 +769,196 @@
           <aside class="spec-box" aria-label="Technical specifications">
             <ul class="spec-list">
               <li>
-      <span class="spec-k"><span data-i18n-ko>독서 구조</span><span data-i18n-en>Reading</span></span>
-      <span class="spec-v"><span data-i18n-ko>발췌 조각 → 앞뒤 단락 → 원문 챕터 3단계 확장</span><span data-i18n-en>3-step depth: Excerpt → Context → Chapter</span></span>
+      <span class="spec-k"><span data-i18n-ko>읽기 깊이</span><span data-i18n-en>Depth</span></span>
+      <span class="spec-v"><span data-i18n-ko>짧은 구절 → 앞뒤 단락 → 원문 챕터 3단계 펼침</span><span data-i18n-en>Excerpt → Surrounding paragraphs → Full chapter</span></span>
     </li>
 <li>
-      <span class="spec-k"><span data-i18n-ko>기록 방식</span><span data-i18n-en>Practice</span></span>
-      <span class="spec-v"><span data-i18n-ko>원문 필사 시트 + 질문별 개인 사유 아카이브</span><span data-i18n-en>Line-by-line transcription + question archive</span></span>
+      <span class="spec-k"><span data-i18n-ko>남기는 글</span><span data-i18n-en>Notes</span></span>
+      <span class="spec-v"><span data-i18n-ko>원문 따라 적기(필사) + 오늘의 내 대답</span><span data-i18n-en>Word-for-word transcription + personal note</span></span>
     </li>
 <li>
       <span class="spec-k"><span data-i18n-ko>오프라인</span><span data-i18n-en>Offline</span></span>
-      <span class="spec-v"><span data-i18n-ko>비행기 모드 및 오프라인 읽기 완벽 지원</span><span data-i18n-en>Cached locally for distraction-free offline reading</span></span>
+      <span class="spec-v"><span data-i18n-ko>비행기 모드 읽기 및 소책자 PDF 묶기</span><span data-i18n-en>Offline mode &amp; printable PDF booklet export</span></span>
     </li>
             </ul>
-            <p class="maker-note"><span data-i18n-ko>실무 도구들로 아낀 시간을 또 다른 피드 소비에 쓰지 않고, 천천히 읽고 직접 쓰는 시간에 남겨두려고 만들었습니다.</span><span data-i18n-en>When our work tools save an hour, we wanted a quiet place to spend fifteen minutes of it reading real sentences.</span></p>
+            <p class="maker-note"><span data-i18n-ko>실무 도구로 아낀 시간을 쇼츠 넘기기에 다 쓰지 않으려고 만든 마지막 도구입니다.</span><span data-i18n-en>Subtitle: Read Human Before You Die — built so saved hours don't vanish into feeds.</span></p>
           </aside>
         </div>
       </div>
     </section>
 
+    <section class="qp-section" aria-label="Key takeaways">
+    <div class="wrap">
+      <div class="qp-panel">
+        <div class="qp-head">
+          <p class="pipe-kicker pipe-kicker-dark">
+            <span data-i18n-ko>Read Human <span class="pipe-sep">|</span> 핵심 네 가지</span>
+            <span data-i18n-en>Read Human <span class="pipe-sep">|</span> Four Key Shifts</span>
+          </p>
+          <h2 class="qp-title">
+            <span data-i18n-ko>그럼 뭐가<br /><span class="hl-bright">달라지나요</span></span>
+            <span data-i18n-en>What changes<br /><span class="hl-bright">on your desk</span></span>
+          </h2>
+        </div>
+        <ol class="qp-list">
+          <li class="qp-item">
+        <span class="qp-num" aria-hidden="true">①</span>
+        <span class="qp-txt"><span data-i18n-ko>책 권수 자랑 대신 살면서 꼭 마주할 10가지 질문으로 읽습니다</span><span data-i18n-en>Reads through 10 lifelong human questions instead of book counts</span></span>
+      </li>
+<li class="qp-item">
+        <span class="qp-num" aria-hidden="true">②</span>
+        <span class="qp-txt"><span data-i18n-ko>하루 5분 짧은 구절로 시작해 원문 챕터까지 바로 펼쳐 봅니다</span><span data-i18n-en>Starts as a 5-minute excerpt and unfolds to the full chapter</span></span>
+      </li>
+<li class="qp-item">
+        <span class="qp-num" aria-hidden="true">③</span>
+        <span class="qp-txt"><span data-i18n-ko>눈으로 훑고 잊는 대신 직접 따라 치며 문장을 내 것으로 남깁니다</span><span data-i18n-en>Built-in transcription sheet slows your eyes down to the words</span></span>
+      </li>
+<li class="qp-item">
+        <span class="qp-num" aria-hidden="true">④</span>
+        <span class="qp-txt"><span data-i18n-ko>비행기 안에서도 인터넷 없이 조용히 읽고 기록할 수 있습니다</span><span data-i18n-en>Works completely offline on flights and quiet mornings</span></span>
+      </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
     <section class="section" id="capabilities">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-label"><span data-i18n-ko>기능 명세</span><span data-i18n-en>Capabilities</span></p>
-            <h2 class="section-title"><span data-i18n-ko>무엇을 어떻게 처리하나요</span><span data-i18n-en>What It Handles</span></h2>
+            <p class="pipe-kicker">
+              <span data-i18n-ko>Read Human <span class="pipe-sep">|</span> 핵심 기능</span>
+              <span data-i18n-en>Read Human <span class="pipe-sep">|</span> What It Does</span>
+            </p>
+            <h2 class="section-title">
+              <span data-i18n-ko>화면으로 보는 <span class="hl">네 가지 핵심</span></span>
+              <span data-i18n-en>Four Core Workflows, <span class="hl">Up Close</span></span>
+            </h2>
           </div>
         </div>
-        <div class="feature-grid">
-          <div class="f-card">
-      <span class="f-tag">QUESTIONS</span>
-      <h3><span data-i18n-ko>권수 경쟁 대신 10가지 인간 질문</span><span data-i18n-en>Organized by human questions, not book counts</span></h3>
-      <p><span data-i18n-ko>일·고독·사랑·죽음·용기 등 시대를 관통하는 질문을 축으로 동서양 고전 원문을 엮어 보여줍니다.</span><span data-i18n-en>Groups classical passages around ten timeless questions — work, solitude, mortality, courage, and love.</span></p>
+        <div class="grok-grid">
+          <article class="grok-card">
+    <div class="ui-stage">
+      <div class="mini-win">
+        <div class="mw-bar"><span class="mw-dots" aria-hidden="true"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></span><span class="mw-title">read human — today's question</span></div>
+        <div class="mw-term-body">
+          <div class="mw-sub">Q04 · 고독과 자기 자신 · 5분 읽기</div>
+          <div class="mw-prompt"><span class="mw-caret">&gt;</span><span class="mw-cursor" aria-hidden="true"></span><span class="mw-prompt-txt"><span data-i18n-ko>혼자 있는 방 안에서 당신은 누구와 마주 앉아 있습니까?</span><span data-i18n-en>When the room goes quiet, whose voice are you left with?</span></span></div>
+          <div class="mw-chips"><span class="mw-chip">몽테뉴 『수상록』</span><span class="mw-chip">단락 펼치기</span><span class="mw-chip">필사하기</span></div>
+        </div>
+      </div>
     </div>
-<div class="f-card">
-      <span class="f-tag">3-DEPTH</span>
-      <h3><span data-i18n-ko>조각에서 단락·챕터로 즉시 펼쳐 읽기</span><span data-i18n-en>Expand from fragment to full chapter</span></h3>
-      <p><span data-i18n-ko>짧은 발췌문으로 시작하되 맥락이 궁금한 문장은 탭 한 번으로 전후 단락과 챕터 전문까지 바로 열어 읽습니다.</span><span data-i18n-en>Start with a 3-minute passage and tap once to unfold the surrounding paragraphs or complete source chapter.</span></p>
+    <div class="grok-body">
+      <p class="pipe-kicker">
+        <span data-i18n-ko>Read Human <span class="pipe-sep">|</span> 질문 중심</span>
+        <span data-i18n-en>Read Human <span class="pipe-sep">|</span> Questions</span>
+      </p>
+      <h3 class="grok-h3">
+        <span data-i18n-ko>책 목록 대신<br /><span class="hl">열 가지 질문으로</span> 읽습니다</span>
+        <span data-i18n-en>Starts from a question,<br /><span class="hl">not a reading list</span></span>
+      </h3>
+      <div class="grok-lines">
+        <p class="grok-line"><span data-i18n-ko>*Read Human Before You Die*라는 부제 그대로 만든 앱입니다.</span><span data-i18n-en>Subtitled Read Human Before You Die — built for slow reading.</span></p>
+<p class="grok-line"><span data-i18n-ko>일·고독·사랑·죽음처럼 누구나 멈춰 서는 질문이 매일 하나씩 옵니다.</span><span data-i18n-en>Pairs classic writing with questions on work, solitude, and love.</span></p>
+<p class="grok-line"><span data-i18n-ko>수백 년 전 사람이 남긴 문장에서 오늘 내 고민의 실마리를 찾습니다.</span><span data-i18n-en>Meet how thinkers centuries apart wrestled with the same knot.</span></p>
+      </div>
     </div>
-<div class="f-card">
-      <span class="f-tag">TRANSCRIBE</span>
-      <h3><span data-i18n-ko>눈으로 넘기지 않고 따라 적는 필사 시트</span><span data-i18n-en>Built-in transcription sheet</span></h3>
-      <p><span data-i18n-ko>오래 붙잡고 싶은 문장을 글자 그대로 따라 타이핑하거나 적으며 문장의 호흡을 내 것으로 남깁니다.</span><span data-i18n-en>Type out passages word for word on a clean split sheet, then write your own reflection directly underneath.</span></p>
+  </article>
+<article class="grok-card">
+    <div class="ui-stage">
+      <div class="mini-win">
+        <div class="mw-bar"><span class="mw-dots" aria-hidden="true"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></span><span class="mw-title">depth — 3단계 펼쳐 읽기</span></div>
+        <div class="mw-cmd-list"><div class="mw-cmd-row">
+          <code class="mw-cmd">1단계 · 조각</code>
+          <span class="mw-cmd-desc"><span data-i18n-ko>하루 3분 · 오늘의 핵심 발췌문</span><span data-i18n-en>3 min · Curated daily passage</span></span>
+        </div><div class="mw-cmd-row">
+          <code class="mw-cmd">2단계 · 문맥</code>
+          <span class="mw-cmd-desc"><span data-i18n-ko>앞뒤 세 문단 함께 펼쳐 보기</span><span data-i18n-en>Unfold surrounding paragraphs</span></span>
+        </div><div class="mw-cmd-row">
+          <code class="mw-cmd">3단계 · 원문</code>
+          <span class="mw-cmd-desc"><span data-i18n-ko>해당 챕터 처음부터 끝까지 정독</span><span data-i18n-en>Read the complete source chapter</span></span>
+        </div></div>
+      </div>
     </div>
-<div class="f-card">
-      <span class="f-tag">ARCHIVE</span>
-      <h3><span data-i18n-ko>내가 응답한 질문들이 쌓이는 기록장</span><span data-i18n-en>Personal archive &amp; printable booklet</span></h3>
-      <p><span data-i18n-ko>밑줄 친 고전 대목과 내 답변이 질문별로 정리되어 언제든 다시 펼쳐보거나 소책자 PDF로 묶을 수 있습니다.</span><span data-i18n-en>Collects every transcribed quote and personal note by theme, ready to revisit or export as a typeset PDF.</span></p>
+    <div class="grok-body">
+      <p class="pipe-kicker">
+        <span data-i18n-ko>Read Human <span class="pipe-sep">|</span> 펼쳐 읽기</span>
+        <span data-i18n-en>Read Human <span class="pipe-sep">|</span> Full Context</span>
+      </p>
+      <h3 class="grok-h3">
+        <span data-i18n-ko>짧은 한 구절에서<br /><span class="hl">챕터 전체로</span> 넓어집니다</span>
+        <span data-i18n-en>Start with five lines,<br /><span class="hl">open the whole chapter</span></span>
+      </h3>
+      <div class="grok-lines">
+        <p class="grok-line"><span data-i18n-ko>바쁜 날에는 다섯 줄짜리 핵심 대목만 읽어도 충분합니다.</span><span data-i18n-en>On busy days, five quiet lines are all you need.</span></p>
+<p class="grok-line"><span data-i18n-ko>앞뒤 이야기가 궁금해지면 버튼 하나로 문단과 장 전체를 엽니다.</span><span data-i18n-en>Curious what came before? Tap once to unfold the full chapter.</span></p>
+<p class="grok-line"><span data-i18n-ko>남이 씹어 준 요약본이 아니라 작가의 진짜 문장을 직접 만납니다.</span><span data-i18n-en>Read the author's actual sentences, never an AI summary.</span></p>
+      </div>
     </div>
+  </article>
+<article class="grok-card">
+    <div class="ui-stage">
+    <div class="mini-win">
+      <div class="mw-bar">
+        <span class="mw-dots" aria-hidden="true"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></span>
+        <span class="mw-title">transcription — 필사 노트</span>
+        <span class="mw-badge"><span data-i18n-ko>38번째 기록 저장됨</span><span data-i18n-en>Entry #38 saved</span></span>
+      </div>
+      <div class="mw-diff-body">
+        <div class="mw-diff-line mw-diff-before"><span data-i18n-ko>원문: 우리는 남의 시선이라는 감옥에 스스로 열쇠를 채운다.</span><span data-i18n-en>Source: We lock ourselves inside the gaze of others.</span></div>
+        <div class="mw-diff-line mw-diff-after"><span data-i18n-ko>내 메모: 바쁘다는 핑계로 미뤄 둔 내 기준부터 다시 적자.</span><span data-i18n-en>My note: Write down my own yardstick before checking feeds.</span></div>
+        <div class="mw-diff-foot"><span data-i18n-ko>오프라인 보관 완료 · PDF 소책자 포함 대상</span><span data-i18n-en>Saved offline · Queued for quarterly booklet</span></div>
+      </div>
+    </div>
+  </div>
+    <div class="grok-body">
+      <p class="pipe-kicker">
+        <span data-i18n-ko>Read Human <span class="pipe-sep">|</span> 필사 시트</span>
+        <span data-i18n-en>Read Human <span class="pipe-sep">|</span> Transcription</span>
+      </p>
+      <h3 class="grok-h3">
+        <span data-i18n-ko>눈으로 흘리지 않고<br /><span class="hl">손끝으로 따라</span> 적습니다</span>
+        <span data-i18n-en>Type out the line<br /><span class="hl">to make it yours</span></span>
+      </h3>
+      <div class="grok-lines">
+        <p class="grok-line"><span data-i18n-ko>좋아요만 누르고 넘긴 문장은 내일이면 기억에서 사라집니다.</span><span data-i18n-en>Liked quotes vanish from memory by the next morning.</span></p>
+<p class="grok-line"><span data-i18n-ko>화면을 위아래로 나눠 원문을 보며 한 글자씩 천천히 따라 적습니다.</span><span data-i18n-en>Copy the passage word for word on a calm split-screen sheet.</span></p>
+<p class="grok-line"><span data-i18n-ko>필사한 문장 바로 아래에 오늘 나의 짧은 대답을 한 줄 덧붙입니다.</span><span data-i18n-en>Add two lines of your own reflection right underneath.</span></p>
+      </div>
+    </div>
+  </article>
+<article class="grok-card">
+    <div class="ui-stage">
+      <div class="mini-win">
+        <div class="mw-bar"><span class="mw-dots" aria-hidden="true"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></span><span class="mw-title">archive — 2026 겨울 필사집.pdf</span></div>
+        <div class="mw-cmd-list"><div class="mw-cmd-row">
+          <code class="mw-cmd">고전 발췌 42편</code>
+          <span class="mw-cmd-desc"><span data-i18n-ko>내가 밑줄 긋고 따라 적은 문장</span><span data-i18n-en>42 passages transcribed by hand</span></span>
+        </div><div class="mw-cmd-row">
+          <code class="mw-cmd">나의 답 42편</code>
+          <span class="mw-cmd-desc"><span data-i18n-ko>날짜별로 남긴 짧은 생각 모음</span><span data-i18n-en>42 dated personal reflections</span></span>
+        </div><div class="mw-cmd-row">
+          <code class="mw-cmd">A5 조판 PDF</code>
+          <span class="mw-cmd-desc"><span data-i18n-ko>바로 인쇄해 소장하는 깔끔한 판형</span><span data-i18n-en>Typeset A5 PDF ready to print</span></span>
+        </div></div>
+      </div>
+    </div>
+    <div class="grok-body">
+      <p class="pipe-kicker">
+        <span data-i18n-ko>Read Human <span class="pipe-sep">|</span> 소책자 보관</span>
+        <span data-i18n-en>Read Human <span class="pipe-sep">|</span> Booklet Archive</span>
+      </p>
+      <h3 class="grok-h3">
+        <span data-i18n-ko>쌓인 필사 노트가<br /><span class="hl">한 권의 책으로</span> 묶입니다</span>
+        <span data-i18n-en>Your saved notes<br /><span class="hl">turn into a booklet</span></span>
+      </h3>
+      <div class="grok-lines">
+        <p class="grok-line"><span data-i18n-ko>알림 배지나 연속 출석 점수로 사람을 재촉하지 않습니다.</span><span data-i18n-en>No noisy streak counters or guilt-tripping push badges.</span></p>
+<p class="grok-line"><span data-i18n-ko>내가 멈춰 읽고 적어 둔 문장들이 질문별로 차곡차곡 모입니다.</span><span data-i18n-en>Every line you copied gathers quietly under its question.</span></p>
+<p class="grok-line"><span data-i18n-ko>계절이 바뀔 때 내가 쓴 글들을 인쇄용 PDF 소책자로 내려받습니다.</span><span data-i18n-en>Export your notes each season as a clean, printable PDF.</span></p>
+      </div>
+    </div>
+  </article>
         </div>
       </div>
     </section>
@@ -1028,25 +967,28 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-label"><span data-i18n-ko>실행 흐름</span><span data-i18n-en>Workflow</span></p>
-            <h2 class="section-title"><span data-i18n-ko>세 단계로 끝나는 사용 흐름</span><span data-i18n-en>Three Steps, Start to Finish</span></h2>
+            <p class="pipe-kicker">
+              <span data-i18n-ko>Read Human <span class="pipe-sep">|</span> 사용 순서</span>
+              <span data-i18n-en>Read Human <span class="pipe-sep">|</span> Three Steps</span>
+            </p>
+            <h2 class="section-title"><span data-i18n-ko>처음 켜고 끝내기까지 3단계</span><span data-i18n-en>Three Steps, Start to Finish</span></h2>
           </div>
         </div>
         <div class="steps-grid">
           <div class="step-card">
       <div class="step-num">01</div>
-      <h3><span data-i18n-ko>오늘의 질문과 발췌문 열기</span><span data-i18n-en>Open today's question &amp; passage</span></h3>
-      <p><span data-i18n-ko>정해 둔 시간에 알림 피로 없이 단 하나의 고전 발췌문과 질문이 도착합니다.</span><span data-i18n-en>One curated classical excerpt arrives at your chosen quiet hour — no streaks or noisy feeds.</span></p>
+      <h3><span data-i18n-ko>오늘의 한 대목 열기</span><span data-i18n-en>Open today's passage</span></h3>
+      <p><span data-i18n-ko>정해 둔 조용한 시간에 질문 하나와 고전 문장이 도착합니다.</span><span data-i18n-en>One classic excerpt arrives at your chosen quiet hour.</span></p>
     </div>
 <div class="step-card">
       <div class="step-num">02</div>
-      <h3><span data-i18n-ko>원문 맥락 확장과 필사</span><span data-i18n-en>Unfold context &amp; transcribe</span></h3>
-      <p><span data-i18n-ko>앞뒤 문맥을 펼쳐 읽고 마음에 남는 한 문장을 필사 시트에 천천히 옮겨 적습니다.</span><span data-i18n-en>Read the surrounding chapter context and transcribe the sentence that stays with you.</span></p>
+      <h3><span data-i18n-ko>펼쳐 읽고 따라 적기</span><span data-i18n-en>Unfold &amp; transcribe</span></h3>
+      <p><span data-i18n-ko>앞뒤 맥락을 펼쳐 읽고 마음에 남는 줄을 따라 적습니다.</span><span data-i18n-en>Read the full context and copy the line that stays with you.</span></p>
     </div>
 <div class="step-card">
       <div class="step-num">03</div>
-      <h3><span data-i18n-ko>내 문장 기록 및 아카이브 누적</span><span data-i18n-en>Save your note to the archive</span></h3>
-      <p><span data-i18n-ko>오늘의 짧은 답변을 남기면 질문별 개인 사유 노트에 차곡차곡 저장됩니다.</span><span data-i18n-en>Add a short personal note and build a lasting commonplace book of your own thinking.</span></p>
+      <h3><span data-i18n-ko>내 생각 한 줄 남기기</span><span data-i18n-en>Add your own line</span></h3>
+      <p><span data-i18n-ko>짧은 메모를 남기면 나만의 질문 노트에 차곡차곡 쌓입니다.</span><span data-i18n-en>Save a short reflection to your personal archive.</span></p>
     </div>
         </div>
       </div>
@@ -1056,25 +998,28 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-label"><span data-i18n-ko>다운로드 · 요금제</span><span data-i18n-en>Access &amp; Pricing</span></p>
-            <h2 class="section-title"><span data-i18n-ko>시작하기</span><span data-i18n-en>Get Started</span></h2>
+            <p class="pipe-kicker">
+              <span data-i18n-ko>Read Human <span class="pipe-sep">|</span> 시작 안내</span>
+              <span data-i18n-en>Read Human <span class="pipe-sep">|</span> Pricing &amp; Download</span>
+            </p>
+            <h2 class="section-title"><span data-i18n-ko>지금 바로 써보기</span><span data-i18n-en>Get Started</span></h2>
           </div>
         </div>
         <div class="plans-grid">
           <div class="plan-card featured">
       <div>
-        <h3 class="plan-name"><span data-i18n-ko>Daily Reader Beta</span><span data-i18n-en>Daily Reader Beta</span></h3>
+        <h3 class="plan-name"><span data-i18n-ko>Daily Beta</span><span data-i18n-en>Daily Beta</span></h3>
         <div class="plan-price-row">
           <span class="plan-price"><span data-i18n-ko>₩0</span><span data-i18n-en>$0</span></span>
           <span class="plan-cadence">/ <span data-i18n-ko>베타 기간 무료</span><span data-i18n-en>Free during beta</span></span>
         </div>
-        <p class="plan-summary"><span data-i18n-ko>일일 고전 발췌 읽기, 3단계 원문 확장, 필사 노트 기능을 무료로 이용합니다.</span><span data-i18n-en>Daily classical passage, 3-level chapter expansion, transcription sheet, and offline mode.</span></p>
+        <p class="plan-summary"><span data-i18n-ko>매일 도착하는 고전 읽기와 원문 펼치기, 필사 노트를 무료로 씁니다.</span><span data-i18n-en>Daily passage, 3-step chapter expansion, and transcription sheet.</span></p>
         <ul class="plan-features">
-          <li><span><span data-i18n-ko>인간 질문 기반 일일 고전 원문 큐레이션</span><span data-i18n-en>Daily question-led classical excerpts</span></span></li><li><span><span data-i18n-ko>조각 → 단락 → 챕터 원문 확장 읽기</span><span data-i18n-en>Fragment-to-chapter context expansion</span></span></li><li><span><span data-i18n-ko>필사 시트 및 오프라인 보관함</span><span data-i18n-en>Transcription sheet &amp; offline library</span></span></li>
+          <li><span><span data-i18n-ko>10가지 질문별 일일 고전 발췌문</span><span data-i18n-en>Daily classical passages by question</span></span></li><li><span><span data-i18n-ko>조각 → 단락 → 챕터 전체 펼쳐 읽기</span><span data-i18n-en>Excerpt-to-chapter full text view</span></span></li><li><span><span data-i18n-ko>필사 시트 및 비행기 모드 읽기</span><span data-i18n-en>Transcription sheet &amp; offline mode</span></span></li>
         </ul>
       </div>
       <div>
-        <button type="button" class="btn btn-primary" data-open-funnel="1" data-product-slug="read-human" data-intent="early-access" data-plan-ko="Read Human Daily Beta" data-plan-en="Read Human Daily Beta"><span data-i18n-ko>베타 초대장 신청</span><span data-i18n-en>Request Beta Invite</span></button>
+        <button type="button" class="btn btn-primary" data-open-funnel="1" data-product-slug="read-human" data-intent="early-access" data-plan-ko="Read Human Daily Beta" data-plan-en="Read Human Beta"><span data-i18n-ko>베타 초대장 신청</span><span data-i18n-en>Request Beta Invite</span></button>
       </div>
     </div>
 <div class="plan-card">
@@ -1082,15 +1027,15 @@
         <h3 class="plan-name"><span data-i18n-ko>Patron Archive</span><span data-i18n-en>Patron Archive</span></h3>
         <div class="plan-price-row">
           <span class="plan-price"><span data-i18n-ko>월 ₩4,900</span><span data-i18n-en>$4 / mo</span></span>
-          <span class="plan-cadence">/ <span data-i18n-ko>서포터 플랜</span><span data-i18n-en>Supporter archive</span></span>
+          <span class="plan-cadence">/ <span data-i18n-ko>서포터 플랜</span><span data-i18n-en>Supporter plan</span></span>
         </div>
-        <p class="plan-summary"><span data-i18n-ko>전체 고전 아카이브 무제한 열람과 분기별 개인 필사집 PDF 조판 내보내기를 제공합니다.</span><span data-i18n-en>Full canon library access and quarterly typeset PDF export of your transcriptions.</span></p>
+        <p class="plan-summary"><span data-i18n-ko>모든 고전 서재를 제한 없이 열고 분기별 필사 소책자 PDF를 받습니다.</span><span data-i18n-en>Full classical library access plus seasonal printable PDF booklets.</span></p>
         <ul class="plan-features">
-          <li><span><span data-i18n-ko>전체 고전 큐레이션 아카이브 상시 열람</span><span data-i18n-en>Full classical canon &amp; question index</span></span></li><li><span><span data-i18n-ko>내 필사 + 사유 노트 소책자 PDF 반출</span><span data-i18n-en>Typeset PDF booklet export of your notes</span></span></li><li><span><span data-i18n-ko>창립 서포터 요금 동결</span><span data-i18n-en>Locked founding supporter rate</span></span></li>
+          <li><span><span data-i18n-ko>전체 고전 아카이브 상시 열람</span><span data-i18n-en>Unlimited access to all passages</span></span></li><li><span><span data-i18n-ko>계절별 내 필사집 PDF 내려받기</span><span data-i18n-en>Seasonal typeset PDF booklet export</span></span></li><li><span><span data-i18n-ko>초기 서포터 요금 평생 유지</span><span data-i18n-en>Founding supporter rate locked in</span></span></li>
         </ul>
       </div>
       <div>
-        <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="read-human" data-intent="preorder" data-plan-ko="Read Human Patron Archive (월 ₩4,900)" data-plan-en="Read Human Patron ($4/mo)"><span data-i18n-ko>서포터 사전예약</span><span data-i18n-en>Reserve Patron Plan</span></button>
+        <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="read-human" data-intent="preorder" data-plan-ko="Read Human Patron (월 ₩4,900)" data-plan-en="Read Human Patron ($4/mo)"><span data-i18n-ko>서포터 사전예약</span><span data-i18n-en>Reserve Patron Plan</span></button>
       </div>
     </div>
         </div>
@@ -1101,8 +1046,8 @@
       <div class="wrap">
         <div class="cta-banner">
           <div>
-            <h2><span data-i18n-ko>Read Human 제작팀에 직접 문의하기</span><span data-i18n-en>Talk directly to the Read Human makers</span></h2>
-            <p><span data-i18n-ko>현업 파일럿 테스트, 사내 도입 조건, 추가 기능 제안을 남겨주시면 스튜디오 인박스로 즉시 접수됩니다.</span><span data-i18n-en>Send pilot requests, team requirements, or bug reports straight into our studio inbox.</span></p>
+            <h2><span data-i18n-ko>Read Human 팀에 바로 이야기해 주세요</span><span data-i18n-en>Send a note to the Read Human makers</span></h2>
+            <p><span data-i18n-ko>파일럿 신청이나 꼭 필요한 기능을 적어 주시면 스튜디오 인박스로 즉시 전달됩니다.</span><span data-i18n-en>Pilot requests and feature ideas land straight in our studio inbox.</span></p>
           </div>
           <div class="cta-row">
             <button type="button" class="btn btn-primary" data-open-funnel="1" data-product-slug="read-human" data-intent="early-access" data-plan-ko="Read Human 파일럿 / 베타" data-plan-en="Read Human Pilot / Beta"><span data-i18n-ko>파일럿 · 베타 신청</span><span data-i18n-en>Apply for Pilot / Beta</span></button>
@@ -1111,7 +1056,7 @@
         </div>
 
         <div style="margin-top:28px;">
-          <p class="section-label"><span data-i18n-ko>공방의 다른 도구들</span><span data-i18n-en>Other Tools from productivu</span></p>
+          <p class="pipe-kicker"><span data-i18n-ko>productivu | 다른 도구 둘러보기</span><span data-i18n-en>productivu | Other Tools</span></p>
           <div class="sibling-shelf"><a class="sibling-chip" href="../her/">
       <img src="../assets/icons/her.png" alt="" width="20" height="20" />
       <span>Her</span>
@@ -1159,7 +1104,7 @@
   <div class="modal-card">
     <div class="modal-head">
       <div>
-        <span class="section-label"><span data-i18n-ko>스튜디오 직통 접수</span><span data-i18n-en>Direct Studio Inbox</span></span>
+        <span class="pipe-kicker"><span data-i18n-ko>productivu | 직통 접수</span><span data-i18n-en>productivu | Direct Inbox</span></span>
         <h3 id="funnel-modal-title"><span data-i18n-ko>파일럿 · 사전예약 · 피드백 보내기</span><span data-i18n-en>Pilot, Waitlist &amp; Feedback</span></h3>
       </div>
       <button type="button" class="modal-close" id="funnel-modal-close" aria-label="Close">&times;</button>
@@ -1195,13 +1140,13 @@
         <input id="f-org" name="org" type="text" data-ph-ko="홍길동 / 재무팀" data-ph-en="Alex / Finance Team" placeholder="홍길동 / 재무팀" />
       </div>
       <div class="field">
-        <label for="f-note"><span data-i18n-ko>요청 내용 또는 겪고 있는 문제 *</span><span data-i18n-en>What are you trying to solve? *</span></label>
-        <textarea id="f-note" name="note" rows="3" required data-ph-ko="처리하려는 파일 형식, 막혀 있는 지점, 필요한 기능을 편하게 적어 주세요." data-ph-en="Tell us which files or workflows you want to streamline, or report an issue."></textarea>
+        <label for="f-note"><span data-i18n-ko>요청 내용 또는 겪고 있는 문제 *</span><span data-i18n-en>What would you like to solve? *</span></label>
+        <textarea id="f-note" name="note" rows="3" required data-ph-ko="다루시는 파일이나 막혀 있는 지점을 편하게 적어 주세요." data-ph-en="Tell us what files or steps are slowing you down."></textarea>
       </div>
       <div class="cta-row">
         <button type="submit" class="btn btn-primary" id="funnel-submit-btn" style="flex:1"><span data-i18n-ko>바로 접수하기</span><span data-i18n-en>Send to Studio</span></button>
       </div>
-      <p class="modal-note"><span data-i18n-ko>로그인 없이 스튜디오 인박스(productivu@gmail.com)로 즉시 저장·전달됩니다.</span><span data-i18n-en>Saved directly to the productivu inbox (productivu@gmail.com) — no account needed.</span></p>
+      <p class="modal-note"><span data-i18n-ko>로그인 없이 스튜디오 인박스(productivu@gmail.com)로 즉시 저장됩니다.</span><span data-i18n-en>Saved straight to our studio inbox (productivu@gmail.com) — no login needed.</span></p>
       <div class="modal-result" id="funnel-result" hidden></div>
     </form>
   </div>
@@ -1233,8 +1178,7 @@
     if (window.__PRODUCTIVU_TITLES__ && window.__PRODUCTIVU_TITLES__[lang]) {
       document.title = window.__PRODUCTIVU_TITLES__[lang];
     }
-    var btns = document.querySelectorAll("[data-set-lang]");
-    btns.forEach(function (b) {
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
     });
     document.querySelectorAll("[data-ph-ko]").forEach(function (el) {
@@ -1300,7 +1244,7 @@
           resultBox.hidden = false;
           resultBox.className = "modal-result is-error";
           resultBox.textContent = lang === "en"
-            ? "Please enter a valid email address and message."
+            ? "Please enter your email address and message."
             : "회신 받을 이메일과 내용을 입력해 주세요.";
         }
         return;
@@ -1322,10 +1266,9 @@
       if (resultBox) {
         resultBox.hidden = false;
         resultBox.className = "modal-result";
-        resultBox.textContent = lang === "en" ? "Sending to studio inbox..." : "스튜디오 인박스로 접수 중입니다...";
+        resultBox.textContent = lang === "en" ? "Sending..." : "접수 중입니다...";
       }
 
-      // Parallel browser-side FormSubmit trigger for direct email notification
       try {
         fetch("https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL), {
           method: "POST",
@@ -1358,8 +1301,8 @@
               resultBox.hidden = false;
               resultBox.className = "modal-result";
               resultBox.textContent = lang === "en"
-                ? "Received (" + res.data.id + "). We read every note and will reply to " + email + "."
-                : "접수되었습니다 (" + res.data.id + "). 내용을 확인한 뒤 " + email + " 로 회신드리겠습니다.";
+                ? "Received (" + res.data.id + "). We will reply to " + email + "."
+                : "접수되었습니다 (" + res.data.id + "). 확인 후 " + email + " 로 답장드리겠습니다.";
             }
           } else {
             throw new Error((res.data && res.data.error) || "Request failed");
@@ -1372,7 +1315,7 @@
             resultBox.className = "modal-result is-error";
             resultBox.innerHTML = (lang === "en"
               ? "Network error. Please email us directly at "
-              : "일시적인 네트워크 오류입니다. 메일로 바로 보내주시면 즉시 확인합니다: ") +
+              : "일시적인 통신 오류입니다. 메일로 보내주시면 바로 확인합니다: ") +
               '<a href="mailto:' + EMAIL + '" style="font-weight:700;text-decoration:underline;">' + EMAIL + "</a>";
           }
         });
