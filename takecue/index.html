@@ -1,56 +1,80 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>TakeCue — productivu</title>
-<meta name="description" content="AI PD의 질문에 답하며 사진·영상·목소리·자막을 한 편으로 엮는 로컬 영상 작업판. 복잡한 타임라인 편집기를 배우지 않아도 책 집필기, 제품 소개, 브이로그 시리즈를 완성할 수 있습니다. 편별 재료 보드에서 AI PD의 인터뷰 질문에 답해 대본을 확정하고, 사진·영상과 녹음을 채워 넣으면 자막과 배경음이 합쳐진 완성 영상을 즉시 렌더링합니다." />
+<meta name="description" content="타임라인 편집기 없이 질문에 답하고 장면 슬롯에 사진·녹음을 넣으면 자막 영상을 렌더링합니다. Answer guided PD questions, drop clips and voice into scene slots, and render captioned MP4 videos." />
 <meta name="theme-color" content="#FFFFFF" />
 <meta name="productivu-subdomain" content="takecue.productivu.app" />
 <link rel="canonical" href="https://corp-productivu.github.io/takecue/" />
-<link rel="icon" type="image/png" href="../favicon.png" />
-<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="../assets/icons/takecue.png" />
+<link rel="apple-touch-icon" href="../assets/icons/takecue.png" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://corp-productivu.github.io/takecue/" />
-<meta property="og:title" content="TakeCue — AI PD의 질문에 답하며 사진·영상·목소리·자막을 한 편으로 엮는 로컬 영상 작업판." />
-<meta property="og:description" content="복잡한 타임라인 편집기를 배우지 않아도 책 집필기, 제품 소개, 브이로그 시리즈를 완성할 수 있습니다. 편별 재료 보드에서 AI PD의 인터뷰 질문에 답해 대본을 확정하고, 사진·영상과 녹음을 채워 넣으면 자막과 배경음이 합쳐진 완성 영상을 즉시 렌더링합니다." />
-<meta property="og:image" content="https://corp-productivu.github.io/og-image.png" />
-<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:title" content="TakeCue — Answer guided PD questions, drop clips and voice into scene slots, and render captioned MP4 videos." />
+<meta property="og:description" content="복잡한 영상 트랙 대신 장면 카드 보드에서 대본 확정, 스틸컷·클립 배치, 음성 녹음만 순서대로 채웁니다. 음성 인식으로 자막 싱크와 배경음 볼륨을 자동 정렬해 완성된 `.mp4` 파일로 바로 뽑아냅니다." />
+<meta property="og:image" content="https://corp-productivu.github.io/assets/icons/takecue.png" />
+<meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="TakeCue — productivu" />
-<meta name="twitter:description" content="AI PD의 질문에 답하며 사진·영상·목소리·자막을 한 편으로 엮는 로컬 영상 작업판." />
-<meta name="twitter:image" content="https://corp-productivu.github.io/og-image.png" />
+<meta name="twitter:description" content="Answer guided PD questions, drop clips and voice into scene slots, and render captioned MP4 videos." />
+<meta name="twitter:image" content="https://corp-productivu.github.io/assets/icons/takecue.png" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<script>
+(function(){
+  var lang = "ko";
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var q = (params.get("lang") || "").toLowerCase();
+    if (q === "en" || q === "ko") {
+      lang = q;
+      try { localStorage.setItem("productivu_lang", lang); } catch (_) {}
+    } else {
+      var saved = "";
+      try { saved = (localStorage.getItem("productivu_lang") || "").toLowerCase(); } catch (_) {}
+      if (saved === "en" || saved === "ko") {
+        lang = saved;
+      } else {
+        var nav = (navigator.language || navigator.userLanguage || "ko").toLowerCase();
+        lang = nav.indexOf("ko") === 0 ? "ko" : "en";
+      }
+    }
+  } catch (_) {}
+  document.documentElement.setAttribute("data-lang", lang);
+  document.documentElement.setAttribute("lang", lang);
+  window.__PRODUCTIVU_TITLES__ = { ko: "TakeCue — productivu", en: "TakeCue — productivu" };
+  document.title = window.__PRODUCTIVU_TITLES__[lang] || window.__PRODUCTIVU_TITLES__.ko;
+})();
+</script>
 <style>
   :root {
     --bg: #FFFFFF;
-    --bg-soft: #F8FBFF;
-    --bg-sky: #EEF7FF;
+    --bg-subtle: #F8FAFC;
     --surface: #FFFFFF;
     --ink: #0F172A;
     --ink-body: #334155;
     --muted: #64748B;
-    --line: #E2ECF7;
-    --line-strong: #C8DDF4;
-    --sky: #149DFF;
-    --sky-deep: #0074D9;
-    --sky-pale: #E8F4FF;
-    --live-bg: #E6F9F1;
-    --live-ink: #047857;
-    --pilot-bg: #E8F4FF;
-    --pilot-ink: #0066CC;
-    --preview-bg: #F1F5F9;
-    --preview-ink: #334155;
-    --radius-lg: 24px;
-    --radius-md: 16px;
-    --radius-sm: 12px;
-    --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.04);
-    --shadow-md: 0 16px 40px rgba(0, 116, 217, 0.08), 0 2px 10px rgba(15, 23, 42, 0.04);
-    --shadow-lg: 0 24px 60px rgba(0, 116, 217, 0.13), 0 4px 16px rgba(15, 23, 42, 0.05);
+    --line: #E2E8F0;
+    --line-strong: #CBD5E1;
+    --accent: #0066CC;
+    --accent-hover: #0052A3;
+    --accent-soft: #F0F7FF;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-icon: 0 6px 16px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.03);
+    --shadow-card-hover: 0 14px 32px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+    --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.18);
   }
+  html[data-lang="en"] [data-i18n-ko] { display: none !important; }
+  html[data-lang="ko"] [data-i18n-en] { display: none !important; }
+  html:not([data-lang]) [data-i18n-en] { display: none !important; }
+
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
@@ -59,21 +83,21 @@
     color: var(--ink);
     font-family: "Pretendard Variable", "Pretendard", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     font-size: 16px;
-    line-height: 1.65;
+    line-height: 1.62;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
   }
   a { color: inherit; }
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-  /* Top Sticky Header */
+  /* Header */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
   .header-inner {
@@ -81,74 +105,97 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    min-height: 68px;
+    min-height: 64px;
   }
   .brand-link {
     display: inline-flex;
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    font-weight: 800;
-    font-size: 20px;
+    font-weight: 700;
+    font-size: 18px;
     letter-spacing: -0.02em;
     color: var(--ink);
   }
   .brand-link img {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     object-fit: contain;
     display: block;
   }
-  .brand-pill {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--sky-deep);
-    background: var(--sky-pale);
-    padding: 3px 8px;
-    border-radius: 999px;
-    letter-spacing: 0.04em;
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
   }
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 20px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink-body);
   }
   .nav-links a {
     text-decoration: none;
-    transition: color 0.18s ease;
+    transition: color 0.15s ease;
   }
-  .nav-links a:hover { color: var(--sky-deep); }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* KR | EN Language Switcher */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 2px;
+    background: var(--bg-subtle);
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    line-height: 1;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lang-btn:hover { color: var(--ink); }
+  .lang-btn[aria-pressed="true"] {
+    background: #FFFFFF;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  }
 
   /* Buttons */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 7px;
     font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 14.5px;
+    font-weight: 600;
     line-height: 1.2;
-    padding: 13px 22px;
-    border-radius: 13px;
+    padding: 11px 18px;
+    border-radius: 10px;
     border: 1px solid transparent;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.16s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
   }
-  .btn-sm { padding: 9px 15px; font-size: 13.5px; border-radius: 10px; }
+  .btn-sm { padding: 8px 13px; font-size: 13.5px; border-radius: 8px; }
   .btn-primary {
-    background: linear-gradient(135deg, var(--sky) 0%, var(--sky-deep) 100%);
+    background: var(--ink);
     color: #FFFFFF;
-    box-shadow: 0 8px 22px rgba(20, 157, 255, 0.28);
   }
   .btn-primary:hover {
+    background: #1E293B;
     transform: translateY(-1px);
-    box-shadow: 0 12px 28px rgba(0, 116, 217, 0.34);
   }
   .btn-secondary {
     background: #FFFFFF;
@@ -156,149 +203,141 @@
     border-color: var(--line-strong);
   }
   .btn-secondary:hover {
-    border-color: var(--sky);
-    color: var(--sky-deep);
-    background: var(--bg-soft);
+    border-color: var(--ink);
+    background: var(--bg-subtle);
   }
   .btn-ghost {
     background: transparent;
-    color: var(--sky-deep);
-    padding: 8px 12px;
-    font-size: 14px;
+    color: var(--muted);
+    padding: 8px 10px;
+    font-size: 13.5px;
   }
-  .btn-ghost:hover { background: var(--sky-pale); }
+  .btn-ghost:hover { color: var(--ink); background: var(--bg-subtle); }
+  .btn-sub {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    opacity: 0.78;
+    margin-left: 2px;
+  }
 
-  /* Hero */
+  /* Studio Hero & Shelf */
   .hero {
-    position: relative;
-    padding: 72px 0 64px;
-    background:
-      radial-gradient(52% 60% at 82% 26%, rgba(20, 157, 255, 0.11), transparent 70%),
-      linear-gradient(180deg, #FFFFFF 0%, var(--bg-soft) 100%);
+    padding: 72px 0 56px;
     border-bottom: 1px solid var(--line);
   }
-  .hero-grid {
+  .hero-top {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 44px;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
     align-items: center;
-  }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--sky-deep);
-    background: var(--sky-pale);
-    border: 1px solid #CBE6FF;
-    padding: 6px 13px;
-    border-radius: 999px;
-    margin: 0 0 20px;
-  }
-  .eyebrow-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--sky);
-    box-shadow: 0 0 0 3px rgba(20, 157, 255, 0.22);
+    margin-bottom: 48px;
   }
   .hero h1 {
-    font-size: clamp(34px, 4.6vw, 54px);
-    line-height: 1.16;
+    font-size: clamp(30px, 4.2vw, 46px);
+    line-height: 1.18;
     letter-spacing: -0.03em;
     font-weight: 800;
-    margin: 0 0 20px;
+    margin: 0 0 18px;
+    max-width: 22ch;
     word-break: keep-all;
   }
-  .hero h1 .accent { color: var(--sky-deep); }
-  .quote-box {
-    margin: 0 0 28px;
-    padding: 18px 22px;
-    background: #FFFFFF;
-    border-left: 4px solid var(--sky);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    box-shadow: var(--shadow-sm);
-    font-size: clamp(16px, 1.8vw, 18.5px);
+  .hero-lead {
+    font-size: clamp(16.5px, 1.9vw, 19px);
+    line-height: 1.62;
     color: var(--ink-body);
-    font-weight: 500;
+    margin: 0 0 26px;
+    max-width: 54ch;
     word-break: keep-all;
   }
   .cta-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     align-items: center;
   }
-  .hero-metrics {
-    margin-top: 28px;
+  .studio-mark {
+    width: 148px;
+    height: 148px;
     display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    font-size: 13.5px;
-    color: var(--muted);
+    align-items: center;
+    justify-content: center;
   }
-  .hero-metrics strong { color: var(--ink); font-weight: 700; }
+  .studio-mark img {
+    width: 136px;
+    height: 136px;
+    object-fit: contain;
+    display: block;
+  }
 
-  .mascot-stage {
-    position: relative;
-    background: #FFFFFF;
+  /* Panic-style App Dock Shelf */
+  .app-shelf {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 12px;
+    padding: 20px 22px;
+    background: var(--bg-subtle);
     border: 1px solid var(--line);
-    border-radius: 32px;
-    padding: 32px 26px 26px;
-    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-lg);
+  }
+  .shelf-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    padding: 8px 4px;
+    border-radius: 12px;
+    transition: transform 0.16s ease, background 0.16s ease;
     text-align: center;
   }
-  .mascot-stage picture img {
-    width: min(100%, 330px);
-    height: auto;
-    margin: 0 auto;
-    display: block;
-    animation: floaty 5.5s ease-in-out infinite;
+  .shelf-item:hover {
+    transform: translateY(-3px);
+    background: #FFFFFF;
   }
-  @keyframes floaty {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-9px); }
+  .shelf-item .app-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 13px;
+    box-shadow: var(--shadow-icon);
   }
-  .mascot-caption {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 13px;
-    color: var(--muted);
+  .shelf-name {
+    font-size: 12.5px;
+    font-weight: 650;
+    color: var(--ink);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
   }
-  .mascot-caption strong { color: var(--sky-deep); font-weight: 700; }
 
-  /* Section Headers */
-  .section { padding: 76px 0; }
-  .section-soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  /* Sections */
+  .section { padding: 68px 0; }
+  .section-alt {
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
   .section-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 20px;
-    margin-bottom: 36px;
+    gap: 16px;
+    margin-bottom: 32px;
   }
-  .section-kicker {
+  .section-label {
     font-family: "JetBrains Mono", monospace;
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--sky-deep);
-    margin: 0 0 8px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 6px;
+    letter-spacing: 0.02em;
   }
   .section-title {
-    font-size: clamp(26px, 3.4vw, 38px);
-    line-height: 1.22;
+    font-size: clamp(23px, 3vw, 32px);
+    line-height: 1.24;
     letter-spacing: -0.025em;
     font-weight: 800;
     margin: 0;
@@ -306,157 +345,131 @@
   }
   .section-desc {
     color: var(--ink-body);
+    font-size: 15.5px;
     max-width: 58ch;
-    margin: 10px 0 0;
+    margin: 8px 0 0;
     word-break: keep-all;
   }
 
-  /* Compound Loop Section */
-  .loop-banner {
-    background: #FFFFFF;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-lg);
-    padding: 30px;
-    box-shadow: var(--shadow-md);
-    margin-bottom: 26px;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 24px;
-    align-items: center;
+  /* App Icon Common */
+  .app-icon-pic { display: inline-flex; flex-shrink: 0; }
+  .app-icon {
+    display: block;
+    object-fit: cover;
+    border-radius: 22.5%;
+    box-shadow: var(--shadow-icon);
   }
-  .pixel-badge {
-    width: 84px;
-    height: 84px;
-    border-radius: 20px;
-    background: var(--bg-sky);
-    border: 1px solid #CBE6FF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-  }
-  .pixel-badge img {
-    width: 64px;
-    height: 64px;
-    image-rendering: pixelated;
-    object-fit: contain;
-  }
-  .loop-steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-  .loop-card {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 22px;
-    box-shadow: var(--shadow-sm);
-  }
-  .loop-num {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--sky-deep);
-    background: var(--sky-pale);
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
-  .loop-card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
-  .loop-card p { margin: 0; font-size: 14.5px; color: var(--ink-body); word-break: keep-all; }
 
-  /* Filter Pills */
-  .filter-bar {
+  /* Inline SVG OS & Platform Badges */
+  .os-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 28px;
+    gap: 6px;
+    align-items: center;
   }
-  .filter-btn {
-    font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 700;
-    padding: 8px 16px;
-    border-radius: 999px;
+  .os-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3.5px 9px;
+    border-radius: 7px;
     border: 1px solid var(--line-strong);
     background: #FFFFFF;
-    color: var(--ink-body);
-    cursor: pointer;
-    transition: all 0.16s ease;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
   }
-  .filter-btn:hover { border-color: var(--sky); color: var(--sky-deep); }
-  .filter-btn[aria-pressed="true"] {
-    background: var(--sky-deep);
-    border-color: var(--sky-deep);
-    color: #FFFFFF;
+  .os-badge .os-ico {
+    flex-shrink: 0;
+    color: var(--ink-body);
+  }
+  .os-badge.os-soon {
+    background: var(--bg-subtle);
+    border-style: dashed;
+    border-color: var(--line-strong);
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .os-badge.os-soon .os-ico { color: var(--muted); opacity: 0.78; }
+  .os-soon-tag {
+    font-style: normal;
+    font-size: 10.5px;
+    color: var(--muted);
+    padding-left: 2px;
   }
 
-  /* 8-Product Grid */
+  /* Product Cards Grid */
   .product-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
   .p-card {
-    background: #FFFFFF;
+    background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    padding: 28px;
+    padding: 26px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 20px;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
   }
   .p-card:hover {
-    transform: translateY(-3px);
-    border-color: #9ED0FF;
-    box-shadow: var(--shadow-md);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
   }
-  .p-card[hidden] { display: none !important; }
-  .p-top {
+  .p-head {
     display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .p-head-text { flex: 1; min-width: 0; }
+  .p-title-row {
+    display: flex;
+    align-items: baseline;
     justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
+    margin-bottom: 6px;
   }
-  .arm-tag {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--sky-deep);
-  }
-  .stage-pill {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-  }
-  .stage-live { background: var(--live-bg); color: var(--live-ink); }
-  .stage-pilot { background: var(--pilot-bg); color: var(--pilot-ink); }
-  .stage-preview { background: var(--preview-bg); color: var(--preview-ink); }
-
   .p-title {
-    margin: 12px 0 6px;
-    font-size: 25px;
+    margin: 0;
+    font-size: 21px;
     font-weight: 800;
     letter-spacing: -0.02em;
+    line-height: 1.2;
   }
   .p-title a { text-decoration: none; }
-  .p-title a:hover { color: var(--sky-deep); }
-  .p-platform {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12px;
+  .p-title a:hover { color: var(--accent); }
+  .p-subname {
+    font-size: 13px;
+    font-weight: 500;
     color: var(--muted);
-    margin: 0 0 12px;
+    margin-left: 6px;
+  }
+  .stage-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    color: var(--ink-body);
+    background: var(--bg-subtle);
+  }
+  .stage-tag.stage-live {
+    color: #065F46;
+    background: #ECFDF5;
+    border-color: #A7F3D0;
   }
   .p-tagline {
-    margin: 0 0 12px;
-    font-size: 16.5px;
+    margin: 0 0 8px;
+    font-size: 15.5px;
     font-weight: 700;
     color: var(--ink);
     word-break: keep-all;
@@ -467,223 +480,244 @@
     color: var(--ink-body);
     word-break: keep-all;
   }
-  .p-plan-strip {
-    margin-top: 16px;
-    padding: 10px 14px;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    font-size: 13px;
-    color: var(--ink-body);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 14px;
-    align-items: center;
-  }
-  .p-plan-strip strong { color: var(--sky-deep); }
-  .p-actions {
+  .p-foot {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     align-items: center;
-    padding-top: 6px;
+    justify-content: space-between;
+    padding-top: 16px;
     border-top: 1px solid var(--line);
   }
+  .p-detail-link {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-body);
+    text-decoration: none;
+  }
+  .p-detail-link:hover { color: var(--accent); }
 
-  /* Catalog Extra Strip (Preserves catalog-driven public links & philosophy) */
+  /* Catalog Extra Strip */
   .catalog-strip {
     margin-top: 32px;
-    padding: 24px 28px;
-    background: var(--bg-soft);
+    padding: 22px 24px;
+    background: #FFFFFF;
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
   }
   .catalog-strip h3 {
     margin: 0 0 14px;
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
   }
   .catalog-items {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
+    gap: 14px;
   }
   .catalog-item {
-    background: #FFFFFF;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px;
+    border-radius: 12px;
+    padding: 16px;
+    background: var(--bg-subtle);
   }
-  .catalog-item h4 { margin: 0 0 6px; font-size: 17px; }
-  .catalog-item p { margin: 0 0 10px; font-size: 14px; color: var(--ink-body); }
+  .catalog-item h4 { margin: 0 0 4px; font-size: 16px; }
+  .catalog-item p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-body); }
   .catalog-phil {
-    margin: 8px 0 12px;
-    font-size: 13px;
+    margin: 6px 0 10px;
+    font-size: 12.5px;
     color: var(--muted);
     display: grid;
-    gap: 4px;
+    gap: 3px;
   }
   .catalog-item a {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--sky-deep);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
     text-decoration: none;
   }
   .catalog-item a:hover { text-decoration: underline; }
 
-  /* Subpage Specific */
+  /* Subpage Layout */
+  .sub-hero {
+    padding: 48px 0 52px;
+    border-bottom: 1px solid var(--line);
+  }
   .sub-breadcrumb {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     font-size: 13.5px;
     color: var(--muted);
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
   .sub-breadcrumb a {
-    color: var(--sky-deep);
     text-decoration: none;
-    font-weight: 700;
+    color: var(--ink-body);
+    font-weight: 600;
   }
-  .sub-hero {
-    padding: 52px 0 56px;
-    background:
-      radial-gradient(50% 60% at 85% 20%, rgba(20, 157, 255, 0.10), transparent 70%),
-      linear-gradient(180deg, #FFFFFF 0%, var(--bg-soft) 100%);
-    border-bottom: 1px solid var(--line);
-  }
+  .sub-breadcrumb a:hover { color: var(--accent); }
   .sub-hero-grid {
     display: grid;
     grid-template-columns: 1.25fr 0.75fr;
     gap: 36px;
-    align-items: center;
+    align-items: start;
   }
-  .sub-compound-card {
-    background: #FFFFFF;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-lg);
-    padding: 26px;
-    box-shadow: var(--shadow-md);
-  }
-  .sub-compound-head {
+  .sub-identity {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 20px;
+    margin-bottom: 18px;
   }
-  .sub-compound-head img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
+  .sub-identity h1 {
+    font-size: clamp(30px, 4.4vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin: 0 0 8px;
+    font-weight: 800;
   }
+  .sub-tagline {
+    font-size: clamp(18px, 2.2vw, 21px);
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 14px;
+    word-break: keep-all;
+  }
+  .sub-summary {
+    font-size: 16px;
+    color: var(--ink-body);
+    margin: 0 0 26px;
+    max-width: 58ch;
+    word-break: keep-all;
+  }
+  .spec-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+  }
+  .spec-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 14px;
+  }
+  .spec-list li {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .spec-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .spec-k {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .spec-v {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .maker-note {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+
+  /* Capabilities & Workflow */
   .feature-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
   .f-card {
     background: #FFFFFF;
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    padding: 24px;
-    box-shadow: var(--shadow-sm);
+    padding: 22px 24px;
   }
-  .f-badge {
+  .f-tag {
     font-family: "JetBrains Mono", monospace;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--sky-deep);
-    background: var(--sky-pale);
-    padding: 3px 9px;
-    border-radius: 999px;
-    display: inline-block;
-    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 8px;
   }
-  .f-card h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; }
-  .f-card p { margin: 0; color: var(--ink-body); font-size: 15px; word-break: keep-all; }
+  .f-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 750; letter-spacing: -0.015em; }
+  .f-card p { margin: 0; color: var(--ink-body); font-size: 14.5px; word-break: keep-all; }
 
   .steps-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
   }
   .step-card {
     background: #FFFFFF;
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    padding: 24px;
+    padding: 22px 24px;
   }
   .step-num {
     font-family: "JetBrains Mono", monospace;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
-    color: #FFFFFF;
-    background: var(--sky-deep);
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 14px;
+    color: var(--accent);
+    margin-bottom: 10px;
   }
-  .step-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+  .step-card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 750; }
   .step-card p { margin: 0; font-size: 14.5px; color: var(--ink-body); word-break: keep-all; }
 
-  /* Pricing Grid */
+  /* Plans */
   .plans-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 18px;
     align-items: stretch;
   }
   .plan-card {
     background: #FFFFFF;
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    padding: 28px;
+    padding: 26px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 20px;
-    box-shadow: var(--shadow-sm);
   }
   .plan-card.featured {
-    border: 2px solid var(--sky);
-    box-shadow: var(--shadow-lg);
-    position: relative;
+    border-color: var(--ink);
+    box-shadow: var(--shadow-card-hover);
   }
-  .plan-badge {
-    display: inline-block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--sky-deep);
-    background: var(--sky-pale);
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
-  .plan-name { margin: 0; font-size: 21px; font-weight: 800; }
+  .plan-name { margin: 0; font-size: 19px; font-weight: 800; }
   .plan-price-row {
-    margin: 12px 0 8px;
+    margin: 10px 0 8px;
     display: flex;
     align-items: baseline;
     gap: 8px;
     flex-wrap: wrap;
   }
-  .plan-price { font-size: 30px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
-  .plan-cadence { font-size: 13.5px; color: var(--muted); font-weight: 600; }
-  .plan-summary { margin: 0 0 16px; font-size: 14.5px; color: var(--ink-body); word-break: keep-all; }
+  .plan-price { font-size: 27px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .plan-cadence { font-size: 13px; color: var(--muted); }
+  .plan-summary { margin: 0 0 16px; font-size: 14px; color: var(--ink-body); word-break: keep-all; }
   .plan-features {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 9px;
-    font-size: 14px;
+    gap: 8px;
+    font-size: 13.5px;
     color: var(--ink-body);
   }
   .plan-features li {
@@ -692,59 +726,64 @@
     gap: 8px;
   }
   .plan-features li::before {
-    content: "✓";
-    color: var(--sky-deep);
-    font-weight: 800;
+    content: "—";
+    color: var(--muted);
     flex-shrink: 0;
   }
   .plan-card .btn { width: 100%; }
 
-  /* Sibling Arms Switcher */
-  .arms-nav {
+  /* Sibling Shelf Strip */
+  .sibling-shelf {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 18px;
+    margin-top: 14px;
   }
-  .arm-chip {
+  .sibling-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     text-decoration: none;
     font-size: 13px;
-    font-weight: 700;
-    padding: 7px 13px;
-    border-radius: 999px;
+    font-weight: 600;
+    padding: 6px 12px 6px 8px;
+    border-radius: 10px;
     border: 1px solid var(--line);
     background: #FFFFFF;
     color: var(--ink-body);
   }
-  .arm-chip:hover, .arm-chip.active {
-    border-color: var(--sky);
-    background: var(--sky-pale);
-    color: var(--sky-deep);
+  .sibling-chip img {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+  }
+  .sibling-chip:hover, .sibling-chip.active {
+    border-color: var(--ink);
+    color: var(--ink);
   }
 
-  /* CTA Banner */
+  /* Studio Inquiry Banner */
   .cta-banner {
-    background: linear-gradient(135deg, #F0F8FF 0%, #FFFFFF 100%);
-    border: 1px solid var(--line-strong);
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    padding: 36px;
+    padding: 32px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    box-shadow: var(--shadow-md);
+    gap: 20px;
   }
-  .cta-banner h2 { margin: 0 0 8px; font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; }
-  .cta-banner p { margin: 0; color: var(--ink-body); max-width: 54ch; word-break: keep-all; }
+  .cta-banner h2 { margin: 0 0 6px; font-size: clamp(20px, 2.5vw, 26px); font-weight: 800; }
+  .cta-banner p { margin: 0; color: var(--ink-body); font-size: 15px; max-width: 54ch; word-break: keep-all; }
 
   /* Footer */
   .site-footer {
     border-top: 1px solid var(--line);
-    padding: 44px 0 56px;
+    padding: 40px 0 52px;
     background: #FFFFFF;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13.5px;
   }
   .footer-inner {
     display: flex;
@@ -761,17 +800,17 @@
   .footer-links a {
     color: var(--ink-body);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 500;
   }
-  .footer-links a:hover { color: var(--sky-deep); }
+  .footer-links a:hover { color: var(--accent); }
 
-  /* Interactive Funnel Modal */
+  /* Live Cloud Inquiry Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(15, 23, 42, 0.52);
-    backdrop-filter: blur(4px);
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(3px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -781,37 +820,37 @@
   .modal-card {
     background: #FFFFFF;
     border: 1px solid var(--line);
-    border-radius: 24px;
-    max-width: 540px;
+    border-radius: 20px;
+    max-width: 500px;
     width: 100%;
     max-height: 92vh;
     overflow-y: auto;
-    padding: 30px;
-    box-shadow: var(--shadow-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-modal);
   }
   .modal-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
-  .modal-head h3 { margin: 4px 0 0; font-size: 22px; font-weight: 800; }
+  .modal-head h3 { margin: 4px 0 0; font-size: 20px; font-weight: 800; }
   .modal-close {
-    background: var(--bg-soft);
+    background: var(--bg-subtle);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    width: 36px;
-    height: 36px;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
     font-size: 18px;
     cursor: pointer;
     color: var(--ink-body);
   }
-  .form-grid { display: grid; gap: 14px; }
+  .form-grid { display: grid; gap: 13px; }
   .field label {
     display: block;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--ink);
     margin-bottom: 5px;
   }
@@ -819,44 +858,57 @@
     width: 100%;
     font-family: inherit;
     font-size: 14.5px;
-    padding: 11px 13px;
-    border-radius: 11px;
+    padding: 10px 12px;
+    border-radius: 9px;
     border: 1px solid var(--line-strong);
     background: #FFFFFF;
     color: var(--ink);
   }
   .field input:focus, .field select:focus, .field textarea:focus {
     outline: none;
-    border-color: var(--sky);
-    box-shadow: 0 0 0 3px rgba(20, 157, 255, 0.16);
+    border-color: var(--ink);
+  }
+  .hp-trap {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
   .modal-note {
     font-size: 12.5px;
     color: var(--muted);
-    margin: 6px 0 0;
+    margin: 4px 0 0;
   }
   .modal-result {
-    margin-top: 14px;
-    padding: 14px 16px;
-    border-radius: 12px;
-    background: var(--sky-pale);
-    border: 1px solid #B9DFFF;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid #BFDBFE;
     font-size: 13.5px;
     color: var(--ink);
   }
+  .modal-result.is-error {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: #991B1B;
+  }
   .modal-result[hidden] { display: none !important; }
 
-  @media (max-width: 900px) {
-    .hero-grid, .sub-hero-grid { grid-template-columns: 1fr; }
-    .loop-steps { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 920px) {
+    .app-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hero-top, .sub-hero-grid { grid-template-columns: 1fr; }
+    .studio-mark { display: none; }
     .product-grid, .feature-grid, .steps-grid { grid-template-columns: 1fr; }
-    .loop-banner { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     .nav-links { display: none; }
-    .loop-steps { grid-template-columns: 1fr; }
-    .hero { padding: 48px 0; }
-    .section { padding: 54px 0; }
+    .app-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 14px; gap: 8px; }
+    .shelf-item .app-icon { width: 46px; height: 46px; }
+    .hero { padding: 44px 0 36px; }
+    .section { padding: 48px 0; }
     .cta-banner { padding: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -869,17 +921,22 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand-link" href="../">
-        <img src="../assets/octopus-clay.png" onerror="this.onerror=null;this.src='https://corp-productivu.github.io/assets/octopus-clay.png'" alt="productivu 파란 문어 로고" width="34" height="34" />
+        <img src="../assets/octopus-clay.png" alt="productivu" width="30" height="30" />
         <span>productivu</span>
-        <span class="brand-pill">ARM 06</span>
       </a>
-      <nav class="nav-links" aria-label="서브페이지 메뉴">
-        <a href="../">&larr; 브랜드 허브</a>
-        <a href="#highlights">핵심 가치</a>
-        <a href="#workflow">작동 방식</a>
-        <a href="#plans">요금제 · 시작하기</a>
-      </nav>
-      <button type="button" class="btn btn-secondary btn-sm" data-open-funnel="1" data-product-slug="takecue" data-intent="feedback" data-plan="TakeCue 실사용자 피드백">피드백 남기기</button>
+      <div class="header-right">
+        <nav class="nav-links" aria-label="Product navigation">
+          <a href="../">&larr; <span data-i18n-ko>스튜디오 홈</span><span data-i18n-en>All Tools</span></a>
+          <a href="#capabilities"><span data-i18n-ko>주요 기능</span><span data-i18n-en>Capabilities</span></a>
+          <a href="#workflow"><span data-i18n-ko>작동 순서</span><span data-i18n-en>How It Works</span></a>
+          <a href="#plans"><span data-i18n-ko>이용 안내</span><span data-i18n-en>Plans</span></a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+    <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true">KR</button>
+    <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-funnel="1" data-product-slug="takecue" data-intent="feedback" data-plan-ko="TakeCue 피드백" data-plan-en="TakeCue Feedback"><span data-i18n-ko>의견 보내기</span><span data-i18n-en>Feedback</span></button>
+      </div>
     </div>
   </header>
 
@@ -887,114 +944,109 @@
     <section class="sub-hero">
       <div class="wrap">
         <div class="sub-breadcrumb">
-          <a href="../">productivu 홈</a>
+          <a href="../">productivu</a>
           <span>/</span>
-          <span>ARM 06</span>
-          <span>/</span>
-          <strong>TakeCue</strong>
+          <span>TakeCue</span>
         </div>
 
         <div class="sub-hero-grid">
           <div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;">
-              <span class="stage-pill stage-pilot">유료 파일럿 · 크리에이터 프리뷰</span>
-              <span class="brand-pill">macOS · Local AI Studio</span>
+            <div class="sub-identity">
+              <picture class="app-icon-pic">
+    <source srcset="../assets/icons/takecue.webp" type="image/webp" />
+    <img class="app-icon" src="../assets/icons/takecue.png" alt="TakeCue icon" width="76" height="76" loading="lazy" />
+  </picture>
+              <div>
+                <h1>TakeCue</h1>
+                <div class="os-badges" aria-label="Supported platforms"><span class="os-badge" data-platform="web" data-platform-status="ready"><svg class="os-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.1" fill="none" stroke="currentColor" stroke-width="1.35"/><ellipse cx="8" cy="8" rx="2.7" ry="6.1" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="2.1" y1="8" x2="13.9" y2="8" stroke="currentColor" stroke-width="1.2"/></svg><span>Web</span></span><span class="os-badge" data-platform="macos" data-platform-status="ready"><svg class="os-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M11.66 8.53c-.01-1.64 1.34-2.43 1.4-2.47-.77-1.12-1.95-1.27-2.37-1.29-1-.1-1.97.6-2.48.6-.52 0-1.3-.59-2.15-.57-1.1.02-2.12.64-2.69 1.63-1.15 2-.29 4.95.82 6.57.55.79 1.2 1.68 2.06 1.65.83-.03 1.14-.53 2.14-.53 1 0 1.28.53 2.15.51.89-.01 1.45-.8 1.99-1.6.63-.92.89-1.81.9-1.86-.02-.01-1.76-.68-1.77-2.64zM10.02 3.68c.45-.55.76-1.31.67-2.08-.65.03-1.45.44-1.92.98-.41.48-.78 1.26-.68 2 .73.06 1.47-.37 1.93-.9z"/></svg><span>macOS</span></span><span class="os-badge" data-platform="windows" data-platform-status="ready"><svg class="os-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M2 2.5h5.5V8H2V2.5zm6.5 0H14V8H8.5V2.5zM2 9h5.5v5.5H2V9zm6.5 0H14v5.5H8.5V9z"/></svg><span>Windows</span></span></div>
+              </div>
             </div>
-            <h1 style="font-size:clamp(34px,4.8vw,52px);line-height:1.14;letter-spacing:-0.03em;margin:0 0 14px;font-weight:800;">
-              TakeCue
-            </h1>
-            <p style="font-size:clamp(18px,2.2vw,22px);font-weight:700;color:var(--sky-deep);margin:0 0 16px;word-break:keep-all;">
-              AI PD의 질문에 답하며 사진·영상·목소리·자막을 한 편으로 엮는 로컬 영상 작업판.
-            </p>
-            <p style="font-size:16.5px;color:var(--ink-body);margin:0 0 28px;max-width:58ch;word-break:keep-all;">
-              복잡한 타임라인 편집기를 배우지 않아도 책 집필기, 제품 소개, 브이로그 시리즈를 완성할 수 있습니다. 편별 재료 보드에서 AI PD의 인터뷰 질문에 답해 대본을 확정하고, 사진·영상과 녹음을 채워 넣으면 자막과 배경음이 합쳐진 완성 영상을 즉시 렌더링합니다.
-            </p>
+            <p class="sub-tagline"><span data-i18n-ko>타임라인 편집기 없이 질문에 답하고 장면 슬롯에 사진·녹음을 넣으면 자막 영상을 렌더링합니다.</span><span data-i18n-en>Answer guided PD questions, drop clips and voice into scene slots, and render captioned MP4 videos.</span></p>
+            <p class="sub-summary"><span data-i18n-ko>복잡한 영상 트랙 대신 장면 카드 보드에서 대본 확정, 스틸컷·클립 배치, 음성 녹음만 순서대로 채웁니다. 음성 인식으로 자막 싱크와 배경음 볼륨을 자동 정렬해 완성된 `.mp4` 파일로 바로 뽑아냅니다.</span><span data-i18n-en>Replaces multi-track timeline editors with a structured scene board: lock your script via short interview prompts, fill visual and voice slots, and export a captioned, audio-leveled .mp4.</span></p>
             <div class="cta-row">
-              <button type="button" class="btn btn-primary" data-open-funnel="1" data-product-slug="takecue" data-product-name="TakeCue" data-intent="preorder" data-plan="TakeCue Creator (월 ₩14,900)">TakeCue Creator 사전예약 · 체험 신청</button>
-              <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="takecue" data-product-name="TakeCue" data-intent="early-access" data-plan="TakeCue Local Studio 얼리액세스">로컬 스튜디오 프리뷰 신청</button>
+              <button type="button" class="btn btn-primary" data-open-funnel="1" data-product-slug="takecue" data-intent="preorder" data-plan-ko="TakeCue Creator (월 ₩14,900)" data-plan-en="TakeCue Creator Pilot"><span data-i18n-ko>크리에이터 파일럿 신청</span><span data-i18n-en>Apply for Creator Pilot</span></button>
+              <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="takecue" data-intent="early-access" data-plan-ko="TakeCue Starter 프리뷰" data-plan-en="TakeCue Starter Preview"><span data-i18n-ko>무료 스튜디오 체험 신청</span><span data-i18n-en>Try Free Studio</span></button>
               
             </div>
           </div>
 
-          <aside class="sub-compound-card">
-            <div class="sub-compound-head">
-              <picture>
-                <source srcset="../assets/octopus-pixel.webp" type="image/webp" />
-                <img src="../assets/octopus-pixel.png" onerror="this.onerror=null;this.src='https://corp-productivu.github.io/assets/octopus-pixel.png'" alt="파란 문어 배지" width="48" height="48" />
-              </picture>
-              <div>
-                <div class="section-kicker" style="margin:0;">COMPOUND LOOP &middot; ARM 06</div>
-                <strong style="font-size:16px;">왜 이 도구를 만들었나요?</strong>
-              </div>
-            </div>
-            <p style="margin:0 0 16px;font-size:15px;color:var(--ink-body);word-break:keep-all;">
-              우리가 만든 여덟 가지 제품들의 데모와 메이커 스토리를 스스로 빠르게 영상화하기 위해 탄생한 제작 도구입니다.
-            </p>
-            <div style="padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <span>연결 경로: <strong>/takecue/</strong></span>
-              <span>서브도메인 준비: <strong>takecue.productivu.app</strong></span>
-            </div>
+          <aside class="spec-box" aria-label="Technical specifications">
+            <ul class="spec-list">
+              <li>
+      <span class="spec-k"><span data-i18n-ko>작업 방식</span><span data-i18n-en>Workflow</span></span>
+      <span class="spec-v"><span data-i18n-ko>질문 기반 대본 → 장면 슬롯 보드 → MP4 렌더링</span><span data-i18n-en>Interview script → Scene slots → MP4 render</span></span>
+    </li>
+<li>
+      <span class="spec-k"><span data-i18n-ko>입출력 포맷</span><span data-i18n-en>Media</span></span>
+      <span class="spec-v"><span data-i18n-ko>사진·짧은 클립·음성 투입 / 자막 합성 .mp4 출력</span><span data-i18n-en>Photos, clips &amp; voice in · Captioned .mp4 out</span></span>
+    </li>
+<li>
+      <span class="spec-k"><span data-i18n-ko>시리즈 구성</span><span data-i18n-en>Format</span></span>
+      <span class="spec-v"><span data-i18n-ko>단편(1편) 및 3·6부작 연재 보드 지원</span><span data-i18n-en>Single shorts &amp; 3–6 part series boards</span></span>
+    </li>
+            </ul>
+            <p class="maker-note"><span data-i18n-ko>새 도구를 만들 때마다 제품 데모와 제작기를 프리미어 없이 30분 안에 영상으로 찍어 올리려고 직접 만들었습니다.</span><span data-i18n-en>Built in-house so we could ship product demos and maker logs in 30 minutes without opening a timeline NLE.</span></p>
           </aside>
         </div>
       </div>
     </section>
 
-    <section class="section" id="highlights">
+    <section class="section" id="capabilities">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-kicker">KEY CAPABILITIES</p>
-            <h2 class="section-title">TakeCue의 핵심 가치</h2>
+            <p class="section-label"><span data-i18n-ko>기능 명세</span><span data-i18n-en>Capabilities</span></p>
+            <h2 class="section-title"><span data-i18n-ko>무엇을 어떻게 처리하나요</span><span data-i18n-en>What It Handles</span></h2>
           </div>
         </div>
         <div class="feature-grid">
           <div class="f-card">
-      <span class="f-badge">AI PD INTERVIEW</span>
-      <h3>막막한 백지 대신 AI PD의 질문 인터뷰</h3>
-      <p>무슨 말을 할지 고민할 필요 없이 AI PD가 던지는 질문에 편하게 답하면 자연스러운 내레이션 대본이 완성됩니다.</p>
+      <span class="f-tag">INTERVIEW</span>
+      <h3><span data-i18n-ko>백지 대신 AI PD 질문으로 대본 확정</span><span data-i18n-en>Script via interview questions, not blank pages</span></h3>
+      <p><span data-i18n-ko>주제만 적으면 핵심 질문 3~5개를 던져 구어체 내레이션 대본과 장면 구성을 먼저 잡아줍니다.</span><span data-i18n-en>Answer 3–5 targeted producer prompts to turn rough thoughts into a natural spoken script and shot list.</span></p>
     </div>
 <div class="f-card">
-      <span class="f-badge">SCENE SLOT BOARD</span>
-      <h3>타임코드 편집 없는 직관적 장면 보드</h3>
-      <p>장면 순서대로 사진·영상·음성 슬롯만 채우면 되며, 재기획 시에도 기존 원본 에셋이 보관돼 언제든 재사용합니다.</p>
+      <span class="f-tag">SLOTS</span>
+      <h3><span data-i18n-ko>타임코드 컷편집 없는 장면 슬롯 보드</span><span data-i18n-en>Scene-slot board instead of timeline tracks</span></h3>
+      <p><span data-i18n-ko>각 대본 줄에 맞는 화면 캡처·사진·짧은 영상과 녹음만 채우면 길이에 맞춰 컷 전환이 자동 정렬됩니다.</span><span data-i18n-en>Pair each script beat with a screenshot, photo, or short clip; cuts align automatically to voice timing.</span></p>
     </div>
 <div class="f-card">
-      <span class="f-badge">AUTO CAPTION</span>
-      <h3>내 목소리 녹음과 한글 자막 자동 합성</h3>
-      <p>확정된 대본을 보며 바로 녹음하거나 음성 파일을 올리면 로컬 음성 인식으로 깔끔한 한글 자막이 입혀집니다.</p>
+      <span class="f-tag">CAPTION</span>
+      <h3><span data-i18n-ko>내 목소리 녹음과 자막 싱크 자동 합성</span><span data-i18n-en>Voice recording with automatic synced captions</span></h3>
+      <p><span data-i18n-ko>브라우저나 앱에서 대본을 보고 바로 읽으면 발화 타이밍에 맞춘 자막과 배경음악 밸런스를 입힙니다.</span><span data-i18n-en>Record narration right off the teleprompter card and get word-aligned captions and ducked background audio.</span></p>
     </div>
 <div class="f-card">
-      <span class="f-badge">SERIES PLANNING</span>
-      <h3>단편부터 3·6부작 연재 시리즈까지</h3>
-      <p>한 편으로 끝나지 않고 '다음 편 기획하기'로 이야기의 호흡을 이어가며 버전별 미리보기를 비교·다운로드합니다.</p>
+      <span class="f-tag">REUSE</span>
+      <h3><span data-i18n-ko>원본 에셋 보관 및 다부작 이어 만들기</span><span data-i18n-en>Asset vault &amp; multi-episode continuity</span></h3>
+      <p><span data-i18n-ko>올려둔 촬영본과 화면 녹화를 프로젝트 보관함에 유지해 구성을 바꾸거나 다음 편을 이어 찍을 때 재사용합니다.</span><span data-i18n-en>Keeps raw takes organized across revisions and carries tone and assets forward into 3- or 6-part series.</span></p>
     </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft" id="workflow">
+    <section class="section section-alt" id="workflow">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-kicker">HOW IT WORKS</p>
-            <h2 class="section-title">복잡한 설정 없이 3단계로 끝나는 흐름</h2>
+            <p class="section-label"><span data-i18n-ko>실행 흐름</span><span data-i18n-en>Workflow</span></p>
+            <h2 class="section-title"><span data-i18n-ko>세 단계로 끝나는 사용 흐름</span><span data-i18n-en>Three Steps, Start to Finish</span></h2>
           </div>
         </div>
         <div class="steps-grid">
           <div class="step-card">
       <div class="step-num">01</div>
-      <h3>단편 · 중편 · 장편 시리즈 규모 선택</h3>
-      <p>제품 홍보 단편(1편)부터 제작기·브이로그 연재(3·6편)까지 주제에 맞는 장면 보드를 생성합니다.</p>
+      <h3><span data-i18n-ko>분량 선택 및 질문 답변</span><span data-i18n-en>Pick length &amp; answer prompts</span></h3>
+      <p><span data-i18n-ko>1분 제품 소개부터 3·6부작 시리즈까지 고르고 질문에 답해 대본을 확정합니다.</span><span data-i18n-en>Choose a single short or multi-part arc and answer brief prompts to lock the script.</span></p>
     </div>
 <div class="step-card">
       <div class="step-num">02</div>
-      <h3>인터뷰 대본 확정 &amp; 장면 에셋 채우기</h3>
-      <p>AI PD의 질문에 답해 대본을 다듬고 각 장면에 어울리는 사진·짧은 영상·목소리를 담습니다.</p>
+      <h3><span data-i18n-ko>장면별 화면과 목소리 채우기</span><span data-i18n-en>Fill visual &amp; voice slots</span></h3>
+      <p><span data-i18n-ko>슬롯마다 사진·클립을 넣고 대본을 보며 편하게 내레이션을 녹음합니다.</span><span data-i18n-en>Drop images or clips into each card and record voiceover line by line.</span></p>
     </div>
 <div class="step-card">
       <div class="step-num">03</div>
-      <h3>원클릭 미리보기 렌더링 &amp; 재기획</h3>
-      <p>자막과 배경음이 결합된 영상을 버전별로 생성하고 피드백을 넣어 구성을 유연하게 발전시킵니다.</p>
+      <h3><span data-i18n-ko>자막 합성 MP4 즉시 추출</span><span data-i18n-en>Render captioned MP4</span></h3>
+      <p><span data-i18n-ko>자막과 음악이 입혀진 완성 영상을 버전별로 비교하고 워터마크 없이 내려받습니다.</span><span data-i18n-en>Compare rendered cuts side by side and download watermark-free MP4 files.</span></p>
     </div>
         </div>
       </div>
@@ -1004,84 +1056,103 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-kicker">PRICING &amp; ACCESS</p>
-            <h2 class="section-title">요금제 및 시작 안내</h2>
-            <p class="section-desc">개인은 무료 또는 합리적인 구독으로 가볍게 시작하고, 보안과 협업을 중시하는 조직은 파일럿 검증 후 도입할 수 있습니다.</p>
+            <p class="section-label"><span data-i18n-ko>다운로드 · 요금제</span><span data-i18n-en>Access &amp; Pricing</span></p>
+            <h2 class="section-title"><span data-i18n-ko>시작하기</span><span data-i18n-en>Get Started</span></h2>
           </div>
         </div>
         <div class="plans-grid">
           <div class="plan-card">
       <div>
-        
-        <h3 class="plan-name">Local Studio</h3>
+        <h3 class="plan-name"><span data-i18n-ko>Starter</span><span data-i18n-en>Starter</span></h3>
         <div class="plan-price-row">
-          <span class="plan-price">₩0</span>
-          <span class="plan-cadence">/ 로컬 모델 기반 무료</span>
+          <span class="plan-price"><span data-i18n-ko>₩0</span><span data-i18n-en>$0</span></span>
+          <span class="plan-cadence">/ <span data-i18n-ko>단편 보드 무료</span><span data-i18n-en>Free single-episode board</span></span>
         </div>
-        <p class="plan-summary">내 맥의 로컬 Ollama와 FFmpeg를 연결해 단편 영상 기획부터 렌더링까지 무료로 경험합니다.</p>
+        <p class="plan-summary"><span data-i18n-ko>단편(1편) 영상 보드에서 대본 인터뷰부터 워터마크 없는 MP4 추출까지 경험합니다.</span><span data-i18n-en>Create single-episode videos from interview script to watermark-free MP4.</span></p>
         <ul class="plan-features">
-          <li><span>단편(1편) 프로젝트 보드 및 AI PD 인터뷰</span></li><li><span>로컬 원본 에셋 보관함 및 재사용</span></li><li><span>워터마크 없는 MP4 미리보기 다운로드</span></li><li><span>완전 로컬 저장으로 미공개 신제품 보안 유지</span></li>
+          <li><span><span data-i18n-ko>단편(1편) 장면 슬롯 보드 및 대본 인터뷰</span><span data-i18n-en>Single-episode scene board &amp; PD prompts</span></span></li><li><span><span data-i18n-ko>원본 에셋 보관 및 버전별 재렌더링</span><span data-i18n-en>Asset library and versioned re-renders</span></span></li><li><span><span data-i18n-ko>워터마크 없는 MP4 다운로드</span><span data-i18n-en>Watermark-free MP4 export</span></span></li>
         </ul>
       </div>
       <div>
-        <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="takecue" data-product-name="TakeCue" data-intent="early-access" data-plan="TakeCue Local Studio (₩0)">로컬 스튜디오 프리뷰 신청</button>
+        <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="takecue" data-intent="early-access" data-plan-ko="TakeCue Starter (₩0)" data-plan-en="TakeCue Starter ($0)"><span data-i18n-ko>무료 프리뷰 신청</span><span data-i18n-en>Request Free Preview</span></button>
       </div>
     </div>
 <div class="plan-card featured">
       <div>
-        <span class="plan-badge">CREATOR PICK</span>
-        <h3 class="plan-name">TakeCue Creator</h3>
+        <h3 class="plan-name"><span data-i18n-ko>TakeCue Creator</span><span data-i18n-en>TakeCue Creator</span></h3>
         <div class="plan-price-row">
-          <span class="plan-price">월 ₩14,900</span>
-          <span class="plan-cadence">/ 크리에이터 · 메이커 플랜</span>
+          <span class="plan-price"><span data-i18n-ko>월 ₩14,900</span><span data-i18n-en>$12 / mo</span></span>
+          <span class="plan-cadence">/ <span data-i18n-ko>크리에이터 · 메이커</span><span data-i18n-en>Creators &amp; makers</span></span>
         </div>
-        <p class="plan-summary">원클릭 설치 패키지와 클라우드 AI 대본 고도화, 다부작 연재 기능을 모두 담은 주력 플랜입니다.</p>
+        <p class="plan-summary"><span data-i18n-ko>다부작 시리즈 기획과 고정밀 자동 자막 테마, 데스크톱/웹 연동을 모두 포함한 주력 플랜입니다.</span><span data-i18n-en>Multi-episode series boards, custom caption typography, and web + desktop sync.</span></p>
         <ul class="plan-features">
-          <li><span>3·6부작+ 무제한 연재 기획 및 재기획</span></li><li><span>고정밀 자동 음성 받아쓰기 &amp; 한글 자막 테마</span></li><li><span>복잡한 터미널 설정 없는 올인원 데스크톱 앱</span></li><li><span>장면 구도 레퍼런스 가이드 무제한 열람</span></li>
+          <li><span><span data-i18n-ko>3·6부작 무제한 연재 보드 및 재기획</span><span data-i18n-en>Unlimited 3- &amp; 6-part series boards</span></span></li><li><span><span data-i18n-ko>고정밀 음성-자막 타임라인 자동 정렬</span><span data-i18n-en>Precision speech-to-caption alignment</span></span></li><li><span><span data-i18n-ko>커스텀 자막 폰트 및 브랜드 컬러 프리셋</span><span data-i18n-en>Custom caption fonts &amp; brand presets</span></span></li>
         </ul>
       </div>
       <div>
-        <button type="button" class="btn btn-primary" data-open-funnel="1" data-product-slug="takecue" data-product-name="TakeCue" data-intent="preorder" data-plan="TakeCue Creator (월 ₩14,900)">Creator 플랜 사전결제 예약</button>
+        <button type="button" class="btn btn-primary" data-open-funnel="1" data-product-slug="takecue" data-intent="preorder" data-plan-ko="TakeCue Creator (월 ₩14,900)" data-plan-en="TakeCue Creator ($12/mo)"><span data-i18n-ko>Creator 사전예약 신청</span><span data-i18n-en>Reserve Creator Plan</span></button>
       </div>
     </div>
 <div class="plan-card">
       <div>
-        
-        <h3 class="plan-name">Brand Story Team</h3>
+        <h3 class="plan-name"><span data-i18n-ko>Brand Team</span><span data-i18n-en>Brand Team</span></h3>
         <div class="plan-price-row">
-          <span class="plan-price">월 ₩39,000</span>
-          <span class="plan-cadence">/ 스타트업 · 브랜드 팀</span>
+          <span class="plan-price"><span data-i18n-ko>월 ₩39,000</span><span data-i18n-en>$32 / mo</span></span>
+          <span class="plan-cadence">/ <span data-i18n-ko>제품팀 · 스튜디오</span><span data-i18n-en>Product &amp; brand teams</span></span>
         </div>
-        <p class="plan-summary">제품 출시마다 일관된 브랜드 톤앤매너로 데모·릴리스 영상을 빠르게 제작하는 팀을 위한 플랜입니다.</p>
+        <p class="plan-summary"><span data-i18n-ko>릴리스마다 통일된 포맷으로 제품 데모·업데이트 영상을 빠르게 찍어내는 팀 플랜입니다.</span><span data-i18n-en>Shared templates and asset libraries for teams shipping frequent release videos.</span></p>
         <ul class="plan-features">
-          <li><span>브랜드 전용 폰트 · 자막 · 인트로/아웃트로 고정</span></li><li><span>다중 제품 캠페인 에셋 라이브러리 공유</span></li><li><span>릴리스 노트 → 제품 소개 영상 초안 자동 변환</span></li><li><span>초기 브랜드 영상 포맷 컨설팅 1회 제공</span></li>
+          <li><span><span data-i18n-ko>팀 공통 인트로·아웃트로·자막 규격 고정</span><span data-i18n-en>Locked team intro/outro &amp; caption styles</span></span></li><li><span><span data-i18n-ko>릴리스 노트 → 데모 영상 대본 초안 변환</span><span data-i18n-en>Changelog-to-demo script generator</span></span></li><li><span><span data-i18n-ko>다중 멤버 프로젝트 에셋 공유</span><span data-i18n-en>Shared multi-member media library</span></span></li>
         </ul>
       </div>
       <div>
-        <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="takecue" data-product-name="TakeCue" data-intent="b2b" data-plan="TakeCue Brand Story Team (월 ₩39,000)">브랜드 팀 파일럿 신청</button>
+        <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="takecue" data-intent="b2b" data-plan-ko="TakeCue Brand Team (월 ₩39,000)" data-plan-en="TakeCue Brand Team ($32/mo)"><span data-i18n-ko>팀 파일럿 신청</span><span data-i18n-en>Apply for Team Pilot</span></button>
       </div>
     </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft">
+    <section class="section section-alt">
       <div class="wrap">
         <div class="cta-banner">
           <div>
-            <p class="section-kicker">FEEDBACK &amp; EARLY ACCESS</p>
-            <h2>TakeCue 팀에 직접 의견을 들려주세요</h2>
-            <p>현업 파일럿 테스트 신청, 사전결제 혜택 문의, 혹은 꼭 추가되었으면 하는 기능을 남겨주시면 제품 로드맵에 최우선으로 반영합니다.</p>
+            <h2><span data-i18n-ko>TakeCue 제작팀에 직접 문의하기</span><span data-i18n-en>Talk directly to the TakeCue makers</span></h2>
+            <p><span data-i18n-ko>현업 파일럿 테스트, 사내 도입 조건, 추가 기능 제안을 남겨주시면 스튜디오 인박스로 즉시 접수됩니다.</span><span data-i18n-en>Send pilot requests, team requirements, or bug reports straight into our studio inbox.</span></p>
           </div>
           <div class="cta-row">
-            <button type="button" class="btn btn-primary" data-open-funnel="1" data-product-slug="takecue" data-intent="early-access" data-plan="TakeCue 얼리액세스 / 파일럿">얼리액세스 · 파일럿 신청</button>
-            <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="takecue" data-intent="feedback" data-plan="TakeCue 실사용자 피드백">피드백 제출하기</button>
+            <button type="button" class="btn btn-primary" data-open-funnel="1" data-product-slug="takecue" data-intent="early-access" data-plan-ko="TakeCue 파일럿 / 베타" data-plan-en="TakeCue Pilot / Beta"><span data-i18n-ko>파일럿 · 베타 신청</span><span data-i18n-en>Apply for Pilot / Beta</span></button>
+            <button type="button" class="btn btn-secondary" data-open-funnel="1" data-product-slug="takecue" data-intent="feedback" data-plan-ko="TakeCue 피드백" data-plan-en="TakeCue Feedback"><span data-i18n-ko>피드백 남기기</span><span data-i18n-en>Send Feedback</span></button>
           </div>
         </div>
 
-        <div style="margin-top:32px;">
-          <p class="section-kicker">EXPLORE ALL 8 ARMS</p>
-          <div class="arms-nav"><a class="arm-chip" href="../anymemo/">#01 AnyMemo</a><a class="arm-chip" href="../her/">#02 Her</a><a class="arm-chip" href="../zettasheet/">#03 Zettasheet V2</a><a class="arm-chip" href="../docdoc/">#04 닥닥 DocDoc</a><a class="arm-chip" href="../lifelog/">#05 Lifelog Health</a><a class="arm-chip active" href="../takecue/">#06 TakeCue</a><a class="arm-chip" href="../kkulbum/">#07 꿀범 Kkulbum</a><a class="arm-chip" href="../read-human/">#08 Read Human</a></div>
+        <div style="margin-top:28px;">
+          <p class="section-label"><span data-i18n-ko>공방의 다른 도구들</span><span data-i18n-en>Other Tools from productivu</span></p>
+          <div class="sibling-shelf"><a class="sibling-chip" href="../her/">
+      <img src="../assets/icons/her.png" alt="" width="20" height="20" />
+      <span>Her</span>
+    </a><a class="sibling-chip" href="../zettasheet/">
+      <img src="../assets/icons/zettasheet.png" alt="" width="20" height="20" />
+      <span>ZettaSheet</span>
+    </a><a class="sibling-chip" href="../docdoc/">
+      <img src="../assets/icons/docdoc.png" alt="" width="20" height="20" />
+      <span><span data-i18n-ko>닥닥 DocDoc</span><span data-i18n-en>DocDoc</span></span>
+    </a><a class="sibling-chip" href="../anymemo/">
+      <img src="../assets/icons/anymemo.png" alt="" width="20" height="20" />
+      <span>AnyMemo</span>
+    </a><a class="sibling-chip active" href="../takecue/">
+      <img src="../assets/icons/takecue.png" alt="" width="20" height="20" />
+      <span>TakeCue</span>
+    </a><a class="sibling-chip" href="../read-human/">
+      <img src="../assets/icons/read-human.png" alt="" width="20" height="20" />
+      <span>Read Human</span>
+    </a><a class="sibling-chip" href="../lifelog/">
+      <img src="../assets/icons/lifelog.png" alt="" width="20" height="20" />
+      <span>Lifelog Health</span>
+    </a><a class="sibling-chip" href="../kkulbum/">
+      <img src="../assets/icons/kkulbum.png" alt="" width="20" height="20" />
+      <span><span data-i18n-ko>꿀범</span><span data-i18n-en>Kkulbum</span></span>
+    </a></div>
         </div>
       </div>
     </section>
@@ -1090,8 +1161,8 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div>
-        <a href="../" style="text-decoration:none;font-weight:800;color:var(--ink);">&larr; productivu 브랜드 허브</a>
-        <span> &middot; 당신의 생산성을 높이는 파란 문어 스튜디오</span>
+        <a href="../" style="text-decoration:none;font-weight:700;color:var(--ink);">&larr; productivu</a>
+        <span> &middot; <span data-i18n-ko>소프트웨어 공방</span><span data-i18n-en>Software Craft Studio</span></span>
       </div>
       <div class="footer-links">
         <a href="mailto:productivu@gmail.com">productivu@gmail.com</a>
@@ -1100,62 +1171,67 @@
   </footer>
 
   
-<div class="modal-backdrop" id="funnel-modal" hidden role="dialog" aria-modal="true" aria-labelledby="funnel-modal-title">
+<div class="modal-backdrop" id="funnel-modal" hidden role="dialog" aria-modal="true" aria-labelledby="funnel-modal-title" data-inbox-endpoint="https://productivu-inbox.vercel.app/api/inquiries">
   <div class="modal-card">
     <div class="modal-head">
       <div>
-        <span class="section-kicker" id="funnel-modal-kicker">EARLY ACCESS &amp; FEEDBACK</span>
-        <h3 id="funnel-modal-title">얼리액세스 · 사전결제 · 피드백 신청</h3>
+        <span class="section-label"><span data-i18n-ko>스튜디오 직통 접수</span><span data-i18n-en>Direct Studio Inbox</span></span>
+        <h3 id="funnel-modal-title"><span data-i18n-ko>파일럿 · 사전예약 · 피드백 보내기</span><span data-i18n-en>Pilot, Waitlist &amp; Feedback</span></h3>
       </div>
-      <button type="button" class="modal-close" id="funnel-modal-close" aria-label="창 닫기">&times;</button>
+      <button type="button" class="modal-close" id="funnel-modal-close" aria-label="Close">&times;</button>
     </div>
-    <form id="funnel-form" class="form-grid">
-      <div class="field">
-        <label for="f-product">관심 프로덕트</label>
-        <select id="f-product" name="product"><option value="anymemo" >AnyMemo (애니메모)</option><option value="her" >Her (헐 (Her))</option><option value="zettasheet" >Zettasheet V2 (제타시트 V2)</option><option value="docdoc" >닥닥 DocDoc (닥닥 (DocDoc))</option><option value="lifelog" >Lifelog Health (라이프로그 헬스)</option><option value="takecue" selected>TakeCue (테이크큐)</option><option value="kkulbum" >꿀범 Kkulbum (꿀범)</option><option value="read-human" >Read Human (READ HUMAN BEFORE YOU DIE)</option></select>
+    <form id="funnel-form" class="form-grid" novalidate>
+      <div class="hp-trap" aria-hidden="true">
+        <label for="f-gotcha">Leave empty</label>
+        <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
       </div>
       <div class="field">
-        <label for="f-intent">신청 구분</label>
+        <label for="f-product"><span data-i18n-ko>대상 도구</span><span data-i18n-en>Product</span></label>
+        <select id="f-product" name="product"><option value="her" >Her</option><option value="zettasheet" >ZettaSheet</option><option value="docdoc" >닥닥 DocDoc (DocDoc)</option><option value="anymemo" >AnyMemo</option><option value="takecue" selected>TakeCue</option><option value="read-human" >Read Human</option><option value="lifelog" >Lifelog Health</option><option value="kkulbum" >꿀범 (Kkulbum)</option></select>
+      </div>
+      <div class="field">
+        <label for="f-intent"><span data-i18n-ko>문의 구분</span><span data-i18n-en>Category</span></label>
         <select id="f-intent" name="intent">
-          <option value="preorder">사전결제 · 유료 파일럿 우선 예약</option>
-          <option value="early-access">무료 얼리액세스 · 베타 체험 신청</option>
-          <option value="b2b">기업 · 기관 B2B / 온프레미스 도입 상담</option>
-          <option value="feedback">실사용자 피드백 · 기능/버그 제보</option>
+          <option value="preorder" data-ko="파일럿 · 사전예약 신청" data-en="Pilot / Pre-order Reservation">파일럿 · 사전예약 신청</option>
+          <option value="early-access" data-ko="베타 · 프리뷰 초대 신청" data-en="Beta / Preview Invite">베타 · 프리뷰 초대 신청</option>
+          <option value="b2b" data-ko="팀 · 사내 폐쇄망 도입 문의" data-en="Team / On-Premise Inquiry">팀 · 사내 폐쇄망 도입 문의</option>
+          <option value="feedback" data-ko="기능 요청 · 버그 제보" data-en="Feature Request / Bug Report">기능 요청 · 버그 제보</option>
         </select>
       </div>
       <div class="field">
-        <label for="f-plan">선택 플랜 / 에디션</label>
-        <input id="f-plan" name="plan" type="text" value="TakeCue" placeholder="예: Zettasheet Pro, DocDoc B2B 무노출 플랜" />
+        <label for="f-plan"><span data-i18n-ko>플랜 / 참고 항목</span><span data-i18n-en>Edition / Context</span></label>
+        <input id="f-plan" name="plan" type="text" value="TakeCue" />
       </div>
       <div class="field">
-        <label for="f-email">회신 받을 이메일 *</label>
+        <label for="f-email"><span data-i18n-ko>회신 받을 이메일 *</span><span data-i18n-en>Reply-to Email *</span></label>
         <input id="f-email" name="email" type="email" required placeholder="you@company.com" />
       </div>
       <div class="field">
-        <label for="f-org">이름 / 소속 팀 (선택)</label>
-        <input id="f-org" name="org" type="text" placeholder="홍길동 / 재무팀 · 개인 크리에이터 등" />
+        <label for="f-org"><span data-i18n-ko>이름 / 소속 (선택)</span><span data-i18n-en>Name / Team (Optional)</span></label>
+        <input id="f-org" name="org" type="text" data-ph-ko="홍길동 / 재무팀" data-ph-en="Alex / Finance Team" placeholder="홍길동 / 재무팀" />
       </div>
       <div class="field">
-        <label for="f-note">해결하고 싶은 문제 또는 피드백 *</label>
-        <textarea id="f-note" name="note" rows="3" required placeholder="현재 겪고 계신 업무 병목이나 필요한 기능, 사용 후기를 편하게 적어 주세요."></textarea>
+        <label for="f-note"><span data-i18n-ko>요청 내용 또는 겪고 있는 문제 *</span><span data-i18n-en>What are you trying to solve? *</span></label>
+        <textarea id="f-note" name="note" rows="3" required data-ph-ko="처리하려는 파일 형식, 막혀 있는 지점, 필요한 기능을 편하게 적어 주세요." data-ph-en="Tell us which files or workflows you want to streamline, or report an issue."></textarea>
       </div>
       <div class="cta-row">
-        <button type="submit" class="btn btn-primary" style="flex:1">신청서 즉시 전송 (메일 열기)</button>
-        <button type="button" class="btn btn-secondary" id="funnel-copy-btn">내용 복사</button>
+        <button type="submit" class="btn btn-primary" id="funnel-submit-btn" style="flex:1"><span data-i18n-ko>바로 접수하기</span><span data-i18n-en>Send to Studio</span></button>
       </div>
-      <p class="modal-note">별도 회원가입 없이 <strong>productivu@gmail.com</strong> 공식 채널로 즉시 접수되며, 영업일 기준 24시간 이내 안내 메일을 드립니다.</p>
+      <p class="modal-note"><span data-i18n-ko>로그인 없이 스튜디오 인박스(productivu@gmail.com)로 즉시 저장·전달됩니다.</span><span data-i18n-en>Saved directly to the productivu inbox (productivu@gmail.com) — no account needed.</span></p>
       <div class="modal-result" id="funnel-result" hidden></div>
     </form>
   </div>
 </div>
   <script>
 (function () {
+  var ENDPOINT = "https://productivu-inbox.vercel.app/api/inquiries";
   var EMAIL = "productivu@gmail.com";
   var modal = document.getElementById("funnel-modal");
   var closeBtn = document.getElementById("funnel-modal-close");
   var form = document.getElementById("funnel-form");
-  var copyBtn = document.getElementById("funnel-copy-btn");
+  var submitBtn = document.getElementById("funnel-submit-btn");
   var resultBox = document.getElementById("funnel-result");
+  var fGotcha = document.getElementById("f-gotcha");
   var fProduct = document.getElementById("f-product");
   var fIntent = document.getElementById("f-intent");
   var fPlan = document.getElementById("f-plan");
@@ -1163,105 +1239,161 @@
   var fOrg = document.getElementById("f-org");
   var fNote = document.getElementById("f-note");
 
-  function openModal(slug, intent, plan) {
-    if (!modal) return;
-    if (slug && fProduct) fProduct.value = slug;
-    if (intent && fIntent) fIntent.value = intent;
-    if (plan && fPlan) fPlan.value = plan;
-    if (resultBox) resultBox.hidden = true;
-    modal.hidden = false;
-    setTimeout(function () {
-      if (fEmail) fEmail.focus();
-    }, 40);
+  function currentLang() {
+    return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "ko";
   }
 
-  function closeModal() {
-    if (modal) modal.hidden = true;
+  function syncLocalizedAttrs(lang) {
+    document.documentElement.setAttribute("data-lang", lang);
+    document.documentElement.setAttribute("lang", lang);
+    if (window.__PRODUCTIVU_TITLES__ && window.__PRODUCTIVU_TITLES__[lang]) {
+      document.title = window.__PRODUCTIVU_TITLES__[lang];
+    }
+    var btns = document.querySelectorAll("[data-set-lang]");
+    btns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
+    });
+    document.querySelectorAll("[data-ph-ko]").forEach(function (el) {
+      el.setAttribute("placeholder", el.getAttribute(lang === "en" ? "data-ph-en" : "data-ph-ko") || "");
+    });
+    if (fIntent) {
+      Array.prototype.forEach.call(fIntent.options, function (opt) {
+        var txt = opt.getAttribute(lang === "en" ? "data-en" : "data-ko");
+        if (txt) opt.textContent = txt;
+      });
+    }
   }
+
+  syncLocalizedAttrs(currentLang());
 
   document.addEventListener("click", function (e) {
+    var langBtn = e.target && e.target.closest ? e.target.closest("[data-set-lang]") : null;
+    if (langBtn) {
+      var next = langBtn.getAttribute("data-set-lang") === "en" ? "en" : "ko";
+      try { localStorage.setItem("productivu_lang", next); } catch (_) {}
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set("lang", next);
+        window.history.replaceState({}, "", u.toString());
+      } catch (_) {}
+      syncLocalizedAttrs(next);
+      return;
+    }
+
     var trigger = e.target && e.target.closest ? e.target.closest("[data-open-funnel]") : null;
     if (trigger) {
       e.preventDefault();
-      openModal(
-        trigger.getAttribute("data-product-slug"),
-        trigger.getAttribute("data-intent"),
-        trigger.getAttribute("data-plan")
-      );
+      var lang = currentLang();
+      var slug = trigger.getAttribute("data-product-slug");
+      var intent = trigger.getAttribute("data-intent");
+      var plan = trigger.getAttribute(lang === "en" ? "data-plan-en" : "data-plan-ko") || trigger.getAttribute("data-plan-en") || "";
+      if (modal) {
+        if (slug && fProduct) fProduct.value = slug;
+        if (intent && fIntent) fIntent.value = intent;
+        if (plan && fPlan) fPlan.value = plan;
+        if (resultBox) { resultBox.hidden = true; resultBox.className = "modal-result"; }
+        modal.hidden = false;
+        setTimeout(function () { if (fEmail) fEmail.focus(); }, 30);
+      }
       return;
     }
-    if (e.target === modal) closeModal();
+    if (e.target === modal && modal) modal.hidden = true;
   });
 
-  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (closeBtn) closeBtn.addEventListener("click", function () { if (modal) modal.hidden = true; });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && modal && !modal.hidden) closeModal();
+    if (e.key === "Escape" && modal && !modal.hidden) modal.hidden = true;
   });
-
-  function buildPayload() {
-    var pText = fProduct && fProduct.options[fProduct.selectedIndex] ? fProduct.options[fProduct.selectedIndex].text : "";
-    var iText = fIntent && fIntent.options[fIntent.selectedIndex] ? fIntent.options[fIntent.selectedIndex].text : "";
-    var plan = fPlan ? fPlan.value.trim() : "";
-    var email = fEmail ? fEmail.value.trim() : "";
-    var org = fOrg ? fOrg.value.trim() : "-";
-    var note = fNote ? fNote.value.trim() : "";
-    var subject = "[productivu] " + pText + " — " + iText;
-    var body = [
-      "안녕하세요, productivu 팀!",
-      "",
-      "• 프로덕트: " + pText,
-      "• 신청 구분: " + iText,
-      "• 선택 플랜: " + plan,
-      "• 회신 이메일: " + email,
-      "• 이름/소속: " + org,
-      "",
-      "[상세 내용 / 피드백]",
-      note
-    ].join("\n");
-    return { subject: subject, body: body, email: email };
-  }
 
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var payload = buildPayload();
-      var mailto = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(payload.subject) + "&body=" + encodeURIComponent(payload.body);
+      var lang = currentLang();
+      var email = fEmail ? fEmail.value.trim() : "";
+      var note = fNote ? fNote.value.trim() : "";
+      if (!email || email.indexOf("@") < 1 || !note) {
+        if (resultBox) {
+          resultBox.hidden = false;
+          resultBox.className = "modal-result is-error";
+          resultBox.textContent = lang === "en"
+            ? "Please enter a valid email address and message."
+            : "회신 받을 이메일과 내용을 입력해 주세요.";
+        }
+        return;
+      }
+
+      var payload = {
+        _gotcha: fGotcha ? fGotcha.value : "",
+        product: fProduct ? fProduct.value : "studio",
+        intent: fIntent ? fIntent.value : "inquiry",
+        plan: fPlan ? fPlan.value.trim() : "",
+        email: email,
+        org: fOrg ? fOrg.value.trim() : "",
+        note: note,
+        lang: lang,
+        sourceUrl: window.location.href
+      };
+
+      if (submitBtn) submitBtn.disabled = true;
       if (resultBox) {
         resultBox.hidden = false;
-        resultBox.textContent = "메일 작성 창을 열었습니다. 메일 앱이 열리지 않는다면 '내용 복사' 버튼을 눌러 " + EMAIL + " 로 보내주세요.";
+        resultBox.className = "modal-result";
+        resultBox.textContent = lang === "en" ? "Sending to studio inbox..." : "스튜디오 인박스로 접수 중입니다...";
       }
-      window.location.href = mailto;
-    });
-  }
 
-  if (copyBtn) {
-    copyBtn.addEventListener("click", function () {
-      var payload = buildPayload();
-      var fullText = "받는 사람: " + EMAIL + "\n제목: " + payload.subject + "\n\n" + payload.body;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(fullText).then(function () {
+      // Parallel browser-side FormSubmit trigger for direct email notification
+      try {
+        fetch("https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: "[productivu] " + payload.product + " (" + payload.intent + ")",
+            product: payload.product,
+            intent: payload.intent,
+            plan: payload.plan,
+            email: payload.email,
+            organization: payload.org || "-",
+            message: payload.note,
+            source: payload.sourceUrl,
+            _captcha: "false"
+          })
+        }).catch(function () {});
+      } catch (_) {}
+
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+        .then(function (res) {
+          if (submitBtn) submitBtn.disabled = false;
+          if (res.ok && res.data && res.data.ok) {
+            if (fNote) fNote.value = "";
+            if (resultBox) {
+              resultBox.hidden = false;
+              resultBox.className = "modal-result";
+              resultBox.textContent = lang === "en"
+                ? "Received (" + res.data.id + "). We read every note and will reply to " + email + "."
+                : "접수되었습니다 (" + res.data.id + "). 내용을 확인한 뒤 " + email + " 로 회신드리겠습니다.";
+            }
+          } else {
+            throw new Error((res.data && res.data.error) || "Request failed");
+          }
+        })
+        .catch(function () {
+          if (submitBtn) submitBtn.disabled = false;
           if (resultBox) {
             resultBox.hidden = false;
-            resultBox.textContent = "신청서 내용이 클립보드에 복사되었습니다! (" + EMAIL + " 로 붙여넣어 전송해 주세요.)";
+            resultBox.className = "modal-result is-error";
+            resultBox.innerHTML = (lang === "en"
+              ? "Network error. Please email us directly at "
+              : "일시적인 네트워크 오류입니다. 메일로 바로 보내주시면 즉시 확인합니다: ") +
+              '<a href="mailto:' + EMAIL + '" style="font-weight:700;text-decoration:underline;">' + EMAIL + "</a>";
           }
         });
-      }
     });
   }
-
-  // Category Filter on Main Hub
-  var filterBtns = document.querySelectorAll("[data-filter-stage]");
-  var cards = document.querySelectorAll("[data-card-stage]");
-  filterBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var target = btn.getAttribute("data-filter-stage");
-      filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-      cards.forEach(function (card) {
-        var st = card.getAttribute("data-card-stage");
-        card.hidden = !(target === "all" || st === target);
-      });
-    });
-  });
 })();
 </script>
 </body>

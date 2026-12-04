@@ -1,0 +1,41 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 배경 그라데이션: 다크 그린에서 딥 슬레이트로 -->
+    <linearGradient id="bg_gradient" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a2921" />
+      <stop offset="100%" stop-color="#122017" />
+    </linearGradient>
+    <!-- 메인 펄스 그라데이션: 선명한 네온 그린 -->
+    <linearGradient id="pulse_gradient" x1="100" y1="100" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38e07b" />
+      <stop offset="100%" stop-color="#27c566" />
+    </linearGradient>
+    <!-- 네온 발광 효과 -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- 배경: 둥근 사각형 -->
+  <rect width="512" height="512" rx="128" fill="url(#bg_gradient)" />
+
+  <!-- 심볼: Health Pulse + Leaf (미니멀리즘) -->
+  <path d="M120 280 
+            H 180 
+            L 215 160 
+            L 275 350 
+            L 310 260 
+            C 350 260, 400 240, 400 180 
+            C 400 120, 330 120, 310 180
+            C 290 240, 380 320, 410 330"
+    stroke="url(#pulse_gradient)" 
+    stroke-width="38" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+    fill="none" 
+    filter="url(#glow)" />
+    
+  <!-- 포인트 가이드: 심장 박동의 마지막 정점 -->
+  <circle cx="215" cy="160" r="10" fill="#ffffff" fill-opacity="0.3" />
+</svg>

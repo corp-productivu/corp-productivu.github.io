@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="kb-bg" x1="64" y1="36" x2="448" y2="476" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F7EBD6"/>
+    </linearGradient>
+  </defs>
+  <rect x="28" y="28" width="456" height="456" rx="102" fill="url(#kb-bg)"/>
+  <rect x="29.5" y="29.5" width="453" height="453" rx="100.5" stroke="#E5CFA8" stroke-width="3"/>
+  <g transform="translate(66 62) scale(3.8)">
+    <g stroke="#604538" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M43 23q-2-10-9-12m22 11q2-9 9-12" fill="none"/>
+      <path d="M27 58C6 47 4 65 14 71q8 5 17-2m42-12c18-12 24 5 15 13q-7 6-17 1" fill="#FFF0E8"/>
+      <path d="M20 49c0-19 13-30 30-30s30 12 30 31v11c0 18-12 27-30 27S20 77 20 60Z" fill="#FFD36D"/>
+      <g transform="rotate(-8 50 68)">
+        <rect x="31" y="52" width="39" height="35" rx="4" fill="#FFFBEE"/>
+        <rect x="36" y="57" width="29" height="21" rx="2" fill="#E7B3AA" stroke="none"/>
+        <path d="m49 72-5-5c-4-5 3-9 6-4 4-5 10-2 7 3l-6 6q-1 1-2 0" fill="#FFF8E9" stroke="none"/>
+      </g>
+      <path d="M22 58q6-5 12 1t-1 11q-8 4-11-3m56-10q-6-4-11 2t2 10q7 3 10-4" fill="#FFD36D"/>
+    </g>
+    <g fill="#604538"><circle cx="39" cy="39" r="2.5"/><circle cx="60" cy="39" r="2.5"/></g>
+    <path d="M46 43q4 5 8-1" fill="none" stroke="#604538" stroke-width="2.5" stroke-linecap="round"/>
+    <g fill="#EA9D8D"><ellipse cx="32" cy="44" rx="4.5" ry="2.5"/><ellipse cx="67" cy="44" rx="4.5" ry="2.5"/></g>
+  </g>
+</svg>

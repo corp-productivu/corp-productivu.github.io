@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="tc-bg" x1="56" y1="36" x2="456" y2="476" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#231F29"/>
+      <stop offset="100%" stop-color="#121016"/>
+    </linearGradient>
+    <linearGradient id="tc-amber" x1="120" y1="180" x2="392" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <filter id="tc-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#050407" flood-opacity="0.52"/>
+    </filter>
+  </defs>
+  <rect x="28" y="28" width="456" height="456" rx="102" fill="url(#tc-bg)"/>
+  <rect x="29.5" y="29.5" width="453" height="453" rx="100.5" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="3"/>
+  <g filter="url(#tc-shadow)">
+    <!-- Clapper top -->
+    <g transform="rotate(-6 124 166)">
+      <rect x="116" y="114" width="280" height="50" rx="14" fill="#F8FAFC"/>
+      <path d="M162 114L194 114L172 164L140 164Z" fill="#1E1B24"/>
+      <path d="M234 114L266 114L244 164L212 164Z" fill="#1E1B24"/>
+      <path d="M306 114L338 114L316 164L284 164Z" fill="#1E1B24"/>
+    </g>
+    <!-- Scene slot board body -->
+    <rect x="116" y="176" width="280" height="216" rx="26" fill="#2B2633" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="3"/>
+    <!-- Warm amber cue button -->
+    <circle cx="256" cy="272" r="54" fill="url(#tc-amber)"/>
+    <path d="M242 246L284 272L242 298V246Z" fill="#18131A"/>
+    <!-- Auto-caption bar at bottom of frame -->
+    <rect x="164" y="352" width="184" height="14" rx="7" fill="#FDE68A" fill-opacity="0.88"/>
+  </g>
+</svg>

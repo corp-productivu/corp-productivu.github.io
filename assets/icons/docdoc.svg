@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="dd-bg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17253B"/>
+      <stop offset="100%" stop-color="#0B1320"/>
+    </linearGradient>
+    <linearGradient id="dd-sheet" x1="136" y1="92" x2="376" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <filter id="dd-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#040812" flood-opacity="0.46"/>
+    </filter>
+  </defs>
+  <rect x="28" y="28" width="456" height="456" rx="102" fill="url(#dd-bg)"/>
+  <rect x="29.5" y="29.5" width="453" height="453" rx="100.5" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="3"/>
+  <!-- Document sheet with folded top-right corner -->
+  <g filter="url(#dd-shadow)">
+    <path d="M144 96H316L376 156V400C376 413.255 365.255 424 352 424H144C130.745 424 120 413.255 120 400V120C120 106.745 130.745 96 144 96Z" fill="url(#dd-sheet)"/>
+    <path d="M316 96V140C316 148.837 323.163 156 332 156H376L316 96Z" fill="#CBD5E1"/>
+  </g>
+  <!-- Preserved structure header lines -->
+  <rect x="156" y="148" width="116" height="14" rx="7" fill="#334155"/>
+  <rect x="156" y="178" width="176" height="10" rx="5" fill="#94A3B8"/>
+  <!-- Surgical Diff Red (-) row -->
+  <rect x="148" y="214" width="200" height="42" rx="10" fill="#FEE2E2"/>
+  <path d="M164 235H178" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
+  <rect x="192" y="229" width="132" height="12" rx="6" fill="#EF4444" fill-opacity="0.78"/>
+  <!-- Surgical Diff Green (+) row -->
+  <rect x="148" y="268" width="200" height="46" rx="10" fill="#DCFCE7" stroke="#22C55E" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M164 291H178M171 284V298" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>
+  <rect x="192" y="285" width="140" height="12" rx="6" fill="#16A34A"/>
+  <!-- Preserved table grid at bottom (zero format loss) -->
+  <rect x="156" y="338" width="184" height="52" rx="8" stroke="#94A3B8" stroke-width="4" fill="#F8FAFC"/>
+  <line x1="248" y1="338" x2="248" y2="390" stroke="#94A3B8" stroke-width="4"/>
+  <line x1="156" y1="364" x2="340" y2="364" stroke="#94A3B8" stroke-width="4"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="rh-bg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A211B"/>
+      <stop offset="100%" stop-color="#17120F"/>
+    </linearGradient>
+    <linearGradient id="rh-page" x1="112" y1="128" x2="400" y2="388" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBF7F0"/>
+      <stop offset="100%" stop-color="#EFE5D4"/>
+    </linearGradient>
+    <filter id="rh-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#080605" flood-opacity="0.52"/>
+    </filter>
+  </defs>
+  <rect x="28" y="28" width="456" height="456" rx="102" fill="url(#rh-bg)"/>
+  <rect x="29.5" y="29.5" width="453" height="453" rx="100.5" stroke="#F6EFE4" stroke-opacity="0.11" stroke-width="3"/>
+  <g filter="url(#rh-shadow)">
+    <!-- Left folio page -->
+    <path d="M112 148C112 136.954 120.954 128 132 128H232C245.255 128 256 138.745 256 152V384C256 372.954 247.046 364 236 364H132C120.954 364 112 355.046 112 344V148Z" fill="url(#rh-page)"/>
+    <!-- Right folio page -->
+    <path d="M400 148C400 136.954 391.046 128 380 128H280C266.745 128 256 138.745 256 152V384C256 372.954 264.954 364 276 364H380C391.046 364 400 355.046 400 344V148Z" fill="#F4ECDD"/>
+    <!-- Spine -->
+    <line x1="256" y1="142" x2="256" y2="380" stroke="#C8B79E" stroke-width="4"/>
+    <!-- Terracotta bookmark ribbon -->
+    <path d="M316 128H346V242L331 228L316 242V128Z" fill="#C85A32"/>
+    <!-- Classic passage lines on left page -->
+    <rect x="142" y="176" width="84" height="10" rx="5" fill="#5C4D3F"/>
+    <rect x="142" y="202" width="76" height="9" rx="4.5" fill="#8C7A68"/>
+    <rect x="142" y="226" width="82" height="9" rx="4.5" fill="#8C7A68"/>
+    <rect x="142" y="250" width="60" height="9" rx="4.5" fill="#8C7A68"/>
+    <!-- Hand-transcribed highlight line on right page -->
+    <rect x="284" y="274" width="84" height="10" rx="5" fill="#C85A32" fill-opacity="0.85"/>
+    <rect x="284" y="298" width="68" height="9" rx="4.5" fill="#8C7A68"/>
+  </g>
+</svg>
