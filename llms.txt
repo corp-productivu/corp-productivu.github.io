@@ -1,0 +1,36 @@
+# productivu
+
+> Tools built for the bottlenecks on our own desk. Every hour they save funds the next tool we craft. 우리가 매일 일하다 막힌 지점마다 직접 쓰려고 도구를 만들고, 그렇게 아낀 시간으로 다음 도구를 깎습니다.
+
+Base URL: https://corp-productivu.github.io/
+
+productivu is a small software studio. Each product below has a human page (`<slug>/`) and a markdown summary (`<slug>/index.md`) carrying the same facts. Contact: productivu@gmail.com.
+
+### How to read the stage
+
+- `live`: downloadable now.
+- `pilot`: pilot open; plans are taken as sign-ups or pre-orders through the form on the product page.
+- `preview`: beta or preview sign-ups only.
+
+## Work tools
+
+- [Her](her/index.md): Desktop agent window built for macOS workflows · 창을 옮기지 않고 부르는 맥용 에이전트 작업창 (live; macOS, Windows soon)
+- [ZettaSheet](zettasheet/index.md): Re-runs last month's close on huge Excel sheets in seconds · 지난달 계산식을 그대로 돌리는 대용량 엑셀 월마감 도구 (pilot; macOS, Windows, Web)
+- [DocDoc](docdoc/index.md): Edits .hwpx, .docx & .pptx clauses without breaking layout · 표와 양식이 안 깨지는 한글(.hwpx)·워드·PPT 일괄 수정기 (pilot; Windows, macOS)
+- [AnyMemo](anymemo/index.md): Laser, pen, and sticky notes over any window — zero trace · 읽고 있는 모든 화면 위에 바로 긋고 흔적 없이 지우는 형광펜 (live; macOS, Windows soon)
+- [TakeCue](takecue/index.md): Answer prompts, fill scene slots, and export captioned MP4s · 질문에 답하고 사진·녹음을 넣으면 자막 영상이 나오는 작업판 (pilot; Web, macOS, Windows)
+
+## Life tools
+
+- [Read Human](read-human/index.md): One classic passage a day to read in full and copy by hand · 하루 한 대목 고전을 읽고 손으로 따라 적는 독서 노트 (preview; iOS, Android, Web)
+- [Lifelog Health](lifelog/index.md): Logs calories and macros from one meal photo in 10 seconds · 음식 사진 한 장으로 탄단지와 칼로리를 기록하는 식단 보드 (pilot; Web, iOS, Android)
+- [Kkulbum](kkulbum/index.md): Back up original phone photos, verify them, and clear phone space · 원본을 올리고 확인한 뒤 내 폰 용량을 비우는 가족 사진함 (preview; Web, iOS, Android)
+
+## Machine-readable
+
+- [catalog.json](catalog.json): every product above with stage, platforms, plans and links, in Korean and English
+- [sitemap.xml](sitemap.xml): all public pages
+
+## Optional
+
+- [Studio hub](https://corp-productivu.github.io/): the human-facing home page

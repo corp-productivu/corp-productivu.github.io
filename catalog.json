@@ -1,0 +1,1038 @@
+{
+  "schemaVersion": 1,
+  "name": "productivu",
+  "description": {
+    "ko": "책상 앞의 성가신 일들을 하나씩 없애는 소프트웨어 공방입니다.",
+    "en": "A software workshop clearing the friction off your desk."
+  },
+  "baseUrl": "https://corp-productivu.github.io/",
+  "contact": "productivu@gmail.com",
+  "llmsTxt": "https://corp-productivu.github.io/llms.txt",
+  "products": [
+    {
+      "slug": "her",
+      "name": {
+        "ko": "Her",
+        "en": "Her"
+      },
+      "group": "work",
+      "stage": "live",
+      "stageLabel": {
+        "ko": "즉시 다운로드",
+        "en": "Download"
+      },
+      "oneLineDef": {
+        "ko": "창을 옮기지 않고 부르는 맥용 에이전트 작업창",
+        "en": "Desktop agent window built for macOS workflows"
+      },
+      "tagline": {
+        "ko": "창을 옮기지 않고 에이전트를 부르는 맥용 작업창입니다.",
+        "en": "Call your local agents without leaving the windows on your screen."
+      },
+      "platforms": [
+        {
+          "id": "macos",
+          "label": "macOS",
+          "status": "ready"
+        },
+        {
+          "id": "windows",
+          "label": "Windows",
+          "status": "soon"
+        }
+      ],
+      "page": "https://corp-productivu.github.io/her/",
+      "markdown": "https://corp-productivu.github.io/her/index.md",
+      "links": [
+        {
+          "label": {
+            "ko": "macOS용 다운로드",
+            "en": "Download for macOS"
+          },
+          "href": "https://corp-productivu.github.io/her-releases/#download"
+        },
+        {
+          "label": {
+            "ko": "전용 배포 페이지",
+            "en": "Release Page"
+          },
+          "href": "https://corp-productivu.github.io/her-releases/"
+        },
+        {
+          "label": {
+            "ko": "개인정보 처리방침",
+            "en": "Privacy Policy"
+          },
+          "href": "https://corp-productivu.github.io/her-releases/PRIVACY.html"
+        }
+      ],
+      "plans": [
+        {
+          "name": {
+            "ko": "Her for macOS",
+            "en": "Her for macOS"
+          },
+          "price": {
+            "ko": "무료",
+            "en": "Free"
+          },
+          "summary": {
+            "ko": "내 CLI 계정이나 로컬 Ollama를 연결해 모든 기능을 무료로 씁니다.",
+            "en": "Free native macOS app using your own CLI logins or local Ollama."
+          },
+          "features": [
+            {
+              "ko": "⌘⌥Z 작업 창 모으기 및 원래 위치 복원",
+              "en": "⌘⌥Z window focus zone & exact restore"
+            },
+            {
+              "ko": "Claude · Codex · Gemini · Ollama 연결",
+              "en": "Claude, Codex, Gemini & local Ollama"
+            },
+            {
+              "ko": "맥 내장 음성 받아쓰기",
+              "en": "Built-in voice dictation"
+            },
+            {
+              "ko": "회원가입 없음 · 로그 수집 없음",
+              "en": "No account, zero analytics"
+            }
+          ],
+          "cadence": {
+            "ko": "v0.1.0 공증 빌드",
+            "en": "v0.1.0 Notarized DMG"
+          }
+        },
+        {
+          "name": {
+            "ko": "Windows 버전 & 창 프리셋",
+            "en": "Windows & Layout Presets"
+          },
+          "price": {
+            "ko": "사전 신청",
+            "en": "Waitlist"
+          },
+          "summary": {
+            "ko": "Windows 지원 소식과 모니터별 창 배치 저장 기능을 먼저 받아봅니다.",
+            "en": "Get notified first when Windows support and display presets launch."
+          },
+          "features": [
+            {
+              "ko": "Windows 11 전용 작업창 자동 정돈",
+              "en": "Native Windows 11 window snapping"
+            },
+            {
+              "ko": "듀얼 모니터별 창 위치 저장",
+              "en": "Saved layouts per monitor setup"
+            },
+            {
+              "ko": "자주 쓰는 프로젝트별 빠른 호출",
+              "en": "Quick workspace presets per project"
+            }
+          ],
+          "cadence": {
+            "ko": "다음 업데이트",
+            "en": "Upcoming"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "zettasheet",
+      "name": {
+        "ko": "ZettaSheet",
+        "en": "ZettaSheet"
+      },
+      "group": "work",
+      "stage": "pilot",
+      "stageLabel": {
+        "ko": "파일럿 오픈",
+        "en": "Pilot Open"
+      },
+      "oneLineDef": {
+        "ko": "지난달 계산식을 그대로 돌리는 대용량 엑셀 월마감 도구",
+        "en": "Re-runs last month's close on huge Excel sheets in seconds"
+      },
+      "tagline": {
+        "ko": "이번 달 엑셀만 넣으면 지난달 마감 계산이 그대로 돌아갑니다.",
+        "en": "Drop this month's Excel files and last month's close runs itself."
+      },
+      "platforms": [
+        {
+          "id": "macos",
+          "label": "macOS",
+          "status": "ready"
+        },
+        {
+          "id": "windows",
+          "label": "Windows",
+          "status": "ready"
+        },
+        {
+          "id": "web",
+          "label": "Web",
+          "status": "ready"
+        }
+      ],
+      "page": "https://corp-productivu.github.io/zettasheet/",
+      "markdown": "https://corp-productivu.github.io/zettasheet/index.md",
+      "links": [],
+      "plans": [
+        {
+          "name": {
+            "ko": "Local Starter",
+            "en": "Local Starter"
+          },
+          "price": {
+            "ko": "₩0",
+            "en": "$0"
+          },
+          "summary": {
+            "ko": "내 컴퓨터에서 실제 마감 엑셀을 넣고 검산과 보고서 추출을 써봅니다.",
+            "en": "Test multi-sheet checks and report export on your own PC."
+          },
+          "features": [
+            {
+              "ko": "대용량 엑셀 열기 및 빈칸·열 이름 검사",
+              "en": "Fast Excel load & column mismatch check"
+            },
+            {
+              "ko": "기본 시트 합치기 및 요약표 계산",
+              "en": "Multi-sheet joins and summary tables"
+            },
+            {
+              "ko": "편집 가능한 .xlsx · .pptx 내보내기",
+              "en": "Editable .xlsx & .pptx export"
+            }
+          ],
+          "cadence": {
+            "ko": "내 PC 무료 체험",
+            "en": "Free local desktop"
+          }
+        },
+        {
+          "name": {
+            "ko": "ZettaSheet Pro",
+            "en": "ZettaSheet Pro"
+          },
+          "price": {
+            "ko": "월 ₩29,000",
+            "en": "$24 / mo"
+          },
+          "summary": {
+            "ko": "매달 반복하는 마감을 저장해 두고 클릭 한 번에 전월 비교까지 끝냅니다.",
+            "en": "Save monthly close pipelines and generate MoM decks in one click."
+          },
+          "features": [
+            {
+              "ko": "월별 마감 규칙 저장 및 원클릭 재실행",
+              "en": "Saved monthly close rules & 1-click replay"
+            },
+            {
+              "ko": "전월 대비 증감표 자동 생성",
+              "en": "Automatic month-over-month variance tables"
+            },
+            {
+              "ko": "월별 확정본 이력 보관",
+              "en": "Locked monthly close history"
+            },
+            {
+              "ko": "실제 마감 파일 1:1 세팅 지원",
+              "en": "1:1 setup with your real closing sheets"
+            }
+          ],
+          "cadence": {
+            "ko": "얼리버드 특가",
+            "en": "Early-bird pilot"
+          }
+        },
+        {
+          "name": {
+            "ko": "Team · 사내 설치",
+            "en": "Team · Private Setup"
+          },
+          "price": {
+            "ko": "맞춤 견적",
+            "en": "Custom"
+          },
+          "summary": {
+            "ko": "외부 반출이 금지된 재무·정산 팀을 위해 사내 전용 환경을 구축합니다.",
+            "en": "Private setup with editor and read-only reviewer permissions."
+          },
+          "features": [
+            {
+              "ko": "외부 인터넷 전송 없는 사내 라이선스",
+              "en": "Zero-cloud local & private web license"
+            },
+            {
+              "ko": "작성자 · 검토자 권한 분리",
+              "en": "Separate editor and auditor roles"
+            },
+            {
+              "ko": "내보낸 엑셀·PPT 영구 열람 보장",
+              "en": "Permanent access to all exported files"
+            }
+          ],
+          "cadence": {
+            "ko": "사내 전용 · 권한 분리",
+            "en": "On-premise · Role split"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "docdoc",
+      "name": {
+        "ko": "닥닥 DocDoc",
+        "en": "DocDoc"
+      },
+      "group": "work",
+      "stage": "pilot",
+      "stageLabel": {
+        "ko": "파일럿 오픈",
+        "en": "Pilot Open"
+      },
+      "oneLineDef": {
+        "ko": "표와 양식이 안 깨지는 한글(.hwpx)·워드·PPT 일괄 수정기",
+        "en": "Edits .hwpx, .docx & .pptx clauses without breaking layout"
+      },
+      "tagline": {
+        "ko": "한글(.hwpx)·워드·PPT 양식은 그대로 두고 바뀐 문단만 콕 집어 고칩니다.",
+        "en": "Updates text and numbers inside .hwpx, .docx, and .pptx while leaving formatting untouched."
+      },
+      "platforms": [
+        {
+          "id": "windows",
+          "label": "Windows",
+          "status": "ready"
+        },
+        {
+          "id": "macos",
+          "label": "macOS",
+          "status": "ready"
+        }
+      ],
+      "page": "https://corp-productivu.github.io/docdoc/",
+      "markdown": "https://corp-productivu.github.io/docdoc/index.md",
+      "links": [],
+      "plans": [
+        {
+          "name": {
+            "ko": "DocDoc Free",
+            "en": "DocDoc Free"
+          },
+          "price": {
+            "ko": "₩0",
+            "en": "$0"
+          },
+          "summary": {
+            "ko": "Ollama·내 PC 모델 또는 Codex·Claude CLI를 연결해 한글·워드 수정을 무료로 씁니다.",
+            "en": "Free desktop app running on Ollama or another on-device model, or your Codex / Claude CLI."
+          },
+          "features": [
+            {
+              "ko": ".hwpx · .docx 빠른 열기 및 비교 검수",
+              "en": "Fast .hwpx & .docx diff viewer"
+            },
+            {
+              "ko": "키보드 y·n 단일 키 승인",
+              "en": "y/n keyboard clause approval"
+            },
+            {
+              "ko": "표·병합 셀·각주 양식 그대로 저장",
+              "en": "100% table & footnote preservation"
+            }
+          ],
+          "cadence": {
+            "ko": "로컬 모델 · 내 CLI",
+            "en": "Local model · Your CLI"
+          }
+        },
+        {
+          "name": {
+            "ko": "DocDoc Pro",
+            "en": "DocDoc Pro"
+          },
+          "price": {
+            "ko": "월 ₩9,900",
+            "en": "$9 / mo"
+          },
+          "summary": {
+            "ko": "복잡한 설정 없이 여러 문서 일괄 수정과 PPT 숫자 연동까지 바로 씁니다.",
+            "en": "Zero setup, multi-file batch edits, and report-to-PPTX sync."
+          },
+          "features": [
+            {
+              "ko": "모델 연결 없이 바로 쓰는 월 2,000 크레딧",
+              "en": "Monthly editing credits, no model setup"
+            },
+            {
+              "ko": "문서 수십 개 용어·숫자 한 번에 교정",
+              "en": "Batch terminology & figure updates"
+            },
+            {
+              "ko": "보고서 ↔ PPT 슬라이드 숫자 맞춤",
+              "en": "Report-to-PowerPoint figure sync"
+            },
+            {
+              "ko": "수정 전 상태로 한 번에 되돌리기",
+              "en": "One-click version rollback"
+            }
+          ],
+          "cadence": {
+            "ko": "월 2,000 크레딧",
+            "en": "2,000 credits / mo"
+          }
+        },
+        {
+          "name": {
+            "ko": "B2B 폐쇄망 플랜",
+            "en": "Air-Gapped Enterprise"
+          },
+          "price": {
+            "ko": "연 ₩1,500만~",
+            "en": "Custom Annual"
+          },
+          "summary": {
+            "ko": "인터넷이 막힌 기관·기업 내부망에 로컬 모델까지 통째로 설치합니다.",
+            "en": "Full offline installation bundled with local models for institutions."
+          },
+          "features": [
+            {
+              "ko": "사내 폐쇄망 전용 일체형 설치",
+              "en": "Self-contained offline installation"
+            },
+            {
+              "ko": "외부 전송 0건 · 사내 변경 기록 보관",
+              "en": "Zero external traffic & audit logs"
+            },
+            {
+              "ko": "기관 전용 한글(.hwpx) 양식 맞춤 검수",
+              "en": "Custom HWPX template verification"
+            }
+          ],
+          "cadence": {
+            "ko": "공공 · 법무 · 금융",
+            "en": "Offline on-premise"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "anymemo",
+      "name": {
+        "ko": "AnyMemo",
+        "en": "AnyMemo"
+      },
+      "group": "work",
+      "stage": "live",
+      "stageLabel": {
+        "ko": "즉시 다운로드",
+        "en": "Download"
+      },
+      "oneLineDef": {
+        "ko": "읽고 있는 모든 화면 위에 바로 긋고 흔적 없이 지우는 형광펜",
+        "en": "Laser, pen, and sticky notes over any window — zero trace"
+      },
+      "tagline": {
+        "ko": "읽고 있는 화면 위에 바로 밑줄을 긋고 Esc 한 번으로 깨끗이 치웁니다.",
+        "en": "Draw right over whatever you are reading, then clear it in one key."
+      },
+      "platforms": [
+        {
+          "id": "macos",
+          "label": "macOS",
+          "status": "ready"
+        },
+        {
+          "id": "windows",
+          "label": "Windows",
+          "status": "soon"
+        }
+      ],
+      "page": "https://corp-productivu.github.io/anymemo/",
+      "markdown": "https://corp-productivu.github.io/anymemo/index.md",
+      "links": [
+        {
+          "label": {
+            "ko": "macOS용 다운로드",
+            "en": "Download for macOS"
+          },
+          "href": "https://corp-productivu.github.io/any-memo-releases/#download"
+        },
+        {
+          "label": {
+            "ko": "전용 배포 페이지",
+            "en": "Release Page"
+          },
+          "href": "https://corp-productivu.github.io/any-memo-releases/"
+        },
+        {
+          "label": {
+            "ko": "개인정보 처리방침",
+            "en": "Privacy Policy"
+          },
+          "href": "https://corp-productivu.github.io/any-memo-releases/PRIVACY.html"
+        }
+      ],
+      "plans": [
+        {
+          "name": {
+            "ko": "AnyMemo for macOS",
+            "en": "AnyMemo for macOS"
+          },
+          "price": {
+            "ko": "무료",
+            "en": "Free"
+          },
+          "summary": {
+            "ko": "Apple Silicon과 Intel 맥 모두에서 바로 내려받아 무료로 씁니다.",
+            "en": "Free Universal DMG for both Apple Silicon and Intel Macs."
+          },
+          "features": [
+            {
+              "ko": "⌃⌥A 전체화면 투명 오버레이",
+              "en": "Global ⌃⌥A screen overlay"
+            },
+            {
+              "ko": "레이저 · 6색 펜 · 포스트잇 메모",
+              "en": "Laser pointer, 6-color pen & notes"
+            },
+            {
+              "ko": "권한 요청 0개 · 완전 오프라인",
+              "en": "Zero permissions, 100% offline"
+            }
+          ],
+          "cadence": {
+            "ko": "v0.1.0 유니버설 빌드",
+            "en": "v0.1.0 Universal DMG"
+          }
+        },
+        {
+          "name": {
+            "ko": "Windows 버전 & 캡처 팩",
+            "en": "Windows & Snapshot Pack"
+          },
+          "price": {
+            "ko": "사전 의견 수집",
+            "en": "Waitlist"
+          },
+          "summary": {
+            "ko": "Windows 지원 알림과 밑줄 친 화면 복사 기능을 먼저 신청합니다.",
+            "en": "Join the Windows waitlist or request annotated clipboard copy."
+          },
+          "features": [
+            {
+              "ko": "Windows 11 투명 형광펜 오버레이",
+              "en": "Windows 11 transparent overlay"
+            },
+            {
+              "ko": "밑줄 친 영역 그대로 클립보드 복사",
+              "en": "Copy marked region to clipboard"
+            },
+            {
+              "ko": "발표용 마우스 조명 효과",
+              "en": "Presenter cursor spotlight"
+            }
+          ],
+          "cadence": {
+            "ko": "다음 업데이트",
+            "en": "Upcoming"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "takecue",
+      "name": {
+        "ko": "TakeCue",
+        "en": "TakeCue"
+      },
+      "group": "work",
+      "stage": "pilot",
+      "stageLabel": {
+        "ko": "파일럿 오픈",
+        "en": "Pilot Open"
+      },
+      "oneLineDef": {
+        "ko": "질문에 답하고 사진·녹음을 넣으면 자막 영상이 나오는 작업판",
+        "en": "Answer prompts, fill scene slots, and export captioned MP4s"
+      },
+      "tagline": {
+        "ko": "복잡한 편집기 없이 질문에 답하고 사진만 넣으면 자막 영상이 완성됩니다.",
+        "en": "Skip timeline editors: answer 4 questions, drop clips in slots, get an MP4."
+      },
+      "platforms": [
+        {
+          "id": "web",
+          "label": "Web",
+          "status": "ready"
+        },
+        {
+          "id": "macos",
+          "label": "macOS",
+          "status": "ready"
+        },
+        {
+          "id": "windows",
+          "label": "Windows",
+          "status": "ready"
+        }
+      ],
+      "page": "https://corp-productivu.github.io/takecue/",
+      "markdown": "https://corp-productivu.github.io/takecue/index.md",
+      "links": [],
+      "plans": [
+        {
+          "name": {
+            "ko": "Starter",
+            "en": "Starter"
+          },
+          "price": {
+            "ko": "₩0",
+            "en": "$0"
+          },
+          "summary": {
+            "ko": "1편짜리 영상 보드에서 대본 작성부터 MP4 완성까지 무료로 씁니다.",
+            "en": "Build single-episode videos with watermark-free MP4 export."
+          },
+          "features": [
+            {
+              "ko": "단편(1편) 보드 및 질문형 대본 생성",
+              "en": "Single-video board & script prompts"
+            },
+            {
+              "ko": "원본 사진·녹음 보관 및 재편집",
+              "en": "Saved media vault & versioned cuts"
+            },
+            {
+              "ko": "워터마크 없는 MP4 내려받기",
+              "en": "Watermark-free MP4 download"
+            }
+          ],
+          "cadence": {
+            "ko": "단편 무료",
+            "en": "Free single video"
+          }
+        },
+        {
+          "name": {
+            "ko": "TakeCue Creator",
+            "en": "TakeCue Creator"
+          },
+          "price": {
+            "ko": "월 ₩14,900",
+            "en": "$12 / mo"
+          },
+          "summary": {
+            "ko": "3·6부작 시리즈 연재와 예쁜 자막 글꼴, 웹·데스크톱 연동을 지원합니다.",
+            "en": "Multi-part series boards, custom caption styles, web + desktop sync."
+          },
+          "features": [
+            {
+              "ko": "3·6부작 시리즈 무제한 연재",
+              "en": "Unlimited 3- & 6-part series boards"
+            },
+            {
+              "ko": "말소리 맞춤 자동 자막 및 글꼴 선택",
+              "en": "Auto-synced captions & font presets"
+            },
+            {
+              "ko": "웹 · macOS · Windows 이어서 작업",
+              "en": "Work across Web, macOS, and Windows"
+            }
+          ],
+          "cadence": {
+            "ko": "메이커 · 유튜버",
+            "en": "Creators & makers"
+          }
+        },
+        {
+          "name": {
+            "ko": "Brand Team",
+            "en": "Brand Team"
+          },
+          "price": {
+            "ko": "월 ₩39,000",
+            "en": "$32 / mo"
+          },
+          "summary": {
+            "ko": "업데이트 소식마다 팀 로고와 자막 톤을 맞춰 빠르게 영상을 뽑습니다.",
+            "en": "Shared brand templates and asset libraries for shipping demos fast."
+          },
+          "features": [
+            {
+              "ko": "팀 로고 · 자막 디자인 고정",
+              "en": "Locked brand intro, outro & captions"
+            },
+            {
+              "ko": "업데이트 노트 → 영상 대본 자동 초안",
+              "en": "Release notes to video script draft"
+            },
+            {
+              "ko": "팀원 공동 촬영본 보관함",
+              "en": "Shared team media library"
+            }
+          ],
+          "cadence": {
+            "ko": "스타트업 · 브랜드팀",
+            "en": "Product teams"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "read-human",
+      "name": {
+        "ko": "Read Human",
+        "en": "Read Human"
+      },
+      "group": "life",
+      "stage": "preview",
+      "stageLabel": {
+        "ko": "베타 모집",
+        "en": "Beta Open"
+      },
+      "oneLineDef": {
+        "ko": "하루 한 대목 고전을 읽고 손으로 따라 적는 독서 노트",
+        "en": "One classic passage a day to read in full and copy by hand"
+      },
+      "tagline": {
+        "ko": "세 줄 요약 대신 하루 한 대목의 고전을 읽고 내 손으로 따라 적습니다.",
+        "en": "Skip 3-line summaries: read one real classic passage and transcribe it."
+      },
+      "platforms": [
+        {
+          "id": "ios",
+          "label": "iOS",
+          "status": "ready"
+        },
+        {
+          "id": "android",
+          "label": "Android",
+          "status": "ready"
+        },
+        {
+          "id": "web",
+          "label": "Web",
+          "status": "ready"
+        }
+      ],
+      "page": "https://corp-productivu.github.io/read-human/",
+      "markdown": "https://corp-productivu.github.io/read-human/index.md",
+      "links": [],
+      "plans": [
+        {
+          "name": {
+            "ko": "Daily Beta",
+            "en": "Daily Beta"
+          },
+          "price": {
+            "ko": "₩0",
+            "en": "$0"
+          },
+          "summary": {
+            "ko": "매일 도착하는 고전 읽기와 원문 펼치기, 필사 노트를 무료로 씁니다.",
+            "en": "Daily passage, 3-step chapter expansion, and transcription sheet."
+          },
+          "features": [
+            {
+              "ko": "10가지 질문별 일일 고전 발췌문",
+              "en": "Daily classical passages by question"
+            },
+            {
+              "ko": "조각 → 단락 → 챕터 전체 펼쳐 읽기",
+              "en": "Excerpt-to-chapter full text view"
+            },
+            {
+              "ko": "필사 시트 및 비행기 모드 읽기",
+              "en": "Transcription sheet & offline mode"
+            }
+          ],
+          "cadence": {
+            "ko": "베타 기간 무료",
+            "en": "Free during beta"
+          }
+        },
+        {
+          "name": {
+            "ko": "Patron Archive",
+            "en": "Patron Archive"
+          },
+          "price": {
+            "ko": "월 ₩4,900",
+            "en": "$4 / mo"
+          },
+          "summary": {
+            "ko": "모든 고전 서재를 제한 없이 열고 분기별 필사 소책자 PDF를 받습니다.",
+            "en": "Full classical library access plus seasonal printable PDF booklets."
+          },
+          "features": [
+            {
+              "ko": "전체 고전 아카이브 상시 열람",
+              "en": "Unlimited access to all passages"
+            },
+            {
+              "ko": "계절별 내 필사집 PDF 내려받기",
+              "en": "Seasonal typeset PDF booklet export"
+            },
+            {
+              "ko": "초기 서포터 요금 평생 유지",
+              "en": "Founding supporter rate locked in"
+            }
+          ],
+          "cadence": {
+            "ko": "서포터 플랜",
+            "en": "Supporter plan"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lifelog",
+      "name": {
+        "ko": "Lifelog Health",
+        "en": "Lifelog Health"
+      },
+      "group": "life",
+      "stage": "pilot",
+      "stageLabel": {
+        "ko": "파일럿 오픈",
+        "en": "Pilot Open"
+      },
+      "oneLineDef": {
+        "ko": "음식 사진 한 장으로 탄단지와 칼로리를 기록하는 식단 보드",
+        "en": "Logs calories and macros from one meal photo in 10 seconds"
+      },
+      "tagline": {
+        "ko": "음식 사진 한 장만 찍으면 칼로리와 탄단지가 10초 만에 적힙니다.",
+        "en": "Snap your plate once and calories and macros log in 10 seconds."
+      },
+      "platforms": [
+        {
+          "id": "web",
+          "label": "Web",
+          "status": "ready"
+        },
+        {
+          "id": "ios",
+          "label": "iOS",
+          "status": "ready"
+        },
+        {
+          "id": "android",
+          "label": "Android",
+          "status": "ready"
+        }
+      ],
+      "page": "https://corp-productivu.github.io/lifelog/",
+      "markdown": "https://corp-productivu.github.io/lifelog/index.md",
+      "links": [],
+      "plans": [
+        {
+          "name": {
+            "ko": "Lifelog Basic",
+            "en": "Lifelog Basic"
+          },
+          "price": {
+            "ko": "₩0",
+            "en": "$0"
+          },
+          "summary": {
+            "ko": "매일 식단·운동 기록과 내 대사량 계산기, 인증 카드를 무료로 씁니다.",
+            "en": "Free daily meal & workout log, TDEE targets, and summary cards."
+          },
+          "features": [
+            {
+              "ko": "식단 · 운동 타임라인 기록",
+              "en": "Daily meal & workout timeline"
+            },
+            {
+              "ko": "자주 먹는 음식 원터치 저장",
+              "en": "1-tap saved staple meals"
+            },
+            {
+              "ko": "타임스탬프 인증 카드 저장",
+              "en": "Timestamped summary card export"
+            }
+          ],
+          "cadence": {
+            "ko": "개인 무료",
+            "en": "Free personal"
+          }
+        },
+        {
+          "name": {
+            "ko": "Lifelog Pro",
+            "en": "Lifelog Pro"
+          },
+          "price": {
+            "ko": "월 ₩6,900",
+            "en": "$6 / mo"
+          },
+          "summary": {
+            "ko": "사진 영양 분석을 무제한으로 쓰고 저녁 추천 메뉴까지 바로 받습니다.",
+            "en": "Unlimited photo macro analysis and smart next-meal suggestions."
+          },
+          "features": [
+            {
+              "ko": "음식 사진 영양 분석 무제한",
+              "en": "Unlimited meal photo analysis"
+            },
+            {
+              "ko": "남은 탄단지 맞춤 다음 메뉴 추천",
+              "en": "Next-meal ideas from remaining macros"
+            },
+            {
+              "ko": "주간·월간 체중 및 섭취 추이표",
+              "en": "Weekly & monthly trend charts"
+            }
+          ],
+          "cadence": {
+            "ko": "연 결제 시 월 ₩4,900",
+            "en": "$4/mo yearly"
+          }
+        },
+        {
+          "name": {
+            "ko": "PT Studio",
+            "en": "PT Studio"
+          },
+          "price": {
+            "ko": "월 ₩49,000",
+            "en": "$39 / mo"
+          },
+          "summary": {
+            "ko": "회원 식단 관리를 한 화면으로 모아 코칭 시간을 절반으로 줄입니다.",
+            "en": "All client plates, fast comments, and weekly reports on one board."
+          },
+          "features": [
+            {
+              "ko": "담당 회원 전체 식단 실시간 보드",
+              "en": "Live meal board for all clients"
+            },
+            {
+              "ko": "자주 쓰는 피드백 문구 & 주간 리포트",
+              "en": "Quick coach templates & weekly PDFs"
+            },
+            {
+              "ko": "센터 초기 세팅 무료 지원",
+              "en": "Free studio onboarding setup"
+            }
+          ],
+          "cadence": {
+            "ko": "센터 · 트레이너",
+            "en": "Gyms & coaches"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kkulbum",
+      "name": {
+        "ko": "꿀범",
+        "en": "Kkulbum"
+      },
+      "group": "life",
+      "stage": "preview",
+      "stageLabel": {
+        "ko": "프리뷰 모집",
+        "en": "Preview Open"
+      },
+      "oneLineDef": {
+        "ko": "원본을 올리고 확인한 뒤 내 폰 용량을 비우는 가족 사진함",
+        "en": "Back up original phone photos, verify them, and clear phone space"
+      },
+      "tagline": {
+        "ko": "휴대폰 사진을 안전하게 업로드·검증한 뒤 내 폰에서 지워 용량을 비우는 공동 사진함.",
+        "en": "Upload and verify full-resolution phone photos into a shared vault, then delete them from your phone to free up space."
+      },
+      "platforms": [
+        {
+          "id": "web",
+          "label": "Web",
+          "status": "ready"
+        },
+        {
+          "id": "ios",
+          "label": "iOS",
+          "status": "ready"
+        },
+        {
+          "id": "android",
+          "label": "Android",
+          "status": "ready"
+        }
+      ],
+      "page": "https://corp-productivu.github.io/kkulbum/",
+      "markdown": "https://corp-productivu.github.io/kkulbum/index.md",
+      "links": [],
+      "plans": [
+        {
+          "name": {
+            "ko": "Kkulbum 개인 보관함",
+            "en": "Kkulbum Personal Vault"
+          },
+          "price": {
+            "ko": "프리뷰 무료",
+            "en": "Free Preview"
+          },
+          "summary": {
+            "ko": "집에 있는 맥이나 외장 SSD를 월 요금 없는 가족 공동 사진함으로 씁니다.",
+            "en": "Use your Mac or external SSD as a family vault with zero monthly fees."
+          },
+          "features": [
+            {
+              "ko": "Web · iOS · Android 원본 화질 업로드",
+              "en": "Web, iOS & Android full-res uploads"
+            },
+            {
+              "ko": "저장 확인 후 내 폰 용량 비우기 안내",
+              "en": "Verified check before clearing phone storage"
+            },
+            {
+              "ko": "암호화 보관 및 24시간 일회용 초대",
+              "en": "Keychain encryption & 24h QR invites"
+            }
+          ],
+          "cadence": {
+            "ko": "내 드라이브 보관",
+            "en": "Your own drive"
+          }
+        },
+        {
+          "name": {
+            "ko": "Kkulbum Easy Relay",
+            "en": "Kkulbum Easy Relay"
+          },
+          "price": {
+            "ko": "출시 예정",
+            "en": "Upcoming"
+          },
+          "summary": {
+            "ko": "공유기 설정 없이 여행지에서도 우리 가족 전용 주소로 바로 올립니다.",
+            "en": "Zero-setup remote HTTPS URL plus automatic second-drive backup."
+          },
+          "features": [
+            {
+              "ko": "외출 중에도 바로 열리는 가족 전용 주소",
+              "en": "Dedicated remote HTTPS family URL"
+            },
+            {
+              "ko": "외장 드라이브 두 개에 자동 이중 보관",
+              "en": "Automatic dual-drive backup"
+            },
+            {
+              "ko": "사전 신청자 출시 할인 제공",
+              "en": "Early-supporter launch discount"
+            }
+          ],
+          "cadence": {
+            "ko": "고정 주소 · 자동 백업",
+            "en": "Custom URL & dual backup"
+          }
+        }
+      ]
+    }
+  ]
+}
